@@ -1,0 +1,61 @@
+Pilandok
+Copyright (c) 2026 Jenő Konrád László
+
+This product includes software developed by the Penghou project contributors.
+
+---
+
+Third-party Components and Licenses
+===================================
+
+This distribution includes or depends on the following third-party components:
+
+### Direct Dependencies (NuGet Packages)
+
+| Component | License | Purpose |
+|-----------|---------|---------|
+| Penghou.Fuwen | Apache-2.0 | Workflow semantics and compilation (Guihua) |
+| Penghou.Fuwen.Compiler | Apache-2.0 | Compiler for Fuwen workflows (Guihua) |
+| Penghou.Fuwen.Zhinu | Apache-2.0 | Zhinu integration for Fuwen (Guihua) |
+| Penghou.Zhinu | Apache-2.0 | Durable scheduling and execution (Guihua) |
+| Penghou.Baize | Apache-2.0 | Model inference (Guihua.Baize) |
+| Penghou.Baize.Router | Apache-2.0 | Model routing (Guihua.Baize) |
+| Penghou.Baize.Tools | Apache-2.0 | Model tools (Guihua.Baize) |
+| Scriban | BSD-2-Clause | Template engine (Guihua.Baize) |
+| Penghou.Hufu | Apache-2.0 | Authority and authorization (Qingniao.Hufu) |
+| Microsoft.CodeAnalysis.PublicApiAnalyzers | MIT | Public API analysis (Qingniao packages) |
+| Microsoft.SourceLink.GitHub | MIT | SourceLink integration (all packages) |
+| FluentAssertions | Apache-2.0 | Test assertions (test projects) |
+| xUnit | Apache-2.0 | Test framework (test projects) |
+| Coverlet | MIT | Code coverage (test projects) |
+
+### Transitive Dependencies (Selected Major)
+
+| Component | License | Note |
+|-----------|---------|------|
+| .NET Runtime (Microsoft.NETCore.App) | MIT | Target framework |
+| System.Text.Json | MIT | JSON serialization |
+| System.Threading.Tasks.Extensions | MIT | Async extensions |
+
+### License Compatibility
+
+All direct dependencies are licensed under terms compatible with Apache-2.0:
+- Apache-2.0 ✅
+- MIT ✅
+- BSD-2-Clause ✅
+
+No GPL, AGPL, or other copyleft licenses are present in the direct dependency chain.
+
+---
+
+Historical Licensing
+====================
+
+Prior to the licensing unification (PILANDOK-LIFECYCLE-01 Amendment 01):
+- Root repository and Qingniao packages: AGPL-3.0-only
+- Guihua packages: Apache-2.0
+
+Previously distributed AGPL-3.0-only packages retain their original licensing terms.
+This NOTICE applies to the newly licensed source revision and subsequent distributions.
+
+See LICENSE for the Apache License, Version 2.0 terms.

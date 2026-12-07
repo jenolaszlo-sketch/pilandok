@@ -1,7 +1,7 @@
 # Pilandok
 
 [![CI](https://github.com/jenolaszlo-sketch/pilandok/actions/workflows/ci.yml/badge.svg)](https://github.com/jenolaszlo-sketch/pilandok/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/jenolaszlo-sketch/pilandok)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **Pilandok is a reusable .NET platform for adaptive agent planning, delegated execution, supervision, intervention and workflow evolution.**
 
@@ -160,10 +160,7 @@ This repository is the result of **PILANDOK-CONSOLIDATION-01** commission, which
 - **Development Branch**: `main` (Qingniao's original main, with Guihua imported)
 - **Publication**: **DISABLED** during consolidation (publish.yml → publish.yml.disabled)
 - **CI**: Active on both components (ci.yml in root and components/guihua/)
-- **Licenses**: 
-  - Qingniao packages: AGPL-3.0-only
-  - Guihua packages: Apache-2.0
-  - Repository: AGPL-3.0-only (adopted from receiving repository)
+- **License**: Apache-2.0 (unified via PILANDOK-LIFECYCLE-01 Amendment 01)
 
 ## Quick Start
 
@@ -184,13 +181,11 @@ dotnet pack Pilandok.slnx --configuration Release --no-build --output artifacts
 
 ## License
 
-This repository uses **AGPL-3.0-only** (adopted from the receiving repository penghou-qingniao).
+This repository is licensed under the **Apache License, Version 2.0**.
 
-Individual packages retain their original licenses:
-- `Penghou.Guihua*`: Apache-2.0
-- `Penghou.Qingniao*`: AGPL-3.0-only
+See [LICENSE](LICENSE) for the full license text, and [NOTICE](NOTICE) for third-party attributions and historical licensing information.
 
-See [LICENSE](LICENSE) for the repository license, and individual component LICENSE files for package licenses.
+All seven NuGet packages declare `<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>`.
 
 ## Copyright
 
