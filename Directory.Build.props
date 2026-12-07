@@ -10,8 +10,8 @@
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <Authors>Penghou contributors</Authors>
-    <RepositoryUrl>https://github.com/jenolaszlo-sketch/penghou-qingniao</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/jenolaszlo-sketch/penghou-qingniao</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/jenolaszlo-sketch/pilandok</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/jenolaszlo-sketch/pilandok</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -19,6 +19,8 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- Enable package validation for all packable projects -->
+    <EnablePackageValidation Condition="'$(IsPackable)' == 'true'">true</EnablePackageValidation>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsPackable)' == 'true'">

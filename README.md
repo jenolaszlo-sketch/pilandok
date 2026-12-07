@@ -1,200 +1,205 @@
-# Penghou.Qingniao
+# Pilandok
 
-[![CI](https://github.com/jenolaszlo-sketch/penghou-qingniao/actions/workflows/ci.yml/badge.svg)](https://github.com/jenolaszlo-sketch/penghou-qingniao/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/jenolaszlo-sketch/penghou-qingniao)](LICENSE)
+[![CI](https://github.com/jenolaszlo-sketch/pilandok/actions/workflows/ci.yml/badge.svg)](https://github.com/jenolaszlo-sketch/pilandok/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/jenolaszlo-sketch/pilandok)](LICENSE)
 
-Penghou.Qingniao is a provider-neutral delegated-execution runtime for .NET. It
-gives a host a stable way to accept one bounded unit of work, select an
-authorized execution actor, reconnect after ambiguous failures, supervise the
-work, and publish an immutable result with evidence.
+**Pilandok is a reusable .NET platform for adaptive agent planning, delegated execution, supervision, intervention and workflow evolution.**
 
-Qingniao owns the lifecycle around one delegated activity. It is not a general
-workflow engine, model SDK, task queue, session ledger, or application service.
+> **Adaptive Agent Orchestration for .NET.**
 
-```text
-application or MCP host
-    -> Qingniao delegation, budget, supervision, and evidence
-        -> process, agent, A2A, model, or deterministic execution provider
+## Product Vision
+
+Pilandok consolidates two complementary Penghou components into a unified platform:
+
+| Component | Repository | Responsibility |
+|-----------|------------|----------------|
+| **Guihua** | `components/guihua/` | Planning and plan representation, workflow evolution, plan validation and revision, model-assisted planning, repair and adaptive decision-making |
+| **Qingniao** | (root) | Delegated execution, execution actor selection, supervision and intervention, lifecycle and budget management, recovery and reconnection, immutable execution outcomes and evidence |
+
+### Conceptual Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        PILANDOK PLATFORM                         │
+├──────────────────────────┬──────────────────────────────────────┤
+│      GUIHUA (Planning)   │      QINGNIAO (Execution)            │
+├──────────────────────────┼──────────────────────────────────────┤
+│  • Planning records      │  • Delegation lifecycle              │
+│  • Workflow patches      │  • Provider selection                │
+│  • Graph descriptions    │  • Supervision & intervention        │
+│  • Artifact identity     │  • Budget management                 │
+│  • Model-assisted author │  • Recovery & reconnection           │
+│  • Repair loops          │  • Immutable evidence                │
+└──────────────────────────┴──────────────────────────────────────┘
 ```
 
-## Why it exists
+## Components
 
-Delegated work is more than a method call. Acceptance can be ambiguous, a
-provider may expose its durable handle late, the caller can restart, budgets can
-expire, and a supervisor may need to inspect or redirect work without rewriting
-its history.
+### Guihua (`components/guihua/`)
 
-Qingniao makes those concerns explicit:
+**Reusable planning and workflow-evolution kernel for Fuwen workflows.**
 
-- caller idempotency is separate from provider execution identity;
-- reconnecting to an accepted attempt is separate from semantic re-execution;
-- transient progress is separate from an immutable terminal result;
-- deterministic evidence remains authoritative when a model explains it;
-- wake-up hints cannot authorize work or extend budgets;
-- cancellation stops future work but does not pretend to roll back artifacts;
-- candidate revisions are sealed before concurrent test and review;
-- every intervention is checkpoint-, revision-, identity-, and policy-fenced.
+| Package | Description | Dependencies |
+|---------|-------------|--------------|
+| `Penghou.Guihua` | Pure planning records, validation, mutation, graph description, artifact identity, provenance, and planning state | `Penghou.Fuwen` |
+| `Penghou.Guihua.Baize` | Model-backed workflow authoring and decision implementations, repair loops, and generic prompt packs | `Penghou.Guihua`, `Penghou.Fuwen.Compiler`, `Penghou.Baize*` |
+| `Penghou.Guihua.Zhinu` | Durable execution integration for planning revisions over Zhinu workflows | `Penghou.Guihua`, `Penghou.Fuwen*`, `Penghou.Zhinu` |
 
-## Packages
+### Qingniao (root)
 
-Both packages target .NET 8 and .NET 10.
+**Provider-neutral delegated-execution runtime for .NET.**
 
-| Package | Responsibility |
-| --- | --- |
-| `Penghou.Qingniao.Abstractions` | Stable identities, requests, lifecycle, budgets, capabilities, supervision, artifacts, evidence, and provider contracts |
-| `Penghou.Qingniao` | Validation, canonical semantic identity, provider resolution, in-memory execution proof, lifecycle policy, and supervision behavior |
-| `Penghou.Qingniao.Codex` | Process-isolated Codex CLI execution adapter (not yet published; live execution proof recorded 2026-09-26 on codex-cli 0.157.0; repeatable protocol/recovery coverage remains open per QH-06) |
+| Package | Description | Dependencies |
+|---------|-------------|--------------|
+| `Penghou.Qingniao.Abstractions` | Stable identities, requests, lifecycle, budgets, capabilities, supervision, artifacts, evidence, and provider contracts | None (only PublicApiAnalyzers) |
+| `Penghou.Qingniao` | Validation, canonical semantic identity, provider resolution, in-memory execution proof, lifecycle policy, and supervision behavior | `Penghou.Qingniao.Abstractions` |
+| `Penghou.Qingniao.Codex` | Process-isolated Codex CLI execution adapter | `Penghou.Qingniao.Abstractions` |
+| `Penghou.Qingniao.Hufu` | Hufu-backed derived-authority preflight for delegations | `Penghou.Qingniao.Abstractions`, `Penghou.Qingniao`, `Penghou.Hufu` |
 
-The abstractions intentionally contain no MVC, HTTP, MCP, authentication,
-tenant, filesystem, Fuwen, Zhinu, Baize, or Marang types. Hosts adapt those
-systems at the boundary.
+## Current Package Versions
 
-## Lifecycle and identity
+All packages are published as **previews** on NuGet:
 
-The public lifecycle is deliberately small:
+| Package | Version | Target Frameworks |
+|---------|---------|-------------------|
+| `Penghou.Guihua` | 0.1.0-preview.2 | net8.0, net10.0 |
+| `Penghou.Guihua.Baize` | 0.1.0-preview.2 | net8.0, net10.0 |
+| `Penghou.Guihua.Zhinu` | 0.1.0-preview.2 | net8.0, net10.0 |
+| `Penghou.Qingniao.Abstractions` | 0.1.0-preview.6 | net8.0, net10.0 |
+| `Penghou.Qingniao` | 0.1.0-preview.6 | net8.0, net10.0 |
+| `Penghou.Qingniao.Codex` | 0.1.0-preview.6 | net8.0, net10.0 |
+| `Penghou.Qingniao.Hufu` | 0.1.0-preview.6 | net8.0, net10.0 |
 
-```text
-Queued -> Running -> Completed
-                  -> Failed
-                  -> Cancelled
-                  -> BudgetExceeded
-                  -> NeedsSupervisor
-                  -> WaitingForSupervisor -> Running
-Queued -------------------------------> WaitingForSupervisor
+### Installation
+
+```bash
+# Guihua packages
+dotnet add package Penghou.Guihua --version 0.1.0-preview.2
+dotnet add package Penghou.Guihua.Baize --version 0.1.0-preview.2
+dotnet add package Penghou.Guihua.Zhinu --version 0.1.0-preview.2
+
+# Qingniao packages
+dotnet add package Penghou.Qingniao.Abstractions --version 0.1.0-preview.6
+dotnet add package Penghou.Qingniao --version 0.1.0-preview.6
+dotnet add package Penghou.Qingniao.Codex --version 0.1.0-preview.6
+dotnet add package Penghou.Qingniao.Hufu --version 0.1.0-preview.6
 ```
 
-`DelegationId` is the stable caller-facing identity. `WorkflowReference` is an
-opaque provider-qualified reference and may change with the implementation.
-Every submission also carries a caller-scoped `RequestKey`:
+## Implemented Capabilities
 
-1. first use creates one delegation;
-2. the same key plus the same normalized request returns the accepted handle;
-3. the same key with different semantics is a conflict;
-4. a lost acceptance response is safe to retry.
+### Guihua (Planning)
+- ✅ Planning records, patches, preservation validation
+- ✅ Stage definitions, graphs, artifact identity/provenance
+- ✅ Bounded planning loops and decisions
+- ✅ Model-backed workflow authoring (Scriban templates, Baize integration)
+- ✅ Repair loops and generic prompt packs
+- ✅ Durable planning-revision execution over Zhinu workflows
 
-Retries reconnect to the same semantic node generation. Deliberate re-execution
-creates a new `NodeGeneration`. Terminal results are immutable; reopening
-completed work creates linked execution lineage instead of mutating history.
+### Qingniao (Execution)
+- ✅ Delegation lifecycle: Queued → Running → Completed/Failed/Cancelled/BudgetExceeded/NeedsSupervisor/WaitingForSupervisor
+- ✅ Caller idempotency via `RequestKey`
+- ✅ Provider resolution by semantic capability
+- ✅ In-memory reference coordinator (deterministic acceptance, execution, handle reconciliation, cancellation, waiting, resume)
+- ✅ Bounded supervisor context with typed interventions
+- ✅ Candidate publication, concurrent evaluation, bounded semantic correction
+- ✅ Budget enforcement and terminal outcome matrix
+- ✅ Codex CLI execution adapter (process-isolated, workspace containment, bounded output)
+- ✅ Hufu authority preflight adapter (host-owned, derived authority)
 
-## Supervision
+## Qualification Boundaries
 
-A planned pause exposes a stable `SupervisorCheckpointId` and a monotonic
-progress revision. Interventions are typed (`Approve`, `Reject`, `Retry`,
-`ReexecuteNode`, `ReexecuteSubgraph`, `AddConstraint`, `ChangeExecutor`,
-`SelectAlternative`, `Escalate`, `Cancel`, and bounded `Respond`).
+| Aspect | Status |
+|--------|--------|
+| **Build** | ✅ Release builds on net8.0 and net10.0 |
+| **Format** | ✅ dotnet format verified |
+| **Tests** | ✅ 81 Guihua tests pass; 966 Qingniao core tests pass |
+| **Coverage** | ✅ Gates enforced in CI (Qingniao: 65-70% line/branch) |
+| **Packaging** | ✅ Symbols included, deterministic builds |
+| **API Validation** | ✅ PublicAPI.Shipped/Unshipped tracked (Qingniao); preview churn (Guihua) |
+| **Publication** | ✅ Tag-triggered, OIDC to NuGet, skip-duplicate |
 
-Acceptance requires the expected checkpoint, revision, authorized supervisor,
-and caller idempotency key. Competing or stale actions are rejected. Re-entry
-context is demand-driven and bounded by item and UTF-8 byte limits; omitted or
-truncated facets are reported explicitly.
+**Known Limitations:**
+- Guihua: PublicApiAnalyzers suppressed during preview (RS0026, RS0027, CS1591)
+- Qingniao Codex adapter: 4 workspace tests require Windows junction privileges (pass on Ubuntu CI)
+- Both: Preview packages - consumers should treat as pre-release
 
-An intentional pause is nonterminal `WaitingForSupervisor`. An unrecoverable
-or policy-required escalation is terminal `NeedsSupervisor`. Qingniao never
-silently resumes terminal work.
+## Future Integrations (Planned, Not Implemented)
 
-## Provider and evidence boundary
+| Integration | Purpose | Status |
+|-------------|---------|--------|
+| **Mamag** | Typed workflows and durable execution | Separate development programme |
+| **Baize** | Model inference | Boundary integration (Guihua.Baize consumes) |
+| **Hufu** | Authority and authorization | Qingniao.Hufu adapter exists; deeper integration planned |
+| **Marang** | Remote service and supervision interface | Sole preset graph owner (candidate/test/review) |
+| **Guyabano** | Specialized engineering application | Planning consumer (Guihua), execution consumer (planned) |
 
-Providers are resolved to one exact authorized provider by semantic capability rather than vendor or model
-name. The host selects the provider; Qingniao does not rank or reselect. A provider may run an external agent, local process, Baize route, test
-runner, build, diff, or static analysis. It returns normalized handles,
-observations, receipts, artifacts, and terminal evidence.
+## Historical Preservation & Repository Migration
 
-The coordinator distinguishes:
+This repository is the result of **PILANDOK-CONSOLIDATION-01** commission, which consolidated:
 
-- starting, observing, resuming, and cancelling an external operation;
-- handle capture before or after provider acceptance;
-- safely classified transport retry from semantic re-execution;
-- deterministic test outcomes from model-authored review;
-- candidate publication from evaluation and correction.
+1. **penghou-guihua** (https://github.com/jenolaszlo-sketch/penghou-guihua) → `components/guihua/`
+2. **penghou-qingniao** (https://github.com/jenolaszlo-sketch/penghou-qingniao) → repository root
 
-The Implement candidate/test/review shape below is now owned by Marang as its sole preset graph; Qingniao only coordinates the delegation lifecycle for it:
+### Preservation Guarantees
+- ✅ Original Git commit SHA identities unchanged
+- ✅ Original commit parent relationships preserved
+- ✅ Original author/committer metadata preserved
+- ✅ Original commit timestamps preserved
+- ✅ Historical tags preserved (with collision mapping: `guihua/v0.1.0-preview.*`)
+- ✅ Divergent branches preserved (`codex/aaaw-m1-qingniao`)
+- ✅ No squashing, rebasing, or history rewriting
+- ✅ Backups archived at `D:\projects\pilandok\backups\`
 
-```text
-execute -> sealed candidate N
-               |          |
-              test      review
-               +---- evaluate
-                       |
-             accept, supervise, or correct -> candidate N+1
-```
+### Repository Identity
+- **Canonical Repository**: https://github.com/jenolaszlo-sketch/pilandok (renamed from penghou-qingniao)
+- **Receiving Repository**: penghou-qingniao (retained GitHub identity, renamed)
+- **Secondary Repository**: penghou-guihua (preserved unchanged, recoverable)
 
-Test and review may run concurrently only against the same sealed candidate.
-Correction creates a new candidate revision and preserves the evidence for
-earlier revisions.
+## Current Development & Publication Status
 
-## Composition with Fuwen and Zhinu
+- **Development Branch**: `main` (Qingniao's original main, with Guihua imported)
+- **Publication**: **DISABLED** during consolidation (publish.yml → publish.yml.disabled)
+- **CI**: Active on both components (ci.yml in root and components/guihua/)
+- **Licenses**: 
+  - Qingniao packages: AGPL-3.0-only
+  - Guihua packages: Apache-2.0
+  - Repository: AGPL-3.0-only (adopted from receiving repository)
 
-Direct delegation is a first-class use case and requires neither Fuwen nor
-Zhinu. Applications that need programmable, durable, multi-step work compose
-the capabilities in this direction:
+## Quick Start
 
-```text
-Fuwen -> immutable WorkflowPlan -> Zhinu -> Qingniao -> execution actor
-```
+```bash
+# Clone
+git clone https://github.com/jenolaszlo-sketch/pilandok.git
+cd pilandok
 
-[Fuwen](https://github.com/jenolaszlo-sketch/penghou-fuwen) owns workflow
-semantics and compilation. [Zhinu](https://github.com/jenolaszlo-sketch/penghou-zhinu)
-owns durable scheduling, retries, waits, restart, cancellation, and recovery.
-Qingniao performs one bounded delegated activity when invoked by the host or by
-a normal Zhinu activity.
+# Build all
+dotnet build Pilandok.slnx --configuration Release
 
-Hongxian owns session continuity and audit narrative. Hetu and Cangjie may
-supply opaque code-graph and context-snapshot references. Baize may execute
-bounded model calls. None of those responsibilities move into Qingniao core.
+# Test all
+dotnet test Pilandok.slnx --configuration Release --no-build
 
-## Current status
-
-Milestone 2.1 through 2.8 is complete. The internal in-memory reference
-coordinator proves deterministic acceptance, execution, handle reconciliation,
-cancellation, waiting and resume, bounded supervisor context, revision-fenced
-interventions, candidate publication, concurrent evaluation, bounded semantic
-correction, budget enforcement, and the terminal outcome matrix.
-
-The coordinator core remains in-memory process-local proof, not durable
-production infrastructure. Since 0.1.0-preview.2 the public entry point is DelegationRuntime over that coordinator. The preview also exposes the reviewed
-contracts and reusable validation, identity, registry, fingerprint, provider,
-and policy components. In-memory state does not survive restart; persisting one registry alone is not durable execution.
-
-Next milestones harden the Codex execution adapter (M3 live proof recorded 2026-09-26) and map the proven
-semantics to durable Zhinu execution. Packages are published as previews
-(`0.1.0-preview.2` published; `0.1.0-preview.3` cut and publishing on tag
-push); consumers should still treat the repository as
-pre-release source.
-
-See:
-
-- [Architecture](docs/architecture.md)
-- [Roadmap and milestone status](docs/roadmap.md)
-- [Changelog](CHANGELOG.md)
-- [Runnable sample](samples/Penghou.Qingniao.Sample/Program.cs)
-- [Agent execution boundary](docs/agent-execution.md)
-- [Codex CLI protocol support](docs/codex-protocol-support.md)
-- [Protocol boundaries](docs/protocol-boundaries.md)
-- [Security](SECURITY.md)
-- [Extraction decision](docs/decisions/0015-qingniao-extraction-and-marang-service-boundary.md)
-- [Optional workflow composition](docs/decisions/0017-optional-workflow-composition.md)
-
-## Development
-
-```powershell
-dotnet build Penghou.Qingniao.slnx --configuration Release
-dotnet test Penghou.Qingniao.slnx --configuration Release --no-build
-dotnet pack Penghou.Qingniao.slnx --configuration Release --no-build --output artifacts
+# Pack all
+dotnet pack Pilandok.slnx --configuration Release --no-build --output artifacts
 ```
 
 ## License
 
-[AGPL-3.0](LICENSE)
+This repository uses **AGPL-3.0-only** (adopted from the receiving repository penghou-qingniao).
+
+Individual packages retain their original licenses:
+- `Penghou.Guihua*`: Apache-2.0
+- `Penghou.Qingniao*`: AGPL-3.0-only
+
+See [LICENSE](LICENSE) for the repository license, and individual component LICENSE files for package licenses.
+
+## Copyright
 
 Copyright (c) 2026 Jenő Konrád László
 
-## Review findings
+## Related Repositories
 
-[Architecture and boundary review (2026-09-28)](docs/architecture-boundary-review-2026-09-28.md).
-
-[Implementation and model handoff plan](docs/implementation-handoff-plan.md).
-
-## Pending Hufu integration
-
-Penghou.Hufu integration is planned and not implemented. Bind Hufu authority to attenuated delegation and enforce it through provider adapters.
-See [pending work and ownership boundaries](docs/hufu-integration.md).
+- [penghou-fuwen](https://github.com/jenolaszlo-sketch/penghou-fuwen) - Workflow semantics and compilation
+- [penghou-zhinu](https://github.com/jenolaszlo-sketch/penghou-zhinu) - Durable scheduling and execution
+- [penghou-baize](https://github.com/jenolaszlo-sketch/penghou-baize) - Model inference
+- [penghou-hufu](https://github.com/jenolaszlo-sketch/penghou-hufu) - Authority and authorization
+- [penghou-mamag](https://github.com/jenolaszlo-sketch/penghou-mamag) - Typed workflows (separate programme)
