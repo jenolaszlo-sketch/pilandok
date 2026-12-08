@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 
 namespace Penghou.Qingniao.Codex;
 
@@ -81,6 +82,11 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
     {
         ArgumentNullException.ThrowIfNull(options);
         this.options = options;
+        // Fail fast on an invalid overall run deadline or environment policy
+        // at construction, not mid-pump: the bounds must be fixed before any
+        // launch.
+        _ = options.EffectiveMaxRunDuration();
+        options.ValidateChildEnvironment();
         processes = processFactory ?? new ProcessCodexProcessFactory();
         now = clock ?? (static () => DateTimeOffset.UtcNow);
     }
@@ -244,8 +250,13 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
 
     private async Task<TrackedOperation> RunStartAsync(ExternalOperationStartRequest request, InFlightStart slot)
     {
+        // Both admission boundaries are re-established immediately before the
+        // spawn; a rejected launch never creates a child process.
         var workspace = EnsureWorkspaceForLaunch();
-        var invocation = BuildInvocation(resumeThreadId: null, workspace);
+        var cliPath = EnsureExecutableForLaunch();
+        var runCancellation = new CancellationTokenSource();
+        var launchedAt = Stopwatch.GetTimestamp();
+        var invocation = BuildInvocation(resumeThreadId: null, workspace, cliPath);
         LastInvocation = invocation;
         ICodexProcess process;
         try
@@ -254,6 +265,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
+            runCancellation.Dispose();
             var failure = new ExternalOperationProviderException(new ExternalOperationFailure(
                 ExternalOperationFailureKind.Transport, "codex.spawn-failed",
                 $"Codex process could not start: {exception.GetType().Name}.", retryable: false));
@@ -261,7 +273,11 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             throw failure;
         }
 
-        var tracked = new TrackedOperation(process, options.MaxOutputBytes);
+        var tracked = new TrackedOperation(process, options.MaxOutputBytes)
+        {
+            LaunchedAt = launchedAt,
+            RunCancellation = runCancellation,
+        };
         tracked.Pump = PumpAsync(tracked);
         try
         {
@@ -331,6 +347,38 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         }
     }
 
+    /// <summary>
+    /// Re-establishes executable and output-schema trust immediately before
+    /// a launch. Refusals are classified with machine-readable reason tokens
+    /// and never disclose paths; a rejected launch spawns no child.
+    /// </summary>
+    /// <returns>The resolved executable path to spawn.</returns>
+    private string EnsureExecutableForLaunch()
+    {
+        try
+        {
+            return options.ValidateExecutableBeforeLaunch();
+        }
+        catch (SchemaRefusedException exception)
+        {
+            throw new ExternalOperationProviderException(new ExternalOperationFailure(
+                ExternalOperationFailureKind.Transport, "codex.schema-refused",
+                $"Output schema launch refused ({exception.Reason}).", retryable: false));
+        }
+        catch (ExecutableRefusedException exception)
+        {
+            throw new ExternalOperationProviderException(new ExternalOperationFailure(
+                ExternalOperationFailureKind.Transport, "codex.executable-refused",
+                $"Executable launch refused ({exception.Reason}).", retryable: false));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            throw new ExternalOperationProviderException(new ExternalOperationFailure(
+                ExternalOperationFailureKind.Transport, "codex.executable-refused",
+                "Executable launch refused.", retryable: false));
+        }
+    }
+
     /// <summary>Observes one tracked Codex thread.</summary>
     public ValueTask<ExternalOperationObservation> ObserveAsync(
         ExternalOperationHandle handle,
@@ -390,6 +438,35 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         RequireTracked(handle).TerminalReceipt;
 
     /// <summary>
+    /// Reports how termination of one tracked Codex process was established.
+    /// A kill is a request, never a confirmation: the direct child's exit is
+    /// reported as observed only when the adapter actually captured it, and
+    /// descendant termination (process-tree kill) is always reported
+    /// unconfirmed, on every platform. Cancellation, deadline timeout and
+    /// ordinary termination remain distinguishable through the observation
+    /// failure codes (codex.cancelled vs codex.deadline-exceeded) and this
+    /// report.
+    /// </summary>
+    public ValueTask<CodexTerminationReport> GetTerminationReportAsync(
+        ExternalOperationHandle handle,
+        CancellationToken cancellationToken = default)
+    {
+        var tracked = RequireTracked(handle);
+        cancellationToken.ThrowIfCancellationRequested();
+        var kind = !tracked.Completed
+            ? CodexProcessTerminationKind.Running
+            : tracked.ExitObserved
+                ? CodexProcessTerminationKind.ExitObserved
+                : CodexProcessTerminationKind.KillRequestedUnconfirmed;
+        return ValueTask.FromResult(new CodexTerminationReport(
+            handle,
+            kind,
+            tracked.KillIssued,
+            DescendantTerminationConfirmed: false,
+            "Process-tree kill is requested through the OS API when a kill is issued but is never verified afterwards; descendant termination is always reported unconfirmed."));
+    }
+
+    /// <summary>
     /// Records cancellation intent for one tracked Codex thread and waits for
     /// the confirmed terminal outcome. The intent is separate from the
     /// confirmation: a late cancellation preserves success or failure and
@@ -435,7 +512,10 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
                 // Spawning here is synchronous and short; the slot is published
                 // before the launch with no awaits inside.
                 var workspace = EnsureWorkspaceForLaunch();
-                var invocation = BuildInvocation(resumeThreadId: threadId, workspace);
+                var cliPath = EnsureExecutableForLaunch();
+                var runCancellation = new CancellationTokenSource();
+                var launchedAt = Stopwatch.GetTimestamp();
+                var invocation = BuildInvocation(resumeThreadId: threadId, workspace, cliPath);
                 LastInvocation = invocation;
                 ICodexProcess process;
                 try
@@ -444,6 +524,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
+                    runCancellation.Dispose();
                     throw new ExternalOperationProviderException(new ExternalOperationFailure(
                         ExternalOperationFailureKind.Transport, "codex.spawn-failed",
                         $"Codex process could not start: {exception.GetType().Name}.", retryable: false));
@@ -452,6 +533,8 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
                 existing = new TrackedOperation(process, options.MaxOutputBytes)
                 {
                     ThreadId = threadId,
+                    LaunchedAt = launchedAt,
+                    RunCancellation = runCancellation,
                 };
                 existing.BindHandle(request.Handle);
                 existing.ThreadFound.TrySetResult(threadId);
@@ -481,7 +564,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             ExternalOperationStartDisposition.Existing, state, now());
     }
 
-    private CodexProcessInvocation BuildInvocation(string? resumeThreadId, string workspace)
+    private CodexProcessInvocation BuildInvocation(string? resumeThreadId, string workspace, string cliPath)
     {
         var arguments = new List<string> { "exec" };
         if (resumeThreadId is not null)
@@ -515,10 +598,17 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
 
         if (resumeThreadId is null)
         {
-            arguments.Add(options.Prompt);
+            // The prompt is never placed in argv (it would be visible in
+            // process listings): "-" makes `codex exec` read it from stdin,
+            // where the process factory writes it after spawn.
+            arguments.Add("-");
         }
 
-        return new CodexProcessInvocation(options.CliPath, arguments, workspace);
+        return new CodexProcessInvocation(cliPath, arguments, workspace)
+        {
+            Environment = options.BuildChildEnvironment(),
+            PromptViaStandardInput = resumeThreadId is null ? options.Prompt : null,
+        };
     }
 
     private ExternalOperationHandle BuildHandle(ExternalOperationStartRequest request, string threadId)
@@ -595,11 +685,19 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         {
             process.Kill();
         }
-        catch (InvalidOperationException)
+        catch (Exception exception) when (IsKillSwallowable(exception))
         {
-            // Already exited while failing.
+            // Kill is a request, not a confirmation: an already-exited or
+            // unkillable child is reported as unconfirmed termination, never
+            // as confirmed, and bounded by the run deadline.
         }
     }
+
+    private static bool IsKillSwallowable(Exception exception) =>
+        exception is InvalidOperationException
+        or System.ComponentModel.Win32Exception
+        or NotSupportedException
+        or PlatformNotSupportedException;
 
     private static ExternalOperationProviderException StartTimeout() =>
         new(new ExternalOperationFailure(
@@ -614,26 +712,43 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         // forever. Stderr is diagnostics only; stdout alone drives events.
         Task? stdoutDrain = null;
         Task? stderrDrain = null;
+        // Bounded overall run deadline: monotonic, measured from the launch
+        // timestamp captured immediately before the OS spawn. The budget is
+        // fixed for the life of the operation; child output, drain retries or
+        // start retries attaching to this operation can never extend it.
+        var deadlineWatch = WatchRunDeadlineAsync(tracked, options.EffectiveMaxRunDuration());
+        var runToken = tracked.RunCancellation?.Token ?? CancellationToken.None;
         try
         {
             // A faulted drain kills the child so its sibling drain (which may
             // be waiting on more output) terminates instead of wedging the
             // pump: without this, one failed stream plus one pending stream
             // would wait for each other forever with no live owner to kill.
-            stdoutDrain = WatchDrainAsync(DrainStdoutAsync(tracked), tracked);
-            stderrDrain = WatchDrainAsync(DrainStderrAsync(tracked), tracked);
+            stdoutDrain = WatchDrainAsync(DrainStdoutAsync(tracked, runToken), tracked);
+            stderrDrain = WatchDrainAsync(DrainStderrAsync(tracked, runToken), tracked);
             await Task.WhenAll(stdoutDrain, stderrDrain).ConfigureAwait(false);
 
-            var exit = await tracked.Process.WaitForExitAsync().ConfigureAwait(false);
-            tracked.ExitCode = exit;
-            if (exit != 0 && tracked.Failure is null && !tracked.CancelRequested)
+            try
+            {
+                var exit = await tracked.Process.WaitForExitAsync(runToken).ConfigureAwait(false);
+                tracked.ExitCode = exit;
+                tracked.ExitObserved = true;
+            }
+            catch (OperationCanceledException)
+            {
+                // The bounded run deadline fired: the watchdog already recorded
+                // codex.deadline-exceeded as the first failure, and exit stays
+                // unobserved so termination is reported unconfirmed.
+            }
+
+            if (tracked.ExitObserved && tracked.ExitCode != 0 && tracked.Failure is null && !tracked.CancelRequested)
             {
                 tracked.Fail(new ExternalOperationFailure(
                     ExternalOperationFailureKind.Remote, "codex.exit-failed",
-                    $"Codex exited with code {exit} and no structured error.", retryable: false));
+                    $"Codex exited with code {tracked.ExitCode} and no structured error.", retryable: false));
             }
 
-            if (exit == 0 && tracked.Failure is null && !tracked.CancelRequested && !tracked.TurnCompletedSeen)
+            if (tracked.ExitObserved && tracked.ExitCode == 0 && tracked.Failure is null && !tracked.CancelRequested && !tracked.TurnCompletedSeen)
             {
                 // A clean exit without a completed turn proves nothing: the
                 // run may have printed chatter, been cut off, or never
@@ -667,7 +782,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             {
                 tracked.Process.Kill();
             }
-            catch (InvalidOperationException)
+            catch (Exception exception) when (IsKillSwallowable(exception))
             {
                 // Already exited while failing.
             }
@@ -686,13 +801,81 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             tracked.TrySetTerminal();
             tracked.FreezeReceipt(now());
             tracked.Complete();
+            // Release the deadline watchdog, then dispose the run source.
+            try
+            {
+                tracked.RunCancellation?.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // Already disposed on a spawn-failure path.
+            }
+
+            await SettleDrainAsync(deadlineWatch).ConfigureAwait(false);
+            tracked.RunCancellation?.Dispose();
             await tracked.Process.DisposeAsync().ConfigureAwait(false);
         }
     }
 
-    private static async Task DrainStdoutAsync(TrackedOperation tracked)
+    /// <summary>
+    /// Enforces the bounded overall run deadline. The budget is measured
+    /// monotonically from <see cref="TrackedOperation.LaunchedAt"/> (captured
+    /// immediately before the OS spawn) and is never extended by output,
+    /// retries or drain activity. On expiry the failure is recorded first
+    /// (first failure wins, so the outcome is codex.deadline-exceeded and not
+    /// a generic pump failure), the child is killed, and the run token is
+    /// cancelled so even an unkillable child cannot hold the pump open.
+    /// </summary>
+    private static async Task WatchRunDeadlineAsync(TrackedOperation tracked, TimeSpan budget)
     {
-        await foreach (var line in tracked.Process.ReadLinesAsync().ConfigureAwait(false))
+        var cancellation = tracked.RunCancellation;
+        if (cancellation is null)
+        {
+            return;
+        }
+
+        while (!tracked.Completed)
+        {
+            var remaining = budget - Stopwatch.GetElapsedTime(tracked.LaunchedAt);
+            if (remaining <= TimeSpan.Zero)
+            {
+                if (!tracked.Completed)
+                {
+                    tracked.Fail(new ExternalOperationFailure(
+                        ExternalOperationFailureKind.Transport, "codex.deadline-exceeded",
+                        "The bounded overall run deadline elapsed before the operation completed; the child was killed.",
+                        retryable: false));
+                    tracked.KillIssued = true;
+                    KillQuietly(tracked.Process);
+                    try
+                    {
+                        cancellation.Cancel();
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        // Disposed on a concurrent failure path.
+                    }
+                }
+
+                return;
+            }
+
+            var delay = remaining > MaximumTimerDelay ? MaximumTimerDelay : remaining;
+            try
+            {
+                await Task.Delay(delay, cancellation.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                // Either the deadline path above cancelled the token, or the
+                // pump finished and released the watchdog; re-check the loop.
+            }
+        }
+    }
+
+    private static async Task DrainStdoutAsync(TrackedOperation tracked, CancellationToken runToken)
+    {
+        await foreach (var line in tracked.Process.ReadLinesAsync(runToken).ConfigureAwait(false))
         {
             tracked.NoteLine(line);
             switch (CodexJsonlEvent.TryParse(line))
@@ -727,6 +910,16 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
                     tracked.EventsObserved++;
                     tracked.Fail(ClassifyError(failed.Message));
                     break;
+                case CodexJsonlEvent.Malformed:
+                    // Protocol failure: a stdout line that is not a well-formed
+                    // JSONL event is classified, never swallowed, and can never
+                    // yield success (first failure wins the terminal outcome).
+                    tracked.MalformedLines++;
+                    tracked.Fail(new ExternalOperationFailure(
+                        ExternalOperationFailureKind.Remote, "codex.protocol-malformed",
+                        "Codex emitted a stdout line that is not a well-formed JSONL event; the run cannot be trusted.",
+                        retryable: false));
+                    break;
                 case CodexJsonlEvent.Unknown:
                     tracked.UnknownEvents++;
                     break;
@@ -736,11 +929,11 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         }
     }
 
-    private static async Task DrainStderrAsync(TrackedOperation tracked)
+    private static async Task DrainStderrAsync(TrackedOperation tracked, CancellationToken runToken)
     {
         // Keep draining even past the retention budget so a noisy child can
         // never block on a full stderr pipe; only capture is bounded.
-        await foreach (var line in tracked.Process.ReadErrorLinesAsync().ConfigureAwait(false))
+        await foreach (var line in tracked.Process.ReadErrorLinesAsync(runToken).ConfigureAwait(false))
         {
             tracked.NoteStderr(line);
         }
@@ -775,7 +968,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             {
                 tracked.Process.Kill();
             }
-            catch (InvalidOperationException)
+            catch (Exception exception) when (IsKillSwallowable(exception))
             {
                 // Already exited while failing.
             }
@@ -976,7 +1169,22 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
 
         public int UnknownEvents { get; set; }
 
+        /// <summary>Stdout lines that were not well-formed JSONL events (protocol failures).</summary>
+        public int MalformedLines { get; set; }
+
         public int EventsObserved { get; set; }
+
+        /// <summary>Monotonic launch timestamp (immediately before the OS spawn); the run deadline is measured from here.</summary>
+        public long LaunchedAt;
+
+        /// <summary>Run-lifetime cancellation source cancelled by the deadline watchdog or at pump end.</summary>
+        public CancellationTokenSource? RunCancellation;
+
+        /// <summary>Whether a kill was ever requested for this operation.</summary>
+        public bool KillIssued;
+
+        /// <summary>Whether the adapter observed the process exit (exit code captured).</summary>
+        public bool ExitObserved;
 
         /// <summary>Gets whether a completed turn was observed (verified-completion evidence).</summary>
         public bool TurnCompletedSeen { get; private set; }
@@ -1179,13 +1387,25 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
 
             if (kill)
             {
+                KillIssued = true;
                 try
                 {
                     Process.Kill();
                 }
-                catch (InvalidOperationException)
+                catch (Exception exception) when (IsKillSwallowable(exception))
                 {
                     // Already exited between the intent and the kill.
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException)
+                {
+                    // A kill that fails for a reason other than an exit race is
+                    // recorded: termination then stays unconfirmed and the run
+                    // deadline bounds the child. It never propagates as an
+                    // unclassified crash and never downgrades silently.
+                    Fail(new ExternalOperationFailure(
+                        ExternalOperationFailureKind.Transport, "codex.kill-failed",
+                        $"Kill request failed: {exception.GetType().Name}; termination remains unconfirmed.",
+                        retryable: false));
                 }
             }
 

@@ -1,5 +1,56 @@
 #nullable enable
 abstract Penghou.Qingniao.Codex.CodexJsonlEvent.<Clone>$() -> Penghou.Qingniao.Codex.CodexJsonlEvent!
+Penghou.Qingniao.Codex.CodexExecAdapter.GetTerminationReportAsync(Penghou.Qingniao.ExternalOperationHandle! handle, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Penghou.Qingniao.Codex.CodexTerminationReport!>
+Penghou.Qingniao.Codex.CodexExecOptions.AdditionalEnvironmentVariables.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
+Penghou.Qingniao.Codex.CodexExecOptions.AdditionalEnvironmentVariables.init -> void
+Penghou.Qingniao.Codex.CodexExecOptions.InheritFullEnvironment.get -> bool
+Penghou.Qingniao.Codex.CodexExecOptions.InheritFullEnvironment.init -> void
+Penghou.Qingniao.Codex.CodexExecOptions.IsExecutableIdentityBound.get -> bool
+Penghou.Qingniao.Codex.CodexExecOptions.MaxRunDuration.get -> System.TimeSpan?
+Penghou.Qingniao.Codex.CodexExecOptions.MaxRunDuration.init -> void
+Penghou.Qingniao.Codex.CodexExecOptions.ValidateExecutableBeforeLaunch() -> string!
+Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed
+Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Deconstruct(out string! Raw) -> void
+Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Equals(Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed? other) -> bool
+Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Malformed(string! Raw) -> void
+Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Raw.get -> string!
+Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Raw.init -> void
+Penghou.Qingniao.Codex.CodexProcessInvocation.Environment.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
+Penghou.Qingniao.Codex.CodexProcessInvocation.Environment.init -> void
+Penghou.Qingniao.Codex.CodexProcessInvocation.PromptViaStandardInput.get -> string?
+Penghou.Qingniao.Codex.CodexProcessInvocation.PromptViaStandardInput.init -> void
+Penghou.Qingniao.Codex.CodexProcessTerminationKind
+Penghou.Qingniao.Codex.CodexProcessTerminationKind.ExitObserved = 1 -> Penghou.Qingniao.Codex.CodexProcessTerminationKind
+Penghou.Qingniao.Codex.CodexProcessTerminationKind.KillRequestedUnconfirmed = 2 -> Penghou.Qingniao.Codex.CodexProcessTerminationKind
+Penghou.Qingniao.Codex.CodexProcessTerminationKind.Running = 0 -> Penghou.Qingniao.Codex.CodexProcessTerminationKind
+Penghou.Qingniao.Codex.CodexTerminationReport
+Penghou.Qingniao.Codex.CodexTerminationReport.CodexTerminationReport(Penghou.Qingniao.ExternalOperationHandle! Handle, Penghou.Qingniao.Codex.CodexProcessTerminationKind ProcessTermination, bool KillRequested, bool DescendantTerminationConfirmed, string! Note) -> void
+Penghou.Qingniao.Codex.CodexTerminationReport.Deconstruct(out Penghou.Qingniao.ExternalOperationHandle! Handle, out Penghou.Qingniao.Codex.CodexProcessTerminationKind ProcessTermination, out bool KillRequested, out bool DescendantTerminationConfirmed, out string! Note) -> void
+Penghou.Qingniao.Codex.CodexTerminationReport.DescendantTerminationConfirmed.get -> bool
+Penghou.Qingniao.Codex.CodexTerminationReport.DescendantTerminationConfirmed.init -> void
+Penghou.Qingniao.Codex.CodexTerminationReport.Equals(Penghou.Qingniao.Codex.CodexTerminationReport? other) -> bool
+Penghou.Qingniao.Codex.CodexTerminationReport.Handle.get -> Penghou.Qingniao.ExternalOperationHandle!
+Penghou.Qingniao.Codex.CodexTerminationReport.Handle.init -> void
+Penghou.Qingniao.Codex.CodexTerminationReport.KillRequested.get -> bool
+Penghou.Qingniao.Codex.CodexTerminationReport.KillRequested.init -> void
+Penghou.Qingniao.Codex.CodexTerminationReport.Note.get -> string!
+Penghou.Qingniao.Codex.CodexTerminationReport.Note.init -> void
+Penghou.Qingniao.Codex.CodexTerminationReport.ProcessTermination.get -> Penghou.Qingniao.Codex.CodexProcessTerminationKind
+Penghou.Qingniao.Codex.CodexTerminationReport.ProcessTermination.init -> void
+static readonly Penghou.Qingniao.Codex.CodexExecOptions.DefaultMaxRunDuration -> System.TimeSpan
+static Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.operator !=(Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed? left, Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed? right) -> bool
+static Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.operator ==(Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed? left, Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed? right) -> bool
+static Penghou.Qingniao.Codex.CodexTerminationReport.operator !=(Penghou.Qingniao.Codex.CodexTerminationReport? left, Penghou.Qingniao.Codex.CodexTerminationReport? right) -> bool
+static Penghou.Qingniao.Codex.CodexTerminationReport.operator ==(Penghou.Qingniao.Codex.CodexTerminationReport? left, Penghou.Qingniao.Codex.CodexTerminationReport? right) -> bool
+override Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.<Clone>$() -> Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed!
+override Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Equals(object? obj) -> bool
+override Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.GetHashCode() -> int
+override Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.ToString() -> string!
+Penghou.Qingniao.Codex.CodexTerminationReport.<Clone>$() -> Penghou.Qingniao.Codex.CodexTerminationReport!
+override Penghou.Qingniao.Codex.CodexTerminationReport.Equals(object? obj) -> bool
+override Penghou.Qingniao.Codex.CodexTerminationReport.GetHashCode() -> int
+override Penghou.Qingniao.Codex.CodexTerminationReport.ToString() -> string!
+override sealed Penghou.Qingniao.Codex.CodexJsonlEvent.Malformed.Equals(Penghou.Qingniao.Codex.CodexJsonlEvent? other) -> bool
 override Penghou.Qingniao.Codex.CodexExecOptions.Equals(object? obj) -> bool
 override Penghou.Qingniao.Codex.CodexExecOptions.GetHashCode() -> int
 override Penghou.Qingniao.Codex.CodexExecOptions.ToString() -> string!

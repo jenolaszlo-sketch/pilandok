@@ -49,8 +49,18 @@ public abstract record CodexJsonlEvent
     public sealed record Unknown(string Type, string Raw) : CodexJsonlEvent;
 
     /// <summary>
-    /// Parses one JSONL line. Blank lines return null; malformed JSON returns
-    /// an <see cref="Unknown"/> with an empty type.
+    /// A stdout line that is not a well-formed JSONL event (invalid JSON, a
+    /// non-object root, or a non-string type). Classified as a protocol
+    /// failure by the adapter: it is counted separately and can never yield
+    /// success.
+    /// </summary>
+    public sealed record Malformed(string Raw) : CodexJsonlEvent;
+
+    /// <summary>
+    /// Parses one JSONL line. Blank lines return null; malformed lines return
+    /// <see cref="Malformed"/>; well-formed but unmodeled shapes return
+    /// <see cref="Unknown"/>. This method is total: it never throws on any
+    /// input, so a hostile or buggy CLI cannot crash the parser mid-stream.
     /// </summary>
     public static CodexJsonlEvent? TryParse(string? line)
     {
@@ -66,32 +76,60 @@ public abstract record CodexJsonlEvent
         }
         catch (JsonException)
         {
-            return new Unknown(string.Empty, Truncate(line));
+            return new Malformed(Truncate(line));
         }
 
         using (document)
         {
             var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("type", out var kind))
+            if (root.ValueKind != JsonValueKind.Object
+                || !root.TryGetProperty("type", out var kind)
+                || kind.ValueKind != JsonValueKind.String)
             {
-                return new Unknown(string.Empty, Truncate(line));
+                return new Malformed(Truncate(line));
             }
 
             var type = kind.GetString() ?? string.Empty;
             return type switch
             {
-                "thread.started" when root.TryGetProperty("thread_id", out var id)
-                    => new ThreadStarted(id.GetString() ?? string.Empty),
+                "thread.started" when TryGetString(root, "thread_id", out var id)
+                    => new ThreadStarted(id),
                 "turn.started" => TurnStarted.Instance,
                 "turn.completed" => new TurnCompleted(ParseUsage(root)),
-                "error" when root.TryGetProperty("message", out var message)
-                    => new ErrorEvent(message.GetString() ?? string.Empty),
-                "turn.failed" when root.TryGetProperty("error", out var error)
-                    && error.TryGetProperty("message", out var nested)
-                    => new TurnFailed(nested.GetString() ?? string.Empty),
+                "error" when TryGetString(root, "message", out var message)
+                    => new ErrorEvent(message),
+                "turn.failed" when TryGetNestedMessage(root, out var nested)
+                    => new TurnFailed(nested),
                 _ => new Unknown(type, Truncate(line)),
             };
         }
+    }
+
+    private static bool TryGetString(JsonElement element, string name, out string value)
+    {
+        value = string.Empty;
+        if (element.ValueKind == JsonValueKind.Object
+            && element.TryGetProperty(name, out var property)
+            && property.ValueKind == JsonValueKind.String)
+        {
+            value = property.GetString() ?? string.Empty;
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryGetNestedMessage(JsonElement root, out string message)
+    {
+        message = string.Empty;
+        if (root.ValueKind == JsonValueKind.Object
+            && root.TryGetProperty("error", out var error)
+            && error.ValueKind == JsonValueKind.Object)
+        {
+            return TryGetString(error, "message", out message);
+        }
+
+        return false;
     }
 
     private static CodexUsage? ParseUsage(JsonElement root)

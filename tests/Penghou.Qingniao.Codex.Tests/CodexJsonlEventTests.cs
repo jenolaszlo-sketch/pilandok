@@ -19,12 +19,14 @@ public sealed class CodexJsonlEventTests
     }
 
     [Fact]
-    public void Malformed_json_parses_as_unknown_with_empty_type()
+    public void Malformed_json_parses_as_malformed_protocol_failure()
     {
+        // F4 (SECURITY-02): a non-JSONL stdout line is a protocol failure,
+        // classified as Malformed — never swallowed as an unmodeled event and
+        // never able to yield success.
         var parsed = CodexJsonlEvent.TryParse("{not json");
-        var unknown = Assert.IsType<CodexJsonlEvent.Unknown>(parsed);
-        unknown.Type.Should().BeEmpty();
-        unknown.Raw.Should().Be("{not json");
+        var malformed = Assert.IsType<CodexJsonlEvent.Malformed>(parsed);
+        malformed.Raw.Should().Be("{not json");
     }
 
     [Fact]
@@ -64,11 +66,31 @@ public sealed class CodexJsonlEventTests
     }
 
     [Fact]
-    public void Missing_type_parses_as_unknown()
+    public void Missing_type_parses_as_malformed_protocol_failure()
     {
-        var parsed = Assert.IsType<CodexJsonlEvent.Unknown>(CodexJsonlEvent.TryParse(
+        var parsed = Assert.IsType<CodexJsonlEvent.Malformed>(CodexJsonlEvent.TryParse(
             """{"hello":"world"}"""));
-        parsed.Type.Should().BeEmpty();
+        parsed.Raw.Should().Contain("hello");
+    }
+
+    [Fact]
+    public void Non_string_type_and_non_object_root_parse_as_malformed()
+    {
+        Assert.IsType<CodexJsonlEvent.Malformed>(CodexJsonlEvent.TryParse("""{"type":123}"""))
+            .Should().NotBeNull();
+        Assert.IsType<CodexJsonlEvent.Malformed>(CodexJsonlEvent.TryParse("""[1,2,3]"""))
+            .Should().NotBeNull();
+    }
+
+    [Fact]
+    public void Wrongly_typed_event_fields_never_throw_and_stay_unknown_or_malformed()
+    {
+        // F4 (SECURITY-02): TryParse is total — GetString() on a non-string
+        // ValueKind used to throw InvalidOperationException mid-stream.
+        var parsed = CodexJsonlEvent.TryParse("""{"type":"thread.started","thread_id":42}""");
+        Assert.IsType<CodexJsonlEvent.Unknown>(parsed).Type.Should().Be("thread.started");
+        var failed = CodexJsonlEvent.TryParse("""{"type":"turn.failed","error":"not-an-object"}""");
+        Assert.IsType<CodexJsonlEvent.Unknown>(failed).Type.Should().Be("turn.failed");
     }
 
     [Fact]

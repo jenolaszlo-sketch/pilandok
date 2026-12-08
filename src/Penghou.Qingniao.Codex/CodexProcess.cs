@@ -8,7 +8,24 @@ namespace Penghou.Qingniao.Codex;
 public sealed record CodexProcessInvocation(
     string CliPath,
     IReadOnlyList<string> Arguments,
-    string WorkingDirectory);
+    string WorkingDirectory)
+{
+    /// <summary>
+    /// The exact environment for the child process, or null to inherit the
+    /// full parent environment (an explicit, weaker compatibility profile).
+    /// When set, no ambient variable — including credential-bearing ones —
+    /// reaches the child unless the host admitted it here.
+    /// </summary>
+    public IReadOnlyDictionary<string, string>? Environment { get; init; }
+
+    /// <summary>
+    /// A prompt delivered over the child's stdin instead of argv (the argv
+    /// must carry "-" as the prompt positional). The factory writes it after
+    /// spawn and closes stdin at EOF. Null closes stdin immediately (resume
+    /// and observer invocations carry no prompt).
+    /// </summary>
+    public string? PromptViaStandardInput { get; init; }
+}
 
 /// <summary>A running Codex process behind a test seam.</summary>
 /// <remarks>
@@ -217,6 +234,17 @@ public sealed class ProcessCodexProcessFactory : ICodexProcessFactory
             RedirectStandardInput = true,
             CreateNoWindow = true,
         };
+        if (invocation.Environment is { } environment)
+        {
+            // Exact environment: the child gets precisely this set, so ambient
+            // credential-bearing variables are not inherited by default.
+            start.Environment.Clear();
+            foreach (var pair in environment)
+            {
+                start.Environment[pair.Key] = pair.Value;
+            }
+        }
+
         foreach (var argument in invocation.Arguments)
         {
             start.ArgumentList.Add(argument);
@@ -224,14 +252,49 @@ public sealed class ProcessCodexProcessFactory : ICodexProcessFactory
 
         var process = Process.Start(start)
             ?? throw new InvalidOperationException($"Could not start '{invocation.CliPath}'.");
+        if (invocation.PromptViaStandardInput is { } prompt)
+        {
+            // The prompt travels over stdin, never in argv (process listings
+            // would expose it). Written once, then stdin closes at EOF.
+            return new ProcessCodexProcess(process, maxLineBytes, WritePromptToStdinAsync(process, prompt));
+        }
+
         // `codex exec` waits for stdin EOF when input is redirected; the
         // adapter never drives interactive input, so close it at spawn or
         // every invocation hangs before the first event.
         process.StandardInput.Close();
-        return new ProcessCodexProcess(process, maxLineBytes);
+        return new ProcessCodexProcess(process, maxLineBytes, stdinWrite: null);
     }
 
-    private sealed class ProcessCodexProcess(Process process, int maxLineBytes)
+    private static async Task WritePromptToStdinAsync(Process process, string prompt)
+    {
+        try
+        {
+            await process.StandardInput.WriteAsync(prompt).ConfigureAwait(false);
+            await process.StandardInput.FlushAsync().ConfigureAwait(false);
+        }
+        catch (Exception exception) when (
+            exception is IOException or InvalidOperationException or ObjectDisposedException)
+        {
+            // The child died or closed stdin before reading the prompt; the
+            // pump records the real exit outcome. The prompt is never retried
+            // and never falls back to argv.
+        }
+        finally
+        {
+            try
+            {
+                process.StandardInput.Close();
+            }
+            catch (Exception exception) when (
+                exception is IOException or InvalidOperationException or ObjectDisposedException)
+            {
+                // Already closed or dead.
+            }
+        }
+    }
+
+    private sealed class ProcessCodexProcess(Process process, int maxLineBytes, Task? stdinWrite)
         : ICodexProcess, ICodexProcessDiagnostics
     {
         private readonly BoundedReadProgress stdout = new();
@@ -259,12 +322,23 @@ public sealed class ProcessCodexProcessFactory : ICodexProcessFactory
             {
                 if (!process.HasExited)
                 {
+                    // Tree kill is a request, never a confirmation: descendant
+                    // termination is not verified afterwards on any platform
+                    // and is always reported unconfirmed (see
+                    // CodexTerminationReport).
                     process.Kill(entireProcessTree: true);
                 }
             }
-            catch (InvalidOperationException)
+            catch (Exception exception) when (
+                exception is InvalidOperationException
+                or System.ComponentModel.Win32Exception
+                or NotSupportedException
+                or PlatformNotSupportedException)
             {
-                // Already exited between the check and the kill.
+                // Kill is best-effort at this layer: an already-exited child
+                // is fine, and an unkillable one is bounded by the run
+                // deadline and reported as unconfirmed termination rather
+                // than propagating as an unclassified crash.
             }
         }
 
@@ -273,6 +347,18 @@ public sealed class ProcessCodexProcessFactory : ICodexProcessFactory
             // Backstop: the pump owns exit/drain/disposal coordination, but a
             // process handed out here must never stay alive past disposal.
             Kill();
+            if (stdinWrite is not null)
+            {
+                try
+                {
+                    await stdinWrite.ConfigureAwait(false);
+                }
+                catch (Exception)
+                {
+                    // The stdin writer already classified its own failure.
+                }
+            }
+
             process.Dispose();
             await ValueTask.CompletedTask;
         }

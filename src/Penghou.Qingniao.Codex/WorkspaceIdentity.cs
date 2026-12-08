@@ -21,6 +21,35 @@ internal static class WorkspaceIdentity
         OperatingSystem.IsWindows() || (OperatingSystem.IsLinux() && IntPtr.Size == 8);
 
     /// <summary>
+    /// Gets the identity token for an existing file, or null when the file
+    /// does not exist or the platform cannot establish identity. Uses the
+    /// same volume-serial-plus-file-index (Windows) and dev-plus-inode
+    /// (Linux) object identity as directories.
+    /// </summary>
+    public static string? TryGetFile(string file)
+    {
+        if (!File.Exists(file))
+        {
+            return null;
+        }
+
+        try
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                return TryGetWindows(file);
+            }
+
+            return OperatingSystem.IsLinux() && IntPtr.Size == 8 ? TryGetLinux(file) : null;
+        }
+        catch (Exception exception) when (
+            exception is DllNotFoundException or EntryPointNotFoundException or NotSupportedException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
     /// Gets the identity token for an existing directory, or null when the
     /// directory does not exist or the platform cannot establish identity.
     /// </summary>
