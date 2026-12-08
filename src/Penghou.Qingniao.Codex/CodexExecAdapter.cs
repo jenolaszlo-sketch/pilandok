@@ -319,7 +319,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         {
             options.ValidateWorkspaceBeforeLaunch();
         }
-        catch (UnauthorizedAccessException)
+        catch (ArgumentException)
         {
             throw new ExternalOperationProviderException(new ExternalOperationFailure(
                 ExternalOperationFailureKind.Transport, "codex.workspace-refused",

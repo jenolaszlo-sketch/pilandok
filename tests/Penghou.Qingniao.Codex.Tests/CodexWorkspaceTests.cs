@@ -255,7 +255,7 @@ public sealed class CodexWorkspaceTests
             Directory.CreateSymbolicLink(link, outside);
 
             var act = () => options.ValidateWorkspaceBeforeLaunch();
-            act.Should().Throw<UnauthorizedAccessException>();
+            act.Should().Throw<ArgumentException>();
         }
         finally
         {
