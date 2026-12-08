@@ -1,4 +1,4 @@
-namespace Penghou.Qingniao.Codex;
+﻿namespace Penghou.Qingniao.Codex;
 
 /// <summary>Filesystem queries for workspace containment checks, behind a seam for deterministic tests.</summary>
 internal interface IWorkspaceFileSystem
@@ -269,7 +269,7 @@ internal static class WorkspacePathResolution
         }
     }
 
-    private static List<string> SplitComponents(string canonicalAbsolute)
+    internal static List<string> SplitComponents(string canonicalAbsolute)
     {
         var root = Path.GetPathRoot(canonicalAbsolute) ?? Path.DirectorySeparatorChar.ToString();
         var remainder = canonicalAbsolute[root.Length..];
@@ -305,3 +305,4 @@ internal static class WorkspacePathResolution
             ? linkTarget
             : Path.Combine(Path.GetDirectoryName(current) ?? current, linkTarget);
 }
+

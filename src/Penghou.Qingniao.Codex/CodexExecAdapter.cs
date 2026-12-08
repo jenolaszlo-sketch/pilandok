@@ -134,7 +134,6 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(handleSink);
         cancellationToken.ThrowIfCancellationRequested();
-        EnsureWorkspaceForLaunch();
 
         // A retried start for a still-tracked launch attaches by key instead
         // of spawning duplicate provider work.
@@ -245,7 +244,8 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
 
     private async Task<TrackedOperation> RunStartAsync(ExternalOperationStartRequest request, InFlightStart slot)
     {
-        var invocation = BuildInvocation(resumeThreadId: null);
+        var workspace = EnsureWorkspaceForLaunch();
+        var invocation = BuildInvocation(resumeThreadId: null, workspace);
         LastInvocation = invocation;
         ICodexProcess process;
         try
@@ -312,15 +312,18 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
         }
     }
 
-    /// <summary>Re-validates the approved workspace immediately before a launch (QH-02 hook).</summary>
-    private void EnsureWorkspaceForLaunch()
+    /// <summary>Re-establishes containment and identity immediately before a launch (QH-02 hook).</summary>
+    /// <returns>The canonical workspace directory the process must be launched in.</returns>
+    private string EnsureWorkspaceForLaunch()
     {
         try
         {
-            options.ValidateWorkspaceBeforeLaunch();
+            return options.ValidateWorkspaceBeforeLaunch();
         }
-        catch (ArgumentException)
+        catch (UnauthorizedAccessException)
         {
+            // Expected security refusal. Classified precisely; an unexpected
+            // implementation error is deliberately allowed to propagate.
             throw new ExternalOperationProviderException(new ExternalOperationFailure(
                 ExternalOperationFailureKind.Transport, "codex.workspace-refused",
                 "The approved workspace is no longer contained; launch was refused.",
@@ -431,8 +434,8 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             {
                 // Spawning here is synchronous and short; the slot is published
                 // before the launch with no awaits inside.
-                EnsureWorkspaceForLaunch();
-                var invocation = BuildInvocation(resumeThreadId: threadId);
+                var workspace = EnsureWorkspaceForLaunch();
+                var invocation = BuildInvocation(resumeThreadId: threadId, workspace);
                 LastInvocation = invocation;
                 ICodexProcess process;
                 try
@@ -478,7 +481,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             ExternalOperationStartDisposition.Existing, state, now());
     }
 
-    private CodexProcessInvocation BuildInvocation(string? resumeThreadId)
+    private CodexProcessInvocation BuildInvocation(string? resumeThreadId, string workspace)
     {
         var arguments = new List<string> { "exec" };
         if (resumeThreadId is not null)
@@ -489,7 +492,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
 
         arguments.Add("--json");
         arguments.Add("-C");
-        arguments.Add(options.WorkspaceDirectory);
+        arguments.Add(workspace);
         arguments.Add("-s");
         arguments.Add(options.Sandbox == CodexSandboxMode.ReadOnly ? "read-only" : "workspace-write");
         arguments.Add("--skip-git-repo-check");
@@ -515,7 +518,7 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
             arguments.Add(options.Prompt);
         }
 
-        return new CodexProcessInvocation(options.CliPath, arguments, options.WorkspaceDirectory);
+        return new CodexProcessInvocation(options.CliPath, arguments, workspace);
     }
 
     private ExternalOperationHandle BuildHandle(ExternalOperationStartRequest request, string threadId)

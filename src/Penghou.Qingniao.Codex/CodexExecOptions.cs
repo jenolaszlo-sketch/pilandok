@@ -11,6 +11,8 @@ namespace Penghou.Qingniao.Codex;
 /// </summary>
 public sealed record CodexExecOptions
 {
+    private readonly WorkspaceAdmission admission;
+
     /// <summary>Creates Codex execution options with validation.</summary>
     public CodexExecOptions(
         string prompt,
@@ -26,8 +28,10 @@ public sealed record CodexExecOptions
         Prompt = RequireText(prompt, nameof(prompt), 32_768);
         var workspace = RequirePath(workspaceDirectory, nameof(workspaceDirectory));
         var root = RequirePath(approvedWorkspaceRoot, nameof(approvedWorkspaceRoot));
-        (WorkspaceDirectory, ApprovedWorkspaceRoot) = WorkspacePathResolution.ResolveAndValidate(
-            workspace, root, PhysicalWorkspaceFileSystem.Instance);
+        admission = WorkspaceAdmission.Create(workspace, root);
+        WorkspaceDirectory = admission.Workspace;
+        ApprovedWorkspaceRoot = admission.Root;
+        IsWorkspaceIdentityBound = admission.IsIdentityBound;
 
         CliPath = RequireText(cliPath, nameof(cliPath), 1_024);
         if (!Enum.IsDefined(sandbox))
@@ -68,6 +72,14 @@ public sealed record CodexExecOptions
     /// <summary>Gets whether session files are persisted (false keeps resume).</summary>
     public bool Ephemeral { get; }
 
+    /// <summary>
+    /// Gets whether the approved root existed at admission and its operating
+    /// system identity was captured. When false, admission is path-based only;
+    /// hosts that require identity binding must admit an existing root and
+    /// treat this value as a capability boundary, not a hint.
+    /// </summary>
+    public bool IsWorkspaceIdentityBound { get; }
+
     private static string RequireText(string? value, string name, int maximumLength)
     {
         if (string.IsNullOrWhiteSpace(value))
@@ -87,30 +99,20 @@ public sealed record CodexExecOptions
     private static string RequirePath(string? value, string name) => RequireText(value, name, 32_768);
 
     /// <summary>
-    /// Re-validates physical containment immediately before launch and returns
-    /// the canonical workspace directory to spawn in.
+    /// Re-establishes containment and directory identity immediately before
+    /// launch and returns the canonical workspace directory to spawn in.
     /// </summary>
     /// <remarks>
-    /// Construction-time validation cannot see links swapped afterwards, so
-    /// the adapter (and any direct host use) must call this right before
-    /// spawning and refuse on failure. A changing filesystem is an access
-    /// refusal, not a caller argument error.
+    /// Construction-time validation cannot see links, junctions, renames or
+    /// replacements made afterwards, so the adapter (and any direct host use)
+    /// must call this right before spawning and refuse on failure. A changing
+    /// filesystem is an access refusal, not a caller argument error. This is a
+    /// containment and identity check, not a sandbox: the residual interval
+    /// between this call and the operating system's process launch is governed
+    /// by the supported execution profile, which requires an approved root and
+    /// ancestors that the subordinate cannot rewrite.
     /// </remarks>
     /// <returns>The canonical workspace directory.</returns>
-    /// <exception cref="UnauthorizedAccessException">Containment can no longer be established.</exception>
-    public string ValidateWorkspaceBeforeLaunch()
-    {
-        try
-        {
-            var (workspace, _) = WorkspacePathResolution.ResolveAndValidate(
-                WorkspaceDirectory, ApprovedWorkspaceRoot, PhysicalWorkspaceFileSystem.Instance);
-            return workspace;
-        }
-        catch (ArgumentException exception)
-        {
-            throw new UnauthorizedAccessException(
-                "The workspace is no longer contained beneath its approved root; launch is refused.",
-                exception);
-        }
-    }
+    /// <exception cref="UnauthorizedAccessException">Containment or identity can no longer be established.</exception>
+    public string ValidateWorkspaceBeforeLaunch() => admission.VerifyBeforeLaunch();
 }

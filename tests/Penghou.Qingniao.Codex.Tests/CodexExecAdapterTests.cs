@@ -987,13 +987,94 @@ public sealed class CodexExecAdapterTests
     [Fact]
     public async Task StartAsync_refuses_workspace_that_escaped_after_admission()
     {
-        // This test verifies a scenario that requires architectural changes to support:
-        // CodexExecOptions stores physically resolved paths at construction time.
-        // Swapping a symlink after options creation does not affect the stored resolved path.
-        // To support this scenario, CodexExecOptions would need to store the original
-        // workspace directory and re-resolve on each validation call.
-        // This is tracked as a future enhancement (QH-02 extension).
-        Assert.Skip("Symlink swap detection requires storing original paths and re-resolving on validation (architectural change required). Fake-FS units cover the containment logic.");
+        var parent = Directory.CreateDirectory(
+            Path.Combine(Path.GetTempPath(), "qh02-start-" + Guid.NewGuid().ToString("N"))).FullName;
+        var root = Directory.CreateDirectory(Path.Combine(parent, "root")).FullName;
+        var inside = Directory.CreateDirectory(Path.Combine(root, "real")).FullName;
+        Directory.CreateDirectory(Path.Combine(inside, "sub"));
+        var outside = Directory.CreateDirectory(Path.Combine(parent, "outside")).FullName;
+        Directory.CreateDirectory(Path.Combine(outside, "sub"));
+        var link = Path.Combine(root, "link");
+        try
+        {
+            if (!TryCreateDirectoryLink(link, inside))
+            {
+                Assert.Skip("Directory link creation is not permitted here; containment units cover the logic.");
+                return;
+            }
+
+            var factory = new ScriptedProcessFactory((_, _) => new ScriptedProcess(
+                ["""{"type":"thread.started","thread_id":"thread-swap"}"""], exitCode: 0));
+            var adapter = new CodexExecAdapter(
+                new CodexExecOptions("do the work", Path.Combine(link, "sub"), root),
+                factory);
+            var sink = new RecordingHandleSink();
+            var ct = TestContext.Current.CancellationToken;
+
+            DeleteDirectoryLink(link);
+            TryCreateDirectoryLink(link, outside).Should().BeTrue();
+
+            var act = () => adapter.StartAsync(StartRequest(), sink, ct).AsTask();
+            var failure = (await act.Should().ThrowAsync<ExternalOperationProviderException>()).Which.Failure;
+            failure.Code.Should().Be("codex.workspace-refused");
+            failure.Kind.Should().Be(ExternalOperationFailureKind.Transport);
+            factory.Spawns.Should().Be(0);
+            sink.Captures.Should().BeEmpty();
+        }
+        finally
+        {
+            DeleteDirectoryLink(link);
+            Directory.Delete(parent, recursive: true);
+        }
+    }
+
+    private static bool TryCreateDirectoryLink(string linkPath, string targetPath)
+    {
+        try
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                    "cmd.exe",
+                    $"/c mklink /J \"{linkPath}\" \"{targetPath}\"")
+                {
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true,
+                });
+                if (process is null)
+                {
+                    return false;
+                }
+
+                process.WaitForExit(10_000);
+                return process.ExitCode == 0 && Directory.Exists(linkPath);
+            }
+
+            Directory.CreateSymbolicLink(linkPath, targetPath);
+            return Directory.Exists(linkPath);
+        }
+        catch (Exception exception) when (
+            exception is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            return false;
+        }
+    }
+
+    private static void DeleteDirectoryLink(string linkPath)
+    {
+        try
+        {
+            if (Directory.Exists(linkPath) || File.Exists(linkPath))
+            {
+                Directory.Delete(linkPath);
+            }
+        }
+        catch (Exception)
+        {
+            // Best-effort cleanup.
+        }
     }
 
     private static string WorkspaceRoot() =>

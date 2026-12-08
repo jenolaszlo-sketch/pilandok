@@ -49,6 +49,7 @@ Penghou.Qingniao.Codex.CodexExecOptions.ApprovedWorkspaceRoot.get -> string!
 Penghou.Qingniao.Codex.CodexExecOptions.CliPath.get -> string!
 Penghou.Qingniao.Codex.CodexExecOptions.CodexExecOptions(string! prompt, string! workspaceDirectory, string! approvedWorkspaceRoot, string! cliPath = "codex", Penghou.Qingniao.Codex.CodexSandboxMode sandbox = Penghou.Qingniao.Codex.CodexSandboxMode.WorkspaceWrite, string? model = null, string? outputSchemaPath = null, long maxOutputBytes = 1048576, bool ephemeral = false) -> void
 Penghou.Qingniao.Codex.CodexExecOptions.Ephemeral.get -> bool
+Penghou.Qingniao.Codex.CodexExecOptions.IsWorkspaceIdentityBound.get -> bool
 Penghou.Qingniao.Codex.CodexExecOptions.Equals(Penghou.Qingniao.Codex.CodexExecOptions? other) -> bool
 Penghou.Qingniao.Codex.CodexExecOptions.MaxOutputBytes.get -> long
 Penghou.Qingniao.Codex.CodexExecOptions.Model.get -> string?

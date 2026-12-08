@@ -206,16 +206,13 @@ public sealed class CodexWorkspaceTests
     {
         var root = CreateTempRoot();
         var outside = CreateTempRoot();
+        var link = Path.Combine(root, "link");
         try
         {
-            var link = Path.Combine(root, "link");
-            try
+            if (!TryCreateDirectoryLink(link, outside))
             {
-                Directory.CreateSymbolicLink(link, outside);
-            }
-            catch (Exception exception) when (exception is UnauthorizedAccessException or IOException)
-            {
-                Assert.Skip($"Symlink creation is not permitted here; escape coverage relies on fake-FS units. ({exception.GetType().Name})");
+                Assert.Skip(
+                    "Directory link creation is not permitted here; containment units cover the logic.");
                 return;
             }
 
@@ -224,6 +221,7 @@ public sealed class CodexWorkspaceTests
         }
         finally
         {
+            DeleteDirectoryLink(link);
             Directory.Delete(root, recursive: true);
             Directory.Delete(outside, recursive: true);
         }
@@ -232,13 +230,40 @@ public sealed class CodexWorkspaceTests
     [Fact]
     public void Validate_before_launch_refuses_swapped_link()
     {
-        // This test verifies a scenario that requires architectural changes to support:
-        // CodexExecOptions stores physically resolved paths at construction time.
-        // Swapping a symlink after options creation does not affect the stored resolved path.
-        // To support this scenario, CodexExecOptions would need to store the original
-        // workspace directory and re-resolve on each ValidateWorkspaceBeforeLaunch call.
-        // This is tracked as a future enhancement (QH-02 extension).
-        Assert.Skip("Symlink swap detection requires storing original paths and re-resolving on validation (architectural change required). Fake-FS units cover the containment logic.");
+        var parent = CreateTempRoot();
+        var outside = CreateTempRoot();
+        var root = Directory.CreateDirectory(Path.Combine(parent, "root")).FullName;
+        var inside = Directory.CreateDirectory(Path.Combine(root, "real")).FullName;
+        Directory.CreateDirectory(Path.Combine(inside, "sub"));
+        Directory.CreateDirectory(Path.Combine(outside, "sub"));
+        var link = Path.Combine(root, "link");
+        try
+        {
+            if (!TryCreateDirectoryLink(link, inside))
+            {
+                Assert.Skip(
+                    "Directory link creation is not permitted here; containment units cover the logic.");
+                return;
+            }
+
+            var options = new CodexExecOptions("do the work", Path.Combine(link, "sub"), root);
+            options.IsWorkspaceIdentityBound.Should().BeTrue();
+            options.ValidateWorkspaceBeforeLaunch().Should().Be(Path.Combine(inside, "sub"));
+
+            DeleteDirectoryLink(link);
+            TryCreateDirectoryLink(link, outside).Should().BeTrue();
+
+            // The corrected contract: a retargeted alias is a containment
+            // refusal, classified as UnauthorizedAccessException.
+            var act = () => options.ValidateWorkspaceBeforeLaunch();
+            act.Should().Throw<UnauthorizedAccessException>();
+        }
+        finally
+        {
+            DeleteDirectoryLink(link);
+            Directory.Delete(parent, recursive: true);
+            Directory.Delete(outside, recursive: true);
+        }
     }
 
     [Fact]
@@ -270,35 +295,29 @@ public sealed class CodexWorkspaceTests
     [Fact]
     public void Rejects_escaping_intermediate_junction()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            Assert.Skip("Interior-link escape is exercised with a Windows junction; fake-FS units cover the logic.");
-            return;
-        }
-
         var parent = CreateTempRoot();
         var outside = CreateTempRoot();
+        var root = Directory.CreateDirectory(Path.Combine(parent, "root")).FullName;
+        Directory.CreateDirectory(Path.Combine(outside, "sub"));
+        var link = Path.Combine(root, "a");
         try
         {
-            var root = Directory.CreateDirectory(Path.Combine(parent, "root")).FullName;
-            Directory.CreateDirectory(Path.Combine(outside, "sub"));
-            var link = Path.Combine(root, "a");
-            if (!TryCreateJunction(link, outside))
+            if (!TryCreateDirectoryLink(link, outside))
             {
-                Assert.Skip("Junction creation is not permitted here; the escape is verified externally.");
+                Assert.Skip(
+                    "Directory link creation is not permitted here; the escape is verified by units.");
                 return;
             }
 
-            // root\a is a junction to outside and root\a\sub exists *through*
-            // it. Directory.Exists(root\a\sub) is true while
-            // ResolveLinkTarget(root\a\sub) is null, so a leaf-only resolver
-            // would accept this escaped path.
+            // The link is an intermediate component: root\a\sub exists *through*
+            // it, while a leaf-only resolver sees no link. A component walk must
+            // still reject the escape.
             var act = () => new CodexExecOptions("do the work", Path.Combine(link, "sub"), root);
             act.Should().Throw<ArgumentException>();
         }
         finally
         {
-            DeleteJunction(Path.Combine(parent, "root", "a"));
+            DeleteDirectoryLink(link);
             if (Directory.Exists(parent))
             {
                 Directory.Delete(parent, recursive: true);
@@ -314,30 +333,27 @@ public sealed class CodexWorkspaceTests
     [Fact]
     public void Accepts_contained_intermediate_junction()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            Assert.Skip("Interior-link containment is exercised with a Windows junction; fake-FS units cover the logic.");
-            return;
-        }
-
         var parent = CreateTempRoot();
+        var root = Directory.CreateDirectory(Path.Combine(parent, "root")).FullName;
+        var real = Directory.CreateDirectory(Path.Combine(root, "real")).FullName;
+        Directory.CreateDirectory(Path.Combine(real, "sub"));
+        var link = Path.Combine(root, "a");
         try
         {
-            var root = Directory.CreateDirectory(Path.Combine(parent, "root")).FullName;
-            var real = Directory.CreateDirectory(Path.Combine(root, "real")).FullName;
-            var link = Path.Combine(root, "a");
-            if (!TryCreateJunction(link, real))
+            if (!TryCreateDirectoryLink(link, real))
             {
-                Assert.Skip("Junction creation is not permitted here; containment is verified externally.");
+                Assert.Skip(
+                    "Directory link creation is not permitted here; containment is verified by units.");
                 return;
             }
 
             var options = new CodexExecOptions("do the work", Path.Combine(link, "sub"), root);
             options.WorkspaceDirectory.Should().Be(Path.Combine(real, "sub"));
+            options.IsWorkspaceIdentityBound.Should().BeTrue();
         }
         finally
         {
-            DeleteJunction(Path.Combine(parent, "root", "a"));
+            DeleteDirectoryLink(link);
             if (Directory.Exists(parent))
             {
                 Directory.Delete(parent, recursive: true);
@@ -345,10 +361,10 @@ public sealed class CodexWorkspaceTests
         }
     }
 
-    private static void DeleteJunction(string linkPath)
+    private static void DeleteDirectoryLink(string linkPath)
     {
         // Remove the link itself before any recursive delete: recursing into a
-        // junction target fails (and would be destructive).
+        // junction or symlink target fails (and would be destructive).
         try
         {
             if (Directory.Exists(linkPath) || File.Exists(linkPath))
@@ -362,28 +378,35 @@ public sealed class CodexWorkspaceTests
         }
     }
 
-    private static bool TryCreateJunction(string linkPath, string targetPath)
+    private static bool TryCreateDirectoryLink(string linkPath, string targetPath)
     {
         try
         {
-            using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
-                "cmd.exe",
-                $"/c mklink /J \"{linkPath}\" \"{targetPath}\"")
+            if (OperatingSystem.IsWindows())
             {
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true,
-            });
-            if (process is null)
-            {
-                return false;
+                using var process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                    "cmd.exe",
+                    $"/c mklink /J \"{linkPath}\" \"{targetPath}\"")
+                {
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true,
+                });
+                if (process is null)
+                {
+                    return false;
+                }
+
+                process.WaitForExit(10_000);
+                return process.ExitCode == 0 && Directory.Exists(linkPath);
             }
 
-            process.WaitForExit(10_000);
-            return process.ExitCode == 0 && Directory.Exists(linkPath);
+            Directory.CreateSymbolicLink(linkPath, targetPath);
+            return Directory.Exists(linkPath);
         }
-        catch (Exception)
+        catch (Exception exception) when (
+            exception is IOException or UnauthorizedAccessException or NotSupportedException)
         {
             return false;
         }

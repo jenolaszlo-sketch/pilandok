@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Pilandok.Security.NegativeControl</RootNamespace>
+    <AssemblyName>Pilandok.Security.NegativeControl</AssemblyName>
+    <Description>Same-program counterexample harness run against the rejected pre-remediation baseline and the remediated source.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Penghou.Qingniao.Codex\Penghou.Qingniao.Codex.csproj" />
+  </ItemGroup>
+
+</Project>
