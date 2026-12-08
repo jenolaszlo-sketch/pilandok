@@ -1,0 +1,95 @@
+{
+  "ExecutionId": "acd0cc5f73e842f0bb79e208d364f59e",
+  "IdempotencyKey": "key-redaction",
+  "PlanId": "plan-0001",
+  "PlanRevision": "sha256:plan/v1:87f5e1acf183ea833f875796f89edee1ed62321f43fc59e4caa5ad0b634354eb",
+  "DefinitionCatalogueVersion": "sha256:planning-stages/v1:5bd53f141fb69897f21ce3fc98a8770fe6cf3c74b11ec4dac0afc7165586699f",
+  "State": "Completed",
+  "Revision": 13,
+  "WorkItems": [
+    {
+      "WorkItemId": "analysis/intake",
+      "StageId": "analyze",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "acd0cc5f73e842f0bb79e208d364f59e:analysis/intake:1:8d54047296a14809833d9d1aa9402fd0",
+      "RuntimeHandle": "leaky|analysis/intake|acd0cc5f73e842f0bb79e208d364f59e:analysis/intake:1:8d54047296a14809833d9d1aa9402fd0",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "runtime ok; Authorization: \u003Credacted\u003E",
+      "LastObservationHash": "sha256:evidence/v1:acd0cc5f73e842f0bb79e208d364f59e:analysis/intake:1:8d54047296a14809833d9d1aa9402fd0",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "code/core",
+      "StageId": "implement",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "acd0cc5f73e842f0bb79e208d364f59e:code/core:1:c1432c5c2e3b405189e8d843527ea99d",
+      "RuntimeHandle": "leaky|code/core|acd0cc5f73e842f0bb79e208d364f59e:code/core:1:c1432c5c2e3b405189e8d843527ea99d",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "runtime ok; Authorization: \u003Credacted\u003E",
+      "LastObservationHash": "sha256:evidence/v1:acd0cc5f73e842f0bb79e208d364f59e:code/core:1:c1432c5c2e3b405189e8d843527ea99d",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "StageId": "verify",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "acd0cc5f73e842f0bb79e208d364f59e:evidence/verify:1:8a323da3a12b4adfad0dba29669e10b0",
+      "RuntimeHandle": "leaky|evidence/verify|acd0cc5f73e842f0bb79e208d364f59e:evidence/verify:1:8a323da3a12b4adfad0dba29669e10b0",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "runtime ok; Authorization: \u003Credacted\u003E",
+      "LastObservationHash": "sha256:evidence/v1:acd0cc5f73e842f0bb79e208d364f59e:evidence/verify:1:8a323da3a12b4adfad0dba29669e10b0",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    }
+  ],
+  "Authorizations": [],
+  "Approvals": [],
+  "Observations": [
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "acd0cc5f73e842f0bb79e208d364f59e:analysis/intake:1:8d54047296a14809833d9d1aa9402fd0",
+      "Outcome": "Succeeded",
+      "Summary": "runtime ok; Authorization: \u003Credacted\u003E",
+      "EvidenceHash": "sha256:evidence/v1:acd0cc5f73e842f0bb79e208d364f59e:analysis/intake:1:8d54047296a14809833d9d1aa9402fd0",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:50.1676469+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "acd0cc5f73e842f0bb79e208d364f59e:code/core:1:c1432c5c2e3b405189e8d843527ea99d",
+      "Outcome": "Succeeded",
+      "Summary": "runtime ok; Authorization: \u003Credacted\u003E",
+      "EvidenceHash": "sha256:evidence/v1:acd0cc5f73e842f0bb79e208d364f59e:code/core:1:c1432c5c2e3b405189e8d843527ea99d",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:50.2033085+00:00"
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "AttemptId": "acd0cc5f73e842f0bb79e208d364f59e:evidence/verify:1:8a323da3a12b4adfad0dba29669e10b0",
+      "Outcome": "Succeeded",
+      "Summary": "runtime ok; Authorization: \u003Credacted\u003E",
+      "EvidenceHash": "sha256:evidence/v1:acd0cc5f73e842f0bb79e208d364f59e:evidence/verify:1:8a323da3a12b4adfad0dba29669e10b0",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:50.242343+00:00"
+    }
+  ],
+  "CreatedAt": "2026-12-08T06:24:50.1372955+00:00",
+  "UpdatedAt": "2026-12-08T06:24:50.2511233+00:00",
+  "CancelRequestKey": null,
+  "TerminalReason": null,
+  "RecoveryNote": null
+}

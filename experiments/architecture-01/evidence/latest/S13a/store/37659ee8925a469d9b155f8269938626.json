@@ -1,0 +1,95 @@
+{
+  "ExecutionId": "37659ee8925a469d9b155f8269938626",
+  "IdempotencyKey": "key-crash-a",
+  "PlanId": "plan-0001",
+  "PlanRevision": "sha256:plan/v1:87f5e1acf183ea833f875796f89edee1ed62321f43fc59e4caa5ad0b634354eb",
+  "DefinitionCatalogueVersion": "sha256:planning-stages/v1:5bd53f141fb69897f21ce3fc98a8770fe6cf3c74b11ec4dac0afc7165586699f",
+  "State": "Completed",
+  "Revision": 16,
+  "WorkItems": [
+    {
+      "WorkItemId": "analysis/intake",
+      "StageId": "analyze",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "37659ee8925a469d9b155f8269938626:analysis/intake:2:10784d8212b14714b7076c3ac40b1c36",
+      "RuntimeHandle": "adapter-a|analysis/intake|37659ee8925a469d9b155f8269938626:analysis/intake:2:10784d8212b14714b7076c3ac40b1c36",
+      "Attempt": 2,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:37659ee8925a469d9b155f8269938626:analysis/intake:2:10784d8212b14714b7076c3ac40b1c36",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "code/core",
+      "StageId": "implement",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "37659ee8925a469d9b155f8269938626:code/core:1:7d349c9219334d70af06af2cbeadc0b2",
+      "RuntimeHandle": "adapter-a|code/core|37659ee8925a469d9b155f8269938626:code/core:1:7d349c9219334d70af06af2cbeadc0b2",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:37659ee8925a469d9b155f8269938626:code/core:1:7d349c9219334d70af06af2cbeadc0b2",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "StageId": "verify",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "37659ee8925a469d9b155f8269938626:evidence/verify:1:b50b3e32c0364501a8c5116e2479a059",
+      "RuntimeHandle": "adapter-a|evidence/verify|37659ee8925a469d9b155f8269938626:evidence/verify:1:b50b3e32c0364501a8c5116e2479a059",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:37659ee8925a469d9b155f8269938626:evidence/verify:1:b50b3e32c0364501a8c5116e2479a059",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    }
+  ],
+  "Authorizations": [],
+  "Approvals": [],
+  "Observations": [
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "37659ee8925a469d9b155f8269938626:analysis/intake:2:10784d8212b14714b7076c3ac40b1c36",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:37659ee8925a469d9b155f8269938626:analysis/intake:2:10784d8212b14714b7076c3ac40b1c36",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.3938651+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "37659ee8925a469d9b155f8269938626:code/core:1:7d349c9219334d70af06af2cbeadc0b2",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:37659ee8925a469d9b155f8269938626:code/core:1:7d349c9219334d70af06af2cbeadc0b2",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.4306758+00:00"
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "AttemptId": "37659ee8925a469d9b155f8269938626:evidence/verify:1:b50b3e32c0364501a8c5116e2479a059",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:37659ee8925a469d9b155f8269938626:evidence/verify:1:b50b3e32c0364501a8c5116e2479a059",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.4656994+00:00"
+    }
+  ],
+  "CreatedAt": "2026-12-08T06:24:49.3312609+00:00",
+  "UpdatedAt": "2026-12-08T06:24:49.4736365+00:00",
+  "CancelRequestKey": null,
+  "TerminalReason": null,
+  "RecoveryNote": "Runtime journal proves no external effect; safe to re-dispatch."
+}
