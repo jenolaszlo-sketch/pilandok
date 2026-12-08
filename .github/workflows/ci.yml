@@ -14,11 +14,6 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-        include:
-          - os: ubuntu-latest
-            temp-dir: /tmp/pilandok-ci
-          - os: windows-latest
-            temp-dir: ${{ runner.temp }}/pilandok-ci
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -32,21 +27,25 @@ jobs:
 
       - name: Prepare temp directory
         run: |
-          mkdir -p "${{ matrix.temp-dir }}"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            mkdir -p "${{ runner.temp }}/pilandok-ci"
+          else
+            mkdir -p /tmp/pilandok-ci
+          fi
         shell: bash
 
       - name: Set temp environment variables (Windows)
         if: runner.os == 'Windows'
         run: |
-          echo "TEMP=${{ matrix.temp-dir }}" >> $GITHUB_ENV
-          echo "TMP=${{ matrix.temp-dir }}" >> $GITHUB_ENV
+          echo "TEMP=${{ runner.temp }}/pilandok-ci" >> $GITHUB_ENV
+          echo "TMP=${{ runner.temp }}/pilandok-ci" >> $GITHUB_ENV
         shell: pwsh
 
       - name: Set temp environment variables (Linux)
         if: runner.os == 'Linux'
         run: |
-          echo "TEMP=${{ matrix.temp-dir }}" >> $GITHUB_ENV
-          echo "TMP=${{ matrix.temp-dir }}" >> $GITHUB_ENV
+          echo "TEMP=/tmp/pilandok-ci" >> $GITHUB_ENV
+          echo "TMP=/tmp/pilandok-ci" >> $GITHUB_ENV
         shell: bash
 
       - name: Build
