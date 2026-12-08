@@ -993,7 +993,7 @@ public sealed class CodexExecAdapterTests
         // To support this scenario, CodexExecOptions would need to store the original
         // workspace directory and re-resolve on each validation call.
         // This is tracked as a future enhancement (QH-02 extension).
-        await Assert.SkipAsync("Symlink swap detection requires storing original paths and re-resolving on validation (architectural change required). Fake-FS units cover the containment logic.");
+        Assert.Skip("Symlink swap detection requires storing original paths and re-resolving on validation (architectural change required). Fake-FS units cover the containment logic.");
     }
 
     private static string WorkspaceRoot() =>
