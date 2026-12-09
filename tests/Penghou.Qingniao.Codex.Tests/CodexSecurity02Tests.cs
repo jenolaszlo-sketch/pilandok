@@ -838,6 +838,46 @@ public sealed class CodexSecurity02Tests
     }
 
     [Fact]
+    public async Task SEC37b_Continuous_output_cannot_extend_the_run_deadline()
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var cli = CreateCliFile(root, "v1");
+            var options = new CodexExecOptions(
+                "p", work, root, cliPath: cli, maxOutputBytes: long.MaxValue)
+            {
+                MaxRunDuration = TimeSpan.FromMilliseconds(400),
+            };
+            var process = new ContinuousProcess();
+            var adapter = new CodexExecAdapter(options, new ScriptedProcessFactory((_, _) => process));
+
+            var receipt = await adapter.StartAsync(StartRequest(), new RecordingHandleSink(), TestContext.Current.CancellationToken);
+            var elapsed = Stopwatch.StartNew();
+            var status = await WaitTerminalAsync(adapter, receipt.Handle);
+            elapsed.Stop();
+
+            status.State.Should().Be(ExternalOperationState.Unknown);
+            status.Failure!.Code.Should().Be("codex.deadline-exceeded",
+                "output volume must not extend a deadline measured from launch");
+            elapsed.Elapsed.Should().BeLessThan(
+                TimeSpan.FromSeconds(20),
+                "continuous output cannot keep the externally observable operation alive");
+            process.Killed.Should().BeTrue();
+
+            var produced = process.LinesProduced;
+            await Task.Delay(250, TestContext.Current.CancellationToken);
+            process.LinesProduced.Should().Be(
+                produced,
+                "terminalizing must stop the pumps; no background reader may survive the operation");
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
     public void SEC38_Non_positive_deadline_is_rejected_at_construction()
     {
         var (root, work) = NewWorkspace();
@@ -1053,6 +1093,51 @@ public sealed class CodexSecurity02Tests
             {
                 release.TrySetResult();
             }
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    /// <summary>A child that emits output forever and never exits on its own.</summary>
+    private sealed class ContinuousProcess : ICodexProcess
+    {
+        private int produced;
+
+        public bool Killed { get; private set; }
+
+        public int LinesProduced => Volatile.Read(ref produced);
+
+        public async IAsyncEnumerable<string> ReadLinesAsync(
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            yield return """{"type":"thread.started","thread_id":"thread-continuous"}""";
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                Interlocked.Increment(ref produced);
+                yield return """{"type":"item.completed","raw":"tick"}""";
+                await Task.Yield();
+            }
+        }
+
+        public async IAsyncEnumerable<string> ReadErrorLinesAsync(
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                yield return "tick";
+                await Task.Yield();
+            }
+        }
+
+        public async Task<int> WaitForExitAsync(CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken).ConfigureAwait(false);
+            return 0;
+        }
+
+        public void Kill()
+        {
+            Killed = true;
         }
 
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
