@@ -115,7 +115,7 @@ public sealed class HufuDelegationAuthorityPreflight : IDelegationAuthorityPrefl
             AuthorityStatus.Permit => DelegationAuthorityPreflightDecision.Permit(
                 new DelegationExecutionAttachment(
                     HufuExecutionAttachment.Kind,
-                    HufuExecutionAttachment.Encode(childContext))),
+                    HufuExecutionAttachment.Encode(delegationId, generation, childContext))),
             AuthorityStatus.Deny => DelegationAuthorityPreflightDecision.Deny(
                 result.ReasonCode ?? "hufu.derivation-denied"),
             _ => DelegationAuthorityPreflightDecision.Unavailable(

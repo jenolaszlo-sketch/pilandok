@@ -12,6 +12,39 @@ namespace Penghou.Qingniao.Hufu.Tests;
 public sealed class HufuProviderStartAuthorizerTests
 {
     [Fact]
+    public async Task Workspace_mismatch_denies_without_authority_contact()
+    {
+        var authority = new AuthorityFake();
+        var authorizer = new HufuProviderStartAuthorizer(
+            authority, "marang", (_, _) => ValueTask.FromResult<(string, string)?>(("tester", "workspace")));
+        var ct = TestContext.Current.CancellationToken;
+
+        var outcome = await authorizer.AuthorizeAsync(
+            new ProviderStartAuthorizationContext(new DelegationId(Guid.NewGuid()), "other-workspace", "codex", 0), ct);
+
+        outcome.Status.Should().Be(ProviderStartAuthorizationStatus.Denied);
+        outcome.ReasonCode.Should().Be("qingniao.start-workspace-mismatch");
+        authority.Requests.Should().BeEmpty(
+            "authority must not be consulted for a start it would misattribute to a different workspace");
+    }
+
+    [Fact]
+    public async Task Workspace_comparison_is_ordinal()
+    {
+        var authority = new AuthorityFake();
+        var authorizer = new HufuProviderStartAuthorizer(
+            authority, "marang", (_, _) => ValueTask.FromResult<(string, string)?>(("tester", "workspace")));
+        var ct = TestContext.Current.CancellationToken;
+
+        var outcome = await authorizer.AuthorizeAsync(
+            new ProviderStartAuthorizationContext(new DelegationId(Guid.NewGuid()), "Workspace", "codex", 0), ct);
+
+        outcome.Status.Should().Be(ProviderStartAuthorizationStatus.Denied);
+        outcome.ReasonCode.Should().Be("qingniao.start-workspace-mismatch");
+        authority.Requests.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task Permitted_start_builds_exact_request_with_snapshot_binding()
     {
         AuthorityRequest? seen = null;

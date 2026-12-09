@@ -69,6 +69,14 @@ public sealed class HufuProviderStartAuthorizer : IProviderStartAuthorizer
             return new ProviderStartAuthorizationOutcome(
                 ProviderStartAuthorizationStatus.Denied, "qingniao.start-binding-unknown");
 
+        // The workspace this start would actually run in is host-owned
+        // configuration. If it disagrees with the binding the authority
+        // decision would be about a different workspace than the one that
+        // executes, so the start is refused before any authority contact.
+        if (!string.Equals(context.Workspace, binding.Value.WorkspaceId, StringComparison.Ordinal))
+            return new ProviderStartAuthorizationOutcome(
+                ProviderStartAuthorizationStatus.Denied, "qingniao.start-workspace-mismatch");
+
         AuthorityRequest request;
         try
         {

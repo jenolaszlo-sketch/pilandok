@@ -33,13 +33,19 @@ public sealed class HufuDelegationAuthorityPreflightTests
             new AuthorityGrantDerivationResult(AuthorityStatus.Permit, grant, "grant-parent", "deriv-1", null));
         var preflight = CreatePreflight(store);
         var ct = TestContext.Current.CancellationToken;
+        var delegation = new DelegationId(Guid.NewGuid());
+        var generation = new NodeGenerationId(Guid.NewGuid());
 
-        var decision = await preflight.PreflightAsync(CreateContext(), ct);
+        var decision = await preflight.PreflightAsync(CreateContext(delegation, generation), ct);
 
         decision.Status.Should().Be(DelegationAuthorityPreflightStatus.Permit);
         decision.ExecutionAttachment.Should().NotBeNull();
         decision.ExecutionAttachment!.Kind.Should().Be(HufuExecutionAttachment.Kind);
-        HufuExecutionAttachment.TryResolve(decision.ExecutionAttachment, out var resolved).Should().BeTrue();
+        HufuExecutionAttachment.TryResolve(
+            decision.ExecutionAttachment,
+            delegation.Value.ToString("D"),
+            generation.Value.ToString("D"),
+            out var resolved).Should().BeTrue();
         resolved.Should().Be(ChildContext);
         store.Calls.Should().Be(1);
         store.LastCommand!.ParentGrantId.Should().Be("grant-parent");
@@ -90,7 +96,7 @@ public sealed class HufuDelegationAuthorityPreflightTests
             ExpiresAt);
         var ct = TestContext.Current.CancellationToken;
 
-        var decision = await preflight.PreflightAsync(CreateContext(requested), ct);
+        var decision = await preflight.PreflightAsync(CreateContext(requested: requested), ct);
 
         decision.Status.Should().Be(DelegationAuthorityPreflightStatus.Deny);
         decision.Reason.Should().Contain("Unknown authority action");
@@ -113,7 +119,7 @@ public sealed class HufuDelegationAuthorityPreflightTests
             ExpiresAt);
         var ct = TestContext.Current.CancellationToken;
 
-        var decision = await preflight.PreflightAsync(CreateContext(requested), ct);
+        var decision = await preflight.PreflightAsync(CreateContext(requested: requested), ct);
 
         decision.Status.Should().Be(DelegationAuthorityPreflightStatus.Deny);
         store.Calls.Should().Be(0);
@@ -160,39 +166,125 @@ public sealed class HufuDelegationAuthorityPreflightTests
     [Fact]
     public void TryResolve_rejects_foreign_kind_malformed_value_and_missing_attachment()
     {
-        HufuExecutionAttachment.TryResolve(null, out var missing).Should().BeFalse();
+        var (delegation, generation) = Binding();
+
+        HufuExecutionAttachment.TryResolve(null, delegation, generation, out var missing).Should().BeFalse();
         missing.Should().BeNull();
 
-        var foreign = new DelegationExecutionAttachment("other.kind", HufuExecutionAttachment.Encode(ChildContext));
-        HufuExecutionAttachment.TryResolve(foreign, out var wrongKind).Should().BeFalse();
+        var foreign = new DelegationExecutionAttachment(
+            "other.kind", HufuExecutionAttachment.Encode(delegation, generation, ChildContext));
+        HufuExecutionAttachment.TryResolve(foreign, delegation, generation, out var wrongKind).Should().BeFalse();
         wrongKind.Should().BeNull();
 
         var malformed = new DelegationExecutionAttachment(HufuExecutionAttachment.Kind, "not-a-context");
-        HufuExecutionAttachment.TryResolve(malformed, out var badValue).Should().BeFalse();
+        HufuExecutionAttachment.TryResolve(malformed, delegation, generation, out var badValue).Should().BeFalse();
         badValue.Should().BeNull();
     }
 
     [Fact]
     public void Attachment_round_trip_is_exact_and_kind_scoped()
     {
-        var value = HufuExecutionAttachment.Encode(ChildContext);
+        var (delegation, generation) = Binding();
+        var value = HufuExecutionAttachment.Encode(delegation, generation, ChildContext);
 
-        HufuExecutionAttachment.Decode(value).Should().Be(ChildContext);
+        HufuExecutionAttachment.Decode(value, delegation, generation).Should().Be(ChildContext);
 
         var attachment = new DelegationExecutionAttachment(HufuExecutionAttachment.Kind, value);
         attachment.Kind.Should().Be("penghou.hufu.authority-context");
-        HufuExecutionAttachment.TryResolve(attachment, out var resolved).Should().BeTrue();
+        HufuExecutionAttachment.TryResolve(attachment, delegation, generation, out var resolved).Should().BeTrue();
         resolved.Should().Be(ChildContext);
     }
+
+    [Fact]
+    public void Attachment_copied_to_another_delegation_is_refused()
+    {
+        var (delegation, generation) = Binding();
+        var attachment = new DelegationExecutionAttachment(
+            HufuExecutionAttachment.Kind,
+            HufuExecutionAttachment.Encode(delegation, generation, ChildContext));
+
+        HufuExecutionAttachment.TryResolve(
+            attachment, Guid.NewGuid().ToString("D"), generation, out var resolved).Should().BeFalse();
+        resolved.Should().BeNull();
+    }
+
+    [Fact]
+    public void Attachment_from_an_earlier_generation_is_refused()
+    {
+        var (delegation, generation) = Binding();
+        var attachment = new DelegationExecutionAttachment(
+            HufuExecutionAttachment.Kind,
+            HufuExecutionAttachment.Encode(delegation, generation, ChildContext));
+
+        HufuExecutionAttachment.TryResolve(
+            attachment, delegation, Guid.NewGuid().ToString("D"), out var resolved).Should().BeFalse();
+        resolved.Should().BeNull();
+    }
+
+    [Fact]
+    public void Legacy_unbound_encoding_is_refused_not_upgraded()
+    {
+        var (delegation, generation) = Binding();
+        static string Field(string value) =>
+            Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(value));
+        var legacy = string.Join(
+            ".",
+            "hufu-context-v1",
+            Field(ChildContext.TenantId),
+            Field(ChildContext.SubjectId),
+            Field(ChildContext.RunId),
+            Field(ChildContext.RevisionId),
+            Field(ChildContext.FenceId));
+        var attachment = new DelegationExecutionAttachment(HufuExecutionAttachment.Kind, legacy);
+
+        HufuExecutionAttachment.TryResolve(attachment, delegation, generation, out var resolved).Should().BeFalse();
+        resolved.Should().BeNull();
+    }
+
+    [Fact]
+    public void Attachment_value_is_not_a_mac_so_consumers_must_revalidate_the_context()
+    {
+        // Documented limit of this boundary: with no host-owned key there is
+        // no authenticity. A party that can author the value for the correct
+        // delegation can fabricate context fields, so a resolvable attachment
+        // is never sufficient authority on its own. This test exists to keep
+        // the residual honest and would need to be replaced, not relaxed, if a
+        // keyed encoding is ever introduced.
+        var (delegation, generation) = Binding();
+        static string Field(string value) =>
+            Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(value));
+        var forged = string.Join(
+            ".",
+            HufuExecutionAttachment.EncodingVersion,
+            Field(delegation),
+            Field(generation),
+            Field("other-tenant"),
+            Field(ChildContext.SubjectId),
+            Field(ChildContext.RunId),
+            Field(ChildContext.RevisionId),
+            Field(ChildContext.FenceId));
+
+        HufuExecutionAttachment.TryResolve(
+            new DelegationExecutionAttachment(HufuExecutionAttachment.Kind, forged),
+            delegation,
+            generation,
+            out var resolved).Should().BeTrue("the encoding is not a MAC; consumer revalidation is mandatory");
+        resolved!.TenantId.Should().Be("other-tenant");
+    }
+
+    private static (string Delegation, string Generation) Binding() =>
+        (Guid.NewGuid().ToString("D"), Guid.NewGuid().ToString("D"));
 
     private static HufuDelegationAuthorityPreflight CreatePreflight(IAuthorityDerivationStore store) =>
         new(store, Actor, ParentContext, (_, _) => ChildContext);
 
     private static DelegationAuthorityPreflightContext CreateContext(
+        DelegationId? delegationId = null,
+        NodeGenerationId? generation = null,
         Penghou.Qingniao.RequestedAuthority? requested = null) =>
         new(
-            new DelegationId(Guid.NewGuid()),
-            new NodeGenerationId(Guid.NewGuid()),
+            delegationId ?? new DelegationId(Guid.NewGuid()),
+            generation ?? new NodeGenerationId(Guid.NewGuid()),
             "grant-parent",
             requested ?? new Penghou.Qingniao.RequestedAuthority(
                 ["ReadFile"],
