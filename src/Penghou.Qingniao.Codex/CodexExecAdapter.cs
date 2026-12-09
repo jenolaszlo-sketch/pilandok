@@ -1392,16 +1392,17 @@ public sealed class CodexExecAdapter : IExternalOperationProvider
                 {
                     Process.Kill();
                 }
-                catch (Exception exception) when (IsKillSwallowable(exception))
+                catch (InvalidOperationException)
                 {
                     // Already exited between the intent and the kill.
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {
-                    // A kill that fails for a reason other than an exit race is
-                    // recorded: termination then stays unconfirmed and the run
-                    // deadline bounds the child. It never propagates as an
-                    // unclassified crash and never downgrades silently.
+                    // A kill that fails for any other reason (for example
+                    // access denied) is recorded: termination then stays
+                    // unconfirmed and the run deadline bounds the child. It
+                    // never propagates as an unclassified crash and never
+                    // downgrades silently.
                     Fail(new ExternalOperationFailure(
                         ExternalOperationFailureKind.Transport, "codex.kill-failed",
                         $"Kill request failed: {exception.GetType().Name}; termination remains unconfirmed.",

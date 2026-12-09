@@ -38,33 +38,44 @@ internal sealed class SchemaRefusedException : UnauthorizedAccessException
 /// admission and launch) is a refusal, never a spawn.
 /// </summary>
 /// <remarks>
+/// Two complementary pins are recorded at admission and re-verified at
+/// launch: the filesystem object identity (substitution / re-pointing) and a
+/// SHA-256 content hash (in-place content rewrite of the same file object).
 /// This is an application-level trust boundary within profile S1, not an
 /// OS-enforced isolation: the residual interval between verification and the
-/// OS process creation is not closed (same documented TOCTOU as QH-02). A CLI
-/// update legitimately changes the executable identity; the host must then
-/// admit fresh options. That is deliberate: silent in-place updates of the
-/// executable would otherwise be indistinguishable from substitution.
+/// OS process creation is not closed (same documented TOCTOU as QH-02), and
+/// the pinned location itself must sit where the subordinate cannot write
+/// (the same trusted-host-configuration prerequisite as the approved root).
+/// A CLI update legitimately changes both pins; the host must then admit
+/// fresh options. That is deliberate: silent executable updates would
+/// otherwise be indistinguishable from substitution.
 /// </remarks>
 internal sealed class ExecutableAdmission
 {
     private readonly string requestedCliPath;
     private readonly string resolvedCliPath;
     private readonly string? cliIdentity;
+    private readonly string? cliHash;
     private readonly string? schemaPath;
     private readonly string? schemaIdentity;
+    private readonly string? schemaHash;
 
     private ExecutableAdmission(
         string requestedCliPath,
         string resolvedCliPath,
         string? cliIdentity,
+        string? cliHash,
         string? schemaPath,
-        string? schemaIdentity)
+        string? schemaIdentity,
+        string? schemaHash)
     {
         this.requestedCliPath = requestedCliPath;
         this.resolvedCliPath = resolvedCliPath;
         this.cliIdentity = cliIdentity;
+        this.cliHash = cliHash;
         this.schemaPath = schemaPath;
         this.schemaIdentity = schemaIdentity;
+        this.schemaHash = schemaHash;
     }
 
     /// <summary>Gets whether the executable existed at admission and was identity-pinned.</summary>
@@ -76,10 +87,14 @@ internal sealed class ExecutableAdmission
     /// <summary>
     /// Creates the admission. <paramref name="cliPath"/> is host
     /// configuration. The schema, when supplied, must exist at admission and
-    /// is identity-pinned as trusted host configuration.
+    /// is identity-pinned as trusted host configuration. Both existing files
+    /// are additionally content-hashed (SHA-256): object identity alone does
+    /// not detect an in-place content rewrite of the same file object, so the
+    /// hash is the content-integrity half of the pin and the identity is the
+    /// substitution half.
     /// </summary>
     /// <exception cref="ArgumentException">Invalid configuration.</exception>
-    /// <exception cref="PlatformNotSupportedException">The host cannot establish file identity.</exception>
+    /// <exception cref="PlatformNotSupportedException">The host cannot establish file identity or read the file for hashing.</exception>
     public static ExecutableAdmission Create(string cliPath, string? outputSchemaPath)
     {
         if (!WorkspaceIdentity.IsSupported)
@@ -89,15 +104,25 @@ internal sealed class ExecutableAdmission
         }
 
         var resolvedCli = ResolveExecutable(cliPath);
-        var cliIdentity = WorkspaceIdentity.TryGetFile(resolvedCli);
-        if (File.Exists(resolvedCli) && cliIdentity is null)
+        string? cliIdentity = null;
+        string? cliHash = null;
+        if (File.Exists(resolvedCli))
         {
-            throw new PlatformNotSupportedException(
-                "File identity cannot be established for the CLI executable; admission is refused.");
+            cliIdentity = WorkspaceIdentity.TryGetFile(resolvedCli);
+            if (cliIdentity is null)
+            {
+                throw new PlatformNotSupportedException(
+                    "File identity cannot be established for the CLI executable; admission is refused.");
+            }
+
+            cliHash = HashFile(resolvedCli)
+                ?? throw new PlatformNotSupportedException(
+                    "The CLI executable cannot be read for content hashing; admission is refused.");
         }
 
         string? schemaPath = null;
         string? schemaIdentity = null;
+        string? schemaHash = null;
         if (outputSchemaPath is not null)
         {
             schemaPath = Path.GetFullPath(outputSchemaPath);
@@ -114,9 +139,13 @@ internal sealed class ExecutableAdmission
                 throw new PlatformNotSupportedException(
                     "File identity cannot be established for the output schema; admission is refused.");
             }
+
+            schemaHash = HashFile(schemaPath)
+                ?? throw new PlatformNotSupportedException(
+                    "The output schema cannot be read for content hashing; admission is refused.");
         }
 
-        return new ExecutableAdmission(cliPath, resolvedCli, cliIdentity, schemaPath, schemaIdentity);
+        return new ExecutableAdmission(cliPath, resolvedCli, cliIdentity, cliHash, schemaPath, schemaIdentity, schemaHash);
     }
 
     /// <summary>
@@ -156,7 +185,7 @@ internal sealed class ExecutableAdmission
 
         if (File.Exists(resolved))
         {
-            if (cliIdentity is null)
+            if (cliIdentity is null || cliHash is null)
             {
                 // The file appeared after admission (for example an attacker
                 // dropped it onto a PATH entry): refuse rather than spawn an
@@ -169,6 +198,19 @@ internal sealed class ExecutableAdmission
             {
                 // Replaced, updated in place, or re-pointed through a link.
                 throw new ExecutableRefusedException("executable-identity-changed");
+            }
+
+            var currentHash = HashFile(resolved);
+            if (currentHash is null)
+            {
+                throw new ExecutableRefusedException("executable-unreadable");
+            }
+
+            if (!string.Equals(currentHash, cliHash, StringComparison.OrdinalIgnoreCase))
+            {
+                // Same file object, rewritten content: identity alone would
+                // miss this; the content hash catches it.
+                throw new ExecutableRefusedException("executable-content-changed");
             }
         }
         else if (cliIdentity is not null)
@@ -188,9 +230,35 @@ internal sealed class ExecutableAdmission
             {
                 throw new SchemaRefusedException("schema-identity-changed");
             }
+
+            var currentSchemaHash = HashFile(schemaPath);
+            if (currentSchemaHash is null)
+            {
+                throw new SchemaRefusedException("schema-unreadable");
+            }
+
+            if (!string.Equals(currentSchemaHash, schemaHash, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new SchemaRefusedException("schema-content-changed");
+            }
         }
 
         return resolved;
+    }
+
+    /// <summary>SHA-256 content hash of a file, or null when it cannot be read.</summary>
+    private static string? HashFile(string path)
+    {
+        try
+        {
+            using var stream = File.OpenRead(path);
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            return Convert.ToHexString(sha.ComputeHash(stream));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            return null;
+        }
     }
 
     /// <summary>
