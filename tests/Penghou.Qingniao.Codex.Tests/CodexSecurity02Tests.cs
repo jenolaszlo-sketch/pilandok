@@ -513,6 +513,43 @@ public sealed class CodexSecurity02Tests
     }
 
     [Fact]
+    public async Task SEC31b_Blocked_stdin_transmission_never_blocks_the_operation()
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            // Far more than any OS pipe buffer, delivered to a child that
+            // never reads stdin. The write is asynchronous, so the observable
+            // start cannot be held hostage by a blocked transmission; the
+            // kill closes the pipe and ends the writer.
+            var prompt = new string('x', 4 * 1024 * 1024);
+            var (cli, arguments) = OperatingSystem.IsWindows()
+                ? ((string Cli, string[] Arguments))(Environment.GetEnvironmentVariable("ComSpec") ?? "cmd.exe", ["/c", "ping -n 30 127.0.0.1 >nul"])
+                : ("/bin/sh", ["-c", "sleep 30"]);
+
+            var elapsed = Stopwatch.StartNew();
+            var process = new ProcessCodexProcessFactory().Start(
+                new CodexProcessInvocation(cli, arguments, work) { PromptViaStandardInput = prompt });
+            elapsed.Stop();
+
+            elapsed.Elapsed.Should().BeLessThan(
+                TimeSpan.FromSeconds(5),
+                "spawning and starting the prompt write cannot wait for a child that never reads");
+
+            process.Kill();
+            var dispose = process.DisposeAsync().AsTask();
+            var finished = await Task.WhenAny(
+                dispose, Task.Delay(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
+            finished.Should().BeSameAs(dispose, "disposal must not wait on a blocked stdin writer");
+            await dispose;
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
     public async Task SEC32_Resume_invocation_carries_no_prompt_and_no_stdin_positional()
     {
         var (root, work) = NewWorkspace();
