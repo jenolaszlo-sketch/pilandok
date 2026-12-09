@@ -1115,7 +1115,7 @@ public sealed class CodexSecurity02Tests
             {
                 Interlocked.Increment(ref produced);
                 yield return """{"type":"item.completed","raw":"tick"}""";
-                await Task.Yield();
+                await Task.Delay(2, cancellationToken);
             }
         }
 
@@ -1125,7 +1125,7 @@ public sealed class CodexSecurity02Tests
             while (!cancellationToken.IsCancellationRequested)
             {
                 yield return "tick";
-                await Task.Yield();
+                await Task.Delay(2, cancellationToken);
             }
         }
 
