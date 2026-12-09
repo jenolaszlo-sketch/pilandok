@@ -19,9 +19,10 @@ no workflow activation, no tag — by design; owner review is the stop boundary.
 | --- | --- |
 | Branch | `commission/pilandok-integration-01` |
 | Code head (pre-evidence) | `1ce8d2957f345d783fef2ebde7faa2a5d8b482ce` |
-| Evidence commit (sealed head) | pending |
+| Evidence commit (CI-qualified head) | `b169d5f6bdd03277dfdcadb93584adbae7585d2a` |
+| Sealing commit (docs/manifest only, diff vs b169d5f touches `integration/` docs) | recorded in manifest below |
 | Remote | `https://github.com/jenolaszlo-sketch/pilandok` |
-| Hosted CI run | pending (D-PI135) |
+| Hosted CI run | **48389638811 — success, ubuntu-latest + windows-latest, head b169d5f** (D-PI135) |
 | Mirror root | `D:\projects\pilandok\integration\INTEGRATION-01\` |
 
 ## Evidence inventory and SHA-256 manifest
