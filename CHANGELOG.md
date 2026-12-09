@@ -7,6 +7,22 @@ releases may still revise public contracts; every public API is tracked in
 
 ## Unreleased
 
+- SECURITY-02 (adjacent findings F1–F7): the Codex adapter now admits and
+  re-verifies the CLI and output schema by filesystem identity plus SHA-256
+  content hash immediately before spawn (refusals name the class, never the
+  path); builds an explicit child environment allowlist by default (with
+  additive host variables and an explicitly weaker full-inherit mode); sends
+  the prompt over stdin (`-`) instead of argv; treats malformed protocol
+  records as a first-failure-wins `codex.protocol-malformed` failure; records
+  non-exit-race kill failures as `codex.kill-failed` with an unconfirmed
+  termination report; and bounds every run with `MaxRunDuration`. Public API is
+  additive except the Hufu attachment encoding: `HufuExecutionAttachment`
+  moves to `hufu-context-v2`, binds values to the delegation and generation
+  they were issued for, and `Encode`/`Decode`/`TryResolve` now require that
+  binding (a preview-breaking change). The value is explicitly **not** a MAC:
+  consumers must revalidate a resolved context against host-owned state.
+  `HufuProviderStartAuthorizer` refuses a start whose workspace differs from
+  the host-resolved delegation binding.
 - SDK/app-server comparison (M3 follow-up, docs-only): [ADR 0019](docs/decisions/0019-codex-appserver-comparison.md)
   stays on `codex exec --json` — no official .NET SDK exists, the long-lived
   server cuts against the disposable-process failure model, and in-turn
