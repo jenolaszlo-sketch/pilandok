@@ -1,0 +1,27 @@
+﻿{
+    "stryker-config":  {
+                           "project":  "Penghou.Guihua.csproj",
+                           "target-framework":  "net10.0",
+                           "configuration":  "Release",
+                           "mutate":  [
+                                          "**/*.cs"
+                                      ],
+                           "mutation-level":  "Standard",
+                           "concurrency":  4,
+                           "reporters":  [
+                                             "Json",
+                                             "Html",
+                                             "Markdown",
+                                             "Progress"
+                                         ],
+                           "coverage-analysis":  "off",
+                           "disable-bail":  true,
+                           "thresholds":  {
+                                              "high":  80,
+                                              "low":  70,
+                                              "break":  70
+                                          },
+                           "solution":  "Pilandok.slnx",
+                           "test-runner":  "mtp"
+                       }
+}

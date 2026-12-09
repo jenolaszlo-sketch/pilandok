@@ -1,0 +1,27 @@
+﻿{
+    "stryker-config":  {
+                           "project":  "Penghou.Qingniao.Hufu.csproj",
+                           "target-framework":  "net10.0",
+                           "configuration":  "Release",
+                           "mutate":  [
+                                          "**/HufuExecutionAttachment.cs"
+                                      ],
+                           "mutation-level":  "Standard",
+                           "concurrency":  4,
+                           "reporters":  [
+                                             "Json",
+                                             "Html",
+                                             "Markdown",
+                                             "Progress"
+                                         ],
+                           "coverage-analysis":  "off",
+                           "disable-bail":  true,
+                           "thresholds":  {
+                                              "high":  80,
+                                              "low":  60,
+                                              "break":  0
+                                          },
+                           "solution":  "Pilandok.slnx",
+                           "test-runner":  "mtp"
+                       }
+}

@@ -898,6 +898,109 @@ public sealed class CodexSecurity02Tests
         }
     }
 
+    // ------------------------------------------- mutation witnesses (Phase F)
+    // Targeted negative/boundary tests added because the INTEGRATION-01 mutation
+    // baseline left specific mutants alive in the security-sensitive files
+    // (CodexEnvironmentPolicy, CodexJsonlEvent). Each test kills at least one
+    // recorded survivor (see D-PI122/D-PI124).
+
+    [Theory]
+    [InlineData("=x")]            // empty name before '='
+    [InlineData("A=B")]           // '=' inside the name
+    public void MW_F2_Malformed_environment_key_is_rejected_at_construction(string key)
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var cli = CreateCliFile(root, "v1");
+            var options = new CodexExecOptions("p", work, root, cliPath: cli)
+            {
+                AdditionalEnvironmentVariables = new Dictionary<string, string> { [key] = "x" },
+            };
+            var act = () => new CodexExecAdapter(
+                options, new ScriptedProcessFactory((_, _) => new ScriptedProcess(CliSuccess("t"), 0)));
+            act.Should().Throw<ArgumentException>(
+                "environment variable names must be non-empty and contain no '='");
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
+    public void MW_F2_Environment_key_with_null_character_is_rejected()
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var cli = CreateCliFile(root, "v1");
+            var options = new CodexExecOptions("p", work, root, cliPath: cli)
+            {
+                AdditionalEnvironmentVariables = new Dictionary<string, string> { ["A\0B"] = "x" },
+            };
+            var act = () => new CodexExecAdapter(
+                options, new ScriptedProcessFactory((_, _) => new ScriptedProcess(CliSuccess("t"), 0)));
+            act.Should().Throw<ArgumentException>();
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
+    public void MW_F2_Environment_value_with_null_character_is_rejected()
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var cli = CreateCliFile(root, "v1");
+            var options = new CodexExecOptions("p", work, root, cliPath: cli)
+            {
+                AdditionalEnvironmentVariables = new Dictionary<string, string> { ["OK"] = "x\0y" },
+            };
+            var act = () => new CodexExecAdapter(
+                options, new ScriptedProcessFactory((_, _) => new ScriptedProcess(CliSuccess("t"), 0)));
+            act.Should().Throw<ArgumentException>(
+                "environment variable values must not contain null characters");
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
+    public void MW_F4_Non_object_usage_falls_back_to_flat_token_fields()
+    {
+        var parsed = CodexJsonlEvent.TryParse(
+            """{"type":"turn.completed","usage":5,"input_tokens":7}""");
+        var completed = parsed.Should().BeOfType<CodexJsonlEvent.TurnCompleted>().Subject;
+        completed.Usage.Should().BeEquivalentTo(new CodexJsonlEvent.CodexUsage(7, null, null),
+            "a non-object usage member must not shadow flat event-level token fields");
+    }
+
+    [Fact]
+    public void MW_F4_Partial_usage_is_preserved_not_discarded()
+    {
+        var parsed = CodexJsonlEvent.TryParse(
+            """{"type":"turn.completed","usage":{"input_tokens":5}}""");
+        var completed = parsed.Should().BeOfType<CodexJsonlEvent.TurnCompleted>().Subject;
+        completed.Usage.Should().BeEquivalentTo(new CodexJsonlEvent.CodexUsage(5, null, null),
+            "partial usage is schema-tolerated; only a fully absent usage is null");
+    }
+
+    [Fact]
+    public void MW_F4_Zero_token_counts_are_valid_usage()
+    {
+        var parsed = CodexJsonlEvent.TryParse(
+            """{"type":"turn.completed","usage":{"input_tokens":0,"output_tokens":0}}""");
+        var completed = parsed.Should().BeOfType<CodexJsonlEvent.TurnCompleted>().Subject;
+        completed.Usage.Should().BeEquivalentTo(new CodexJsonlEvent.CodexUsage(0, null, 0),
+            "zero is a valid token count, not a missing one");
+    }
+
     // ------------------------------------------------------------- helpers
 
     private static CodexExecAdapter CreateAdapterFor(
