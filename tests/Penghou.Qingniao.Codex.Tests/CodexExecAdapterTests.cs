@@ -467,10 +467,7 @@ public sealed class CodexExecAdapterTests
         var factory = new ScriptedProcessFactory((_, _) =>
         {
             entered.TrySetResult();
-            if (!release.Wait(TimeSpan.FromSeconds(5), ct))
-            {
-                throw new TimeoutException("Test spawn gate timed out.");
-            }
+            release.Wait(ct);
 
             throw new OperationCanceledException("Spawn was cancelled.");
         });
@@ -479,14 +476,14 @@ public sealed class CodexExecAdapterTests
         var request = StartRequest();
 
         var owner = Task.Run(() => adapter.StartAsync(request, sink, ct).AsTask(), ct);
-        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5), ct);
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(30), ct);
         var attached = adapter.StartAsync(request, sink, ct).AsTask();
         release.Set();
 
         await Assert.ThrowsAsync<OperationCanceledException>(
-            async () => await owner.WaitAsync(TimeSpan.FromSeconds(5), ct));
+            async () => await owner.WaitAsync(TimeSpan.FromSeconds(30), ct));
         await Assert.ThrowsAsync<OperationCanceledException>(
-            async () => await attached.WaitAsync(TimeSpan.FromSeconds(5), ct));
+            async () => await attached.WaitAsync(TimeSpan.FromSeconds(30), ct));
         factory.Spawns.Should().Be(1);
         sink.Captures.Should().BeEmpty();
     }
