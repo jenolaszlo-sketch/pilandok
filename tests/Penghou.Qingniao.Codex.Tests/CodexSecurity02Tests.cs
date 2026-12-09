@@ -92,6 +92,76 @@ public sealed class CodexSecurity02Tests
     }
 
     [Fact]
+    public async Task SEC21c_Executable_replaced_by_symlink_is_refused_where_links_are_available()
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var cli = CreateCliFile(root, "v1");
+            var options = new CodexExecOptions("do the work", work, root, cliPath: cli);
+            var factory = new ScriptedProcessFactory((_, _) => new ScriptedProcess(CliSuccess("thread-f1c"), 0));
+            var adapter = new CodexExecAdapter(options, factory);
+
+            var target = Path.Combine(root, "target-cli");
+            File.WriteAllText(target, "v2-target");
+            File.Delete(cli);
+            try
+            {
+                File.CreateSymbolicLink(cli, target);
+            }
+            catch (Exception exception) when (exception is UnauthorizedAccessException or IOException or PlatformNotSupportedException)
+            {
+                // Link creation is privileged on this host; the identity and
+                // hash pins are exercised by substitution/rewrite elsewhere
+                // and this control runs on the Linux CI leg.
+                return;
+            }
+
+            var act = () => adapter.StartAsync(StartRequest(), new RecordingHandleSink(), TestContext.Current.CancellationToken).AsTask();
+            var failure = (await act.Should().ThrowAsync<ExternalOperationProviderException>()).Which.Failure!;
+            failure.Code.Should().Be("codex.executable-refused");
+            failure.Summary.Should().Match(s =>
+                s.Contains("executable-identity-changed", StringComparison.Ordinal)
+                || s.Contains("executable-content-changed", StringComparison.Ordinal));
+            factory.Spawns.Should().Be(0);
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
+    public async Task SEC21d_A_legitimate_update_is_admitted_only_through_fresh_options()
+    {
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var cli = CreateCliFile(root, "v1");
+            var first = new CodexExecOptions("do the work", work, root, cliPath: cli);
+
+            File.WriteAllText(cli, "v2-updated");
+            var factory = new ScriptedProcessFactory((_, _) => new ScriptedProcess(CliSuccess("thread-f1d"), 0));
+            var stale = new CodexExecAdapter(first, factory);
+            var act = () => stale.StartAsync(StartRequest(), new RecordingHandleSink(), TestContext.Current.CancellationToken).AsTask();
+            (await act.Should().ThrowAsync<ExternalOperationProviderException>()).Which.Failure!.Code
+                .Should().Be("codex.executable-refused");
+            factory.Spawns.Should().Be(0);
+
+            // Re-admission through fresh host configuration accepts the update.
+            var fresh = new CodexExecOptions("do the work", work, root, cliPath: cli);
+            var adapter = new CodexExecAdapter(fresh, factory);
+            var receipt = await adapter.StartAsync(StartRequest(), new RecordingHandleSink(), TestContext.Current.CancellationToken);
+            (await WaitTerminalAsync(adapter, receipt.Handle)).State.Should().Be(ExternalOperationState.Succeeded);
+            factory.Spawns.Should().Be(1);
+        }
+        finally
+        {
+            TryDelete(root);
+        }
+    }
+
+    [Fact]
     public async Task SEC22_Schema_replacement_after_admission_is_refused_without_spawn()
     {
         var (root, work) = NewWorkspace();
