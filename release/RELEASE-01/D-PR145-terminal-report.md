@@ -33,12 +33,12 @@
 25. Content inspection: correct IDs/versions/licenses/TFMs/deps; canary scan clean (D-PR125).
 26. Reproducibility: independent rebuild → all inner files byte-identical; container bytes differ only by zip timestamps (D-PR126).
 27. Full regression on branch: 1,341 passed / 0 failed (net8.0+net10.0, Windows) (D-PR128).
-28. Hosted CI run `48610218222` on the pushed head: success on ubuntu-latest + windows-latest (D-PR129).
+28. Hosted CI on the pushed heads: run `48610218222` @ `771227e` and run `48615558430` @ final sealed head — both **success on ubuntu-latest + windows-latest** (fresh hosted clones, i.e. recovery-grade build+test+pack at the sealed head) (D-PR129).
 29. Package-only consumers (net8.0 + net10.0) against the isolated feed with source mapping: 23/23 checks pass each; all 7 served only by the local feed, isolated cache (D-PR130).
 30. Mixed-version probes: published set still restores; mixed Hufu .6 + core .7 unifies and fails closed on v1; no insecure mixed resolution (D-PR131).
 31. Doc samples compile and run package-only at `0.1.0-preview.7` (D-PR132).
 32. Branch pushed; draft PR #4 open; PRs #1–#3 untouched (D-PR133).
-33. Fresh-clone recovery: head == remote, versions correct, workflows disabled, build+test green (1,341) (D-PR134).
+33. Fresh-clone recovery: local fresh clone at `771227e` — head == remote, versions correct, workflows disabled, build+test green (1,341) (D-PR134); the sealed final head is additionally proven by hosted CI run `48615558430` (fresh runner clones).
 34. Release docs/notes/migration prepared; publish workflow reviewed — **scope gap: packs/checks only 4 of 7 packages; must be fixed before activation**; publication procedure + partial-failure plan + post-publish verification plan prepared, none executed (D-PR135–141).
 35. Roadmap carries all owner-acknowledged qualifications as open debt (D-PR142).
 36. Sealed: commit + push + mirror + manifest extension + recompute-verify (D-PR143, this file's seal section).
