@@ -58,31 +58,37 @@ Pilandok consolidates two complementary Penghou components into a unified platfo
 
 ## Current Package Versions
 
-All packages are published as **previews** on NuGet:
+All packages are **previews** on NuGet. The current unified release candidate is
+**`0.1.0-preview.7`** (all seven packages):
 
 | Package | Version | Target Frameworks |
 |---------|---------|-------------------|
-| `Penghou.Guihua` | 0.1.0-preview.2 | net8.0, net10.0 |
-| `Penghou.Guihua.Baize` | 0.1.0-preview.2 | net8.0, net10.0 |
-| `Penghou.Guihua.Zhinu` | 0.1.0-preview.2 | net8.0, net10.0 |
-| `Penghou.Qingniao.Abstractions` | 0.1.0-preview.6 | net8.0, net10.0 |
-| `Penghou.Qingniao` | 0.1.0-preview.6 | net8.0, net10.0 |
-| `Penghou.Qingniao.Codex` | 0.1.0-preview.6 | net8.0, net10.0 |
-| `Penghou.Qingniao.Hufu` | 0.1.0-preview.6 | net8.0, net10.0 |
+| `Penghou.Guihua` | 0.1.0-preview.7 | net8.0, net10.0 |
+| `Penghou.Guihua.Baize` | 0.1.0-preview.7 | net8.0, net10.0 |
+| `Penghou.Guihua.Zhinu` | 0.1.0-preview.7 | net8.0, net10.0 |
+| `Penghou.Qingniao.Abstractions` | 0.1.0-preview.7 | net8.0, net10.0 |
+| `Penghou.Qingniao` | 0.1.0-preview.7 | net8.0, net10.0 |
+| `Penghou.Qingniao.Codex` | 0.1.0-preview.7 | net8.0, net10.0 |
+| `Penghou.Qingniao.Hufu` | 0.1.0-preview.7 | net8.0, net10.0 |
+
+> Note: previously published Qingniao previews (`0.1.0-preview.1`–`.6`) are licensed
+> AGPL-3.0-only; from `0.1.0-preview.7` all packages are Apache-2.0 (see
+> `docs/decisions/0022-licensing-unification-apache-2.0.md`). Guihua previews
+> `.1`–`.2` were already Apache-2.0.
 
 ### Installation
 
 ```bash
 # Guihua packages
-dotnet add package Penghou.Guihua --version 0.1.0-preview.2
-dotnet add package Penghou.Guihua.Baize --version 0.1.0-preview.2
-dotnet add package Penghou.Guihua.Zhinu --version 0.1.0-preview.2
+dotnet add package Penghou.Guihua --version 0.1.0-preview.7
+dotnet add package Penghou.Guihua.Baize --version 0.1.0-preview.7
+dotnet add package Penghou.Guihua.Zhinu --version 0.1.0-preview.7
 
 # Qingniao packages
-dotnet add package Penghou.Qingniao.Abstractions --version 0.1.0-preview.6
-dotnet add package Penghou.Qingniao --version 0.1.0-preview.6
-dotnet add package Penghou.Qingniao.Codex --version 0.1.0-preview.6
-dotnet add package Penghou.Qingniao.Hufu --version 0.1.0-preview.6
+dotnet add package Penghou.Qingniao.Abstractions --version 0.1.0-preview.7
+dotnet add package Penghou.Qingniao --version 0.1.0-preview.7
+dotnet add package Penghou.Qingniao.Codex --version 0.1.0-preview.7
+dotnet add package Penghou.Qingniao.Hufu --version 0.1.0-preview.7
 ```
 
 ## Implemented Capabilities
@@ -112,11 +118,11 @@ dotnet add package Penghou.Qingniao.Hufu --version 0.1.0-preview.6
 |--------|--------|
 | **Build** | ✅ Release builds on net8.0 and net10.0 |
 | **Format** | ✅ dotnet format verified |
-| **Tests** | ✅ 81 Guihua tests pass; 966 Qingniao core tests pass |
+| **Tests** | ✅ 1,341 tests pass (net8.0 + net10.0) |
 | **Coverage** | ✅ Gates enforced in CI (Qingniao: 65-70% line/branch) |
 | **Packaging** | ✅ Symbols included, deterministic builds |
 | **API Validation** | ✅ PublicAPI.Shipped/Unshipped tracked (Qingniao); preview churn (Guihua) |
-| **Publication** | ✅ Tag-triggered, OIDC to NuGet, skip-duplicate |
+| **Publication** | ⏸ Prepared (tag-triggered publish workflow); **disabled** pending owner gate (`publish.yml.disabled`) |
 
 **Known Limitations:**
 - Guihua: PublicApiAnalyzers suppressed during preview (RS0026, RS0027, CS1591)
@@ -148,7 +154,7 @@ This repository is the result of **PILANDOK-CONSOLIDATION-01** commission, which
 - ✅ Historical tags preserved (with collision mapping: `guihua/v0.1.0-preview.*`)
 - ✅ Divergent branches preserved (`codex/aaaw-m1-qingniao`)
 - ✅ No squashing, rebasing, or history rewriting
-- ✅ Backups archived at `D:\projects\pilandok\backups\`
+- ✅ Backups archived offline in the workstation evidence store
 
 ### Repository Identity
 - **Canonical Repository**: https://github.com/jenolaszlo-sketch/pilandok (renamed from penghou-qingniao)

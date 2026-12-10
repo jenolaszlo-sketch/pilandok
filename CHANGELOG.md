@@ -7,6 +7,10 @@ releases may still revise public contracts; every public API is tracked in
 
 ## Unreleased
 
+(nothing yet)
+
+## 0.1.0-preview.7 (release candidate; NOT yet published)
+
 - SECURITY-02 (adjacent findings F1–F7): the Codex adapter now admits and
   re-verifies the CLI and output schema by filesystem identity plus SHA-256
   content hash immediately before spawn (refusals name the class, never the
@@ -28,8 +32,6 @@ releases may still revise public contracts; every public API is tracked in
   server cuts against the disposable-process failure model, and in-turn
   approvals have no demanding consumer. Revisit only on a concrete gap plus a
   maintained .NET transport.
-
-(nothing else yet)
 
 ## 0.1.0-preview.4
 
