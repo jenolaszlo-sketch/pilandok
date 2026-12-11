@@ -1,0 +1,4 @@
+﻿PILANDOK-IDENTITY-01 seal verification (2026-12-11)
+Scope: all path-prefixed INTEGRITY-MANIFEST.md rows (integration/, release/, security/)
+Result: checked=355 mismatches=0 (incl. 75 release/IDENTITY-01/ rows)
+Pre-seal CI receipts: run 48738938443 success @ 139a29f; run 48738365191 success @ 92fb979 (PR #5 draft)

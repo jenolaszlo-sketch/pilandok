@@ -1,0 +1,85 @@
+#nullable enable
+const Pilandok.Execution.SupervisorInterventionFingerprint.CurrentVersion = "v1" -> string!
+Pilandok.Execution.DelegationAcceptance
+Pilandok.Execution.DelegationAcceptance.DelegationAcceptance(Pilandok.Execution.DelegationId DelegationId, Pilandok.Execution.DelegationRequestFingerprint Fingerprint, bool IsNew) -> void
+Pilandok.Execution.DelegationAcceptance.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationAcceptance.DelegationId.init -> void
+Pilandok.Execution.DelegationAcceptance.Fingerprint.get -> Pilandok.Execution.DelegationRequestFingerprint
+Pilandok.Execution.DelegationAcceptance.Fingerprint.init -> void
+Pilandok.Execution.DelegationAcceptance.IsNew.get -> bool
+Pilandok.Execution.DelegationAcceptance.IsNew.init -> void
+Pilandok.Execution.DelegationLifecycle
+Pilandok.Execution.DelegationLifecycleViolationException
+Pilandok.Execution.DelegationLifecycleViolationException.DelegationLifecycleViolationException(string! message) -> void
+Pilandok.Execution.DelegationRequestFingerprint
+Pilandok.Execution.DelegationRequestFingerprint.DelegationRequestFingerprint() -> void
+Pilandok.Execution.DelegationRequestFingerprint.DelegationRequestFingerprint(string! version, string! hash) -> void
+Pilandok.Execution.DelegationRequestFingerprint.Hash.get -> string!
+Pilandok.Execution.DelegationRequestFingerprint.Validate() -> void
+Pilandok.Execution.DelegationRequestFingerprint.Version.get -> string!
+Pilandok.Execution.DelegationRequestIdentity
+Pilandok.Execution.DelegationRequestKeyConflictException
+Pilandok.Execution.DelegationRequestKeyConflictException.Caller.get -> Pilandok.Execution.DelegationCallerScope!
+Pilandok.Execution.DelegationRequestKeyConflictException.DelegationRequestKeyConflictException(Pilandok.Execution.DelegationCallerScope! caller, string! requestKey, Pilandok.Execution.DelegationRequestFingerprint existingFingerprint, Pilandok.Execution.DelegationRequestFingerprint suppliedFingerprint) -> void
+Pilandok.Execution.DelegationRequestKeyConflictException.ExistingFingerprint.get -> Pilandok.Execution.DelegationRequestFingerprint
+Pilandok.Execution.DelegationRequestKeyConflictException.RequestKey.get -> string!
+Pilandok.Execution.DelegationRequestKeyConflictException.SuppliedFingerprint.get -> Pilandok.Execution.DelegationRequestFingerprint
+Pilandok.Execution.DelegationRequestValidator
+Pilandok.Execution.IDelegationAcceptanceRegistry
+Pilandok.Execution.IDelegationAcceptanceRegistry.AcceptAsync(Pilandok.Execution.DelegationCallerScope! caller, Pilandok.Execution.DelegationRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.DelegationAcceptance!>
+Pilandok.Execution.InMemoryCandidateRevisionPublicationRegistry
+Pilandok.Execution.InMemoryCandidateRevisionPublicationRegistry.InMemoryCandidateRevisionPublicationRegistry() -> void
+Pilandok.Execution.InMemoryCandidateRevisionPublicationRegistry.PublishAsync(Pilandok.Execution.CandidateRevisionReference! candidate, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.CandidateRevisionPublication!>
+Pilandok.Execution.InMemoryDelegationAcceptanceRegistry
+Pilandok.Execution.InMemoryDelegationAcceptanceRegistry.AcceptAsync(Pilandok.Execution.DelegationCallerScope! caller, Pilandok.Execution.DelegationRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.DelegationAcceptance!>
+Pilandok.Execution.InMemoryDelegationAcceptanceRegistry.InMemoryDelegationAcceptanceRegistry() -> void
+Pilandok.Execution.InMemorySupervisorInterventionAcceptanceRegistry
+Pilandok.Execution.InMemorySupervisorInterventionAcceptanceRegistry.AcceptAsync(Pilandok.Execution.SupervisorIdentity! supervisor, Pilandok.Execution.SupervisorIntervention! intervention, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.SupervisorInterventionAcceptance!>
+Pilandok.Execution.InMemorySupervisorInterventionAcceptanceRegistry.ActivateAsync(Pilandok.Execution.SupervisorIdentity! supervisor, Pilandok.Execution.DelegationProgress! waitingProgress, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Pilandok.Execution.InMemorySupervisorInterventionAcceptanceRegistry.InMemorySupervisorInterventionAcceptanceRegistry() -> void
+Pilandok.Execution.ISupervisorInterventionAcceptanceRegistry
+Pilandok.Execution.ISupervisorInterventionAcceptanceRegistry.AcceptAsync(Pilandok.Execution.SupervisorIdentity! supervisor, Pilandok.Execution.SupervisorIntervention! intervention, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.SupervisorInterventionAcceptance!>
+Pilandok.Execution.ISupervisorInterventionAcceptanceRegistry.ActivateAsync(Pilandok.Execution.SupervisorIdentity! supervisor, Pilandok.Execution.DelegationProgress! waitingProgress, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Pilandok.Execution.SupervisorInterventionAcceptance
+Pilandok.Execution.SupervisorInterventionAcceptance.CheckpointId.get -> Pilandok.Execution.SupervisorCheckpointId
+Pilandok.Execution.SupervisorInterventionAcceptance.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.SupervisorInterventionAcceptance.ExpectedRevision.get -> long
+Pilandok.Execution.SupervisorInterventionAcceptance.Fingerprint.get -> Pilandok.Execution.SupervisorInterventionFingerprint
+Pilandok.Execution.SupervisorInterventionAcceptance.IsNew.get -> bool
+Pilandok.Execution.SupervisorInterventionAcceptance.ReceiptId.get -> System.Guid
+Pilandok.Execution.SupervisorInterventionAcceptance.Supervisor.get -> Pilandok.Execution.SupervisorIdentity!
+Pilandok.Execution.SupervisorInterventionAcceptance.SupervisorInterventionAcceptance(System.Guid receiptId, Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.SupervisorCheckpointId checkpointId, long expectedRevision, Pilandok.Execution.SupervisorIdentity! supervisor, Pilandok.Execution.SupervisorInterventionFingerprint fingerprint, bool isNew) -> void
+Pilandok.Execution.SupervisorInterventionFingerprint
+Pilandok.Execution.SupervisorInterventionFingerprint.Hash.get -> string!
+Pilandok.Execution.SupervisorInterventionFingerprint.SupervisorInterventionFingerprint() -> void
+Pilandok.Execution.SupervisorInterventionFingerprint.SupervisorInterventionFingerprint(string! version, string! hash) -> void
+Pilandok.Execution.SupervisorInterventionFingerprint.Validate() -> void
+Pilandok.Execution.SupervisorInterventionFingerprint.Version.get -> string!
+Pilandok.Execution.SupervisorInterventionIdentity
+Pilandok.Execution.SupervisorInterventionRejectedException
+Pilandok.Execution.SupervisorInterventionRejectedException.Reason.get -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectedException.SupervisorInterventionRejectedException(Pilandok.Execution.SupervisorInterventionRejectionReason reason, string! message) -> void
+Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.AuthorizedSupervisorLimitExceeded = 7 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.CheckpointAlreadyDecided = 4 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.CheckpointNotActive = 0 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.CheckpointRevisionRegression = 6 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.ConflictingCheckpointActivation = 5 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.ConflictingInterventionKey = 3 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.StaleRevision = 2 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+Pilandok.Execution.SupervisorInterventionRejectionReason.UnauthorizedCheckpoint = 1 -> Pilandok.Execution.SupervisorInterventionRejectionReason
+override Pilandok.Execution.DelegationRequestFingerprint.ToString() -> string!
+override Pilandok.Execution.SupervisorInterventionFingerprint.ToString() -> string!
+static Pilandok.Execution.DelegationLifecycle.CanTransition(Pilandok.Execution.DelegationState current, Pilandok.Execution.DelegationState next) -> bool
+static Pilandok.Execution.DelegationLifecycle.EnsureTransition(Pilandok.Execution.DelegationState current, Pilandok.Execution.DelegationState next) -> void
+static Pilandok.Execution.DelegationLifecycle.IsTerminal(Pilandok.Execution.DelegationState state) -> bool
+static Pilandok.Execution.DelegationLifecycle.ValidateProgress(Pilandok.Execution.DelegationProgress! progress, Pilandok.Execution.DelegationProgress? previous = null) -> void
+static Pilandok.Execution.DelegationLifecycle.ValidateResult(Pilandok.Execution.DelegationResult! result) -> void
+static Pilandok.Execution.DelegationLifecycle.ValidateResultAvailability(Pilandok.Execution.DelegationProgress! progress, Pilandok.Execution.DelegationResult? result) -> void
+static Pilandok.Execution.DelegationLifecycle.ValidateResultPublication(Pilandok.Execution.DelegationResult? existing, Pilandok.Execution.DelegationResult! candidate) -> void
+static Pilandok.Execution.DelegationRequestIdentity.Canonicalize(Pilandok.Execution.DelegationRequest! request) -> string!
+static Pilandok.Execution.DelegationRequestIdentity.Compute(Pilandok.Execution.DelegationRequest! request) -> Pilandok.Execution.DelegationRequestFingerprint
+static Pilandok.Execution.DelegationRequestIdentity.NormalizeText(string! value) -> string!
+static Pilandok.Execution.DelegationRequestValidator.Validate(Pilandok.Execution.DelegationRequest! request) -> void
+static Pilandok.Execution.SupervisorInterventionIdentity.Canonicalize(Pilandok.Execution.SupervisorIntervention! intervention) -> string!
+static Pilandok.Execution.SupervisorInterventionIdentity.Compute(Pilandok.Execution.SupervisorIntervention! intervention) -> Pilandok.Execution.SupervisorInterventionFingerprint

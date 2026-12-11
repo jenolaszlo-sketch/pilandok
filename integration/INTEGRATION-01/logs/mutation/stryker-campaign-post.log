@@ -1,0 +1,14 @@
+mode=smoke exit=0 elapsed-seconds=39
+Killed:   38
+Survived:  9
+Timeout:   0
+Errors:   0
+[19:14:13 INF] The final mutation score is 80.85 %
+mode=security-hufu exit=2 elapsed-seconds=33
+Killed:    73
+Survived:  40
+Timeout:    0
+Errors:    0
+[19:14:46 INF] The final mutation score is 64.60 %
+[19:14:46 WRN] Final mutation score is below threshold break. Crashing...
+The mutation score is lower than the configured break threshold of 85%.

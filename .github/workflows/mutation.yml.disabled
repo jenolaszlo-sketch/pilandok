@@ -1,0 +1,38 @@
+# Disabled — mutation qualification workflow (NOT ACTIVATED)
+
+# Prepared under PILANDOK-IDENTITY-01. This file is intentionally
+# disabled (`.disabled` extension) and must not be activated without separate
+# owner authorization. It triggers on no events.
+#
+# name: Mutation qualification (disabled draft)
+# on:
+#   workflow_dispatch:   # manual only, when authorized
+#   schedule:            # full campaign, when authorized
+#     - cron: '0 3 * * 6'
+#   pull_request:        # incremental M5 scope only
+# permissions:
+#   contents: read
+# jobs:
+#   mutation:
+#     strategy:
+#       matrix:
+#         mode: [security-codex, security-authorization, project-execution, project-execution-abstractions, project-planning]
+#     runs-on: ${{ matrix.mode == 'security-codex' && 'windows-latest' || 'ubuntu-latest' }}
+#     steps:
+#       - uses: actions/checkout@v4
+#       - uses: actions/setup-dotnet@v4
+#         with: { dotnet-version: '10.0.x' }
+#       - name: Restore tools
+#         run: dotnet tool restore
+#       - name: Run mutation mode
+#         run: powershell -File mutation/run-mutation.ps1 -Mode ${{ matrix.mode }}
+#       - name: Upload reports
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: mutation-${{ matrix.mode }}
+#           path: release/IDENTITY-01/logs/mutation/
+#
+# Operating model (documented, not activated): local dev = focused runs (M1–M3);
+# PRs = M5 incremental (`--since`); security-sensitive changes = M2 mandatory;
+# scheduled = M4 full; release candidates = M4 + semantic witnesses.
+# Expensive full campaigns never run on ordinary commits.

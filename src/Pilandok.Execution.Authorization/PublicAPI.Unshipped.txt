@@ -1,0 +1,15 @@
+#nullable enable
+Pilandok.Execution.Authorization.HufuDelegationAuthorityPreflight
+Pilandok.Execution.Authorization.HufuDelegationAuthorityPreflight.HufuDelegationAuthorityPreflight(Penghou.Hufu.IAuthorityDerivationStore! store, Penghou.Hufu.AuthorityStoreActor! actor, Penghou.Hufu.AuthenticatedAuthorityContext! parentContext, System.Func<string!, string!, Penghou.Hufu.AuthenticatedAuthorityContext!>! childContextFactory) -> void
+Pilandok.Execution.Authorization.HufuDelegationAuthorityPreflight.PreflightAsync(Pilandok.Execution.DelegationAuthorityPreflightContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.DelegationAuthorityPreflightDecision!>
+Pilandok.Execution.Authorization.HufuExecutionAttachment
+const Pilandok.Execution.Authorization.HufuExecutionAttachment.Kind = "penghou.hufu.authority-context" -> string!
+const Pilandok.Execution.Authorization.HufuExecutionAttachment.EncodingVersion = "hufu-context-v2" -> string!
+static Pilandok.Execution.Authorization.HufuExecutionAttachment.Encode(string! delegationId, string! generation, Penghou.Hufu.AuthenticatedAuthorityContext! context) -> string!
+static Pilandok.Execution.Authorization.HufuExecutionAttachment.Decode(string! value, string! expectedDelegationId, string! expectedGeneration) -> Penghou.Hufu.AuthenticatedAuthorityContext!
+static Pilandok.Execution.Authorization.HufuExecutionAttachment.TryResolve(Pilandok.Execution.DelegationExecutionAttachment? attachment, string! expectedDelegationId, string! expectedGeneration, out Penghou.Hufu.AuthenticatedAuthorityContext? context) -> bool
+Pilandok.Execution.Authorization.HufuProviderStartAuthorizer
+const Pilandok.Execution.Authorization.HufuProviderStartAuthorizer.Revision = "g0" -> string!
+const Pilandok.Execution.Authorization.HufuProviderStartAuthorizer.Fence = "provider-start" -> string!
+Pilandok.Execution.Authorization.HufuProviderStartAuthorizer.HufuProviderStartAuthorizer(Penghou.Hufu.IAuthorityRequestAuthorizer! authority, string! tenantId, System.Func<Pilandok.Execution.DelegationId, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<(string! SubjectId, string! WorkspaceId)?>>! resolveBinding) -> void
+Pilandok.Execution.Authorization.HufuProviderStartAuthorizer.AuthorizeAsync(Pilandok.Execution.ProviderStartAuthorizationContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.ProviderStartAuthorizationOutcome!>

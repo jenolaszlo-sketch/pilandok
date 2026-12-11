@@ -1,0 +1,71 @@
+{
+  "GeneratedAt": "2026-12-08T06:26:36.8430949+00:00",
+  "OperatingSystem": "Microsoft Windows NT 10.0.26300.0",
+  "BaseDirectory": "D:\\temp\\pilandok-arch01\\qh02-experiment",
+  "Experiments": [
+    {
+      "Id": "X1",
+      "Title": "Symlink creation privilege",
+      "Objective": "Determine whether this host can create a directory symbolic link without elevation.",
+      "Hypothesis": "An unprivileged Windows host denies Directory.CreateSymbolicLink with UnauthorizedAccessException or IOException; the skipped real-symlink test therefore cannot run here.",
+      "Actual": "Symlink creation denied (IOException); the skip is environmental, not a missing capability claim.",
+      "Matched": true,
+      "SourceReference": "CodexWorkspaceTests.Real_escaping_symlink_rejected_or_skipped (CodexWorkspaceTests.cs:205, skip 218)"
+    },
+    {
+      "Id": "X2",
+      "Title": "Junction creation privilege",
+      "Objective": "Determine whether this host can create a directory junction without elevation.",
+      "Hypothesis": "Windows junction creation via mklink /J succeeds for an unprivileged user in a user-writable directory.",
+      "Actual": "Junction created successfully; the two junction tests can run.",
+      "Matched": true,
+      "SourceReference": "CodexWorkspaceTests.Rejects_escaping_intermediate_junction (:271), Accepts_contained_intermediate_junction (:315)"
+    },
+    {
+      "Id": "X3",
+      "Title": "Interior junction resolution",
+      "Objective": "Prove that a contained interior junction is resolved to its physical target at construction.",
+      "Hypothesis": "CodexExecOptions stores the physical target root/real/sub, not the alias root/a/sub.",
+      "Actual": "D:\\temp\\pilandok-arch01\\qh02-experiment\\interior-root\\root\\real\\sub",
+      "Matched": true,
+      "SourceReference": "CodexWorkspaceTests.Accepts_contained_intermediate_junction (:315)"
+    },
+    {
+      "Id": "X4",
+      "Title": "Alias swap after admission is invisible to validation",
+      "Objective": "Determine whether swapping the original alias after construction is detected.",
+      "Hypothesis": "It is not detected: validation re-resolves the stored physical path, so the alias swap is invisible and the stored path is unchanged.",
+      "Actual": "Validation succeeded and returned \u0027D:\\temp\\pilandok-arch01\\qh02-experiment\\alias-swap\\root\\real\\sub\u0027.",
+      "Matched": true,
+      "SourceReference": "CodexWorkspaceTests.Validate_before_launch_refuses_swapped_link (:233) \u2014 exactly-once swap detection is not implemented"
+    },
+    {
+      "Id": "X5",
+      "Title": "Stored-component swap is detected, with the wrong exception type",
+      "Objective": "Determine what happens when the stored workspace component is repointed after admission.",
+      "Hypothesis": "Validation refuses the launch, but throws UnauthorizedAccessException; the adapter catches ArgumentException, so the refusal is not mapped to codex.workspace-refused.",
+      "Actual": "refused=True, exception=UnauthorizedAccessException, admitted=D:\\temp\\pilandok-arch01\\qh02-experiment\\component-swap\\root\\real\\sub",
+      "Matched": true,
+      "SourceReference": "CodexExecAdapter.StartAsync_refuses_workspace_that_escaped_after_admission (:988)"
+    },
+    {
+      "Id": "X6",
+      "Title": "Root substitution passes containment",
+      "Objective": "Determine whether replacing the approved root itself is detected.",
+      "Hypothesis": "It is not detected: both root and workspace re-resolve under the replacement, so containment passes and the validated workspace points outside the original directory.",
+      "Actual": "Validation accepted \u0027D:\\temp\\pilandok-arch01\\qh02-experiment\\root-substitution-outside\\real\\sub\u0027 (contains marker: False).",
+      "Matched": true,
+      "SourceReference": "Residual TOCTOU: path identity, not directory object identity"
+    },
+    {
+      "Id": "X7",
+      "Title": "Exception hierarchy mismatch",
+      "Objective": "Determine whether catching ArgumentException also catches UnauthorizedAccessException.",
+      "Hypothesis": "It does not: UnauthorizedAccessException derives from SystemException, so the adapter\u0027s catch does not observe the validation refusal.",
+      "Actual": "UnauthorizedAccessException is ArgumentException: False",
+      "Matched": true,
+      "SourceReference": "CodexExecOptions.cs:109-114 throws UnauthorizedAccessException; CodexExecAdapter.cs:322 catches ArgumentException"
+    }
+  ],
+  "AllMatched": true
+}

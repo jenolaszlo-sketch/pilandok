@@ -1,0 +1,715 @@
+#nullable enable
+abstract Pilandok.Execution.SupervisorAction.Kind.get -> string!
+abstract Pilandok.Execution.SupervisorAction.Validate() -> void
+const Pilandok.Execution.ArtifactContentIdentity.Sha256BytesV1 = "sha256-bytes-v1" -> string!
+const Pilandok.Execution.BudgetConsumptionReceipt.MaximumCharges = 32 -> int
+const Pilandok.Execution.BudgetConsumptionSnapshot.MaximumReceipts = 4096 -> int
+const Pilandok.Execution.BudgetDefinition.CurrentVersion = "budget-v1" -> string!
+const Pilandok.Execution.BudgetDefinition.MaximumLimits = 32 -> int
+const Pilandok.Execution.BudgetQuantity.MaximumValue = 9000000000000000 -> long
+const Pilandok.Execution.CapabilityDescriptor.MaximumAttributes = 32 -> int
+const Pilandok.Execution.EvidenceKinds.AgentExecution = "agent.execution" -> string!
+const Pilandok.Execution.EvidenceKinds.DeterministicExecution = "deterministic.execution" -> string!
+const Pilandok.Execution.EvidenceKinds.ModelExecution = "model.execution" -> string!
+const Pilandok.Execution.EvidenceKinds.Review = "review.report" -> string!
+const Pilandok.Execution.EvidenceKinds.Validation = "validation.report" -> string!
+const Pilandok.Execution.ExternalOperationProvenanceSnapshot.CurrentSchemaVersion = "v1" -> string!
+const Pilandok.Execution.ExternalOperationSemanticInputEnvelope.CurrentVersion = "external-start-semantics-v1" -> string!
+const Pilandok.Execution.ModelProvenanceSnapshot.CurrentSchemaVersion = "v1" -> string!
+const Pilandok.Execution.ToolProvenanceSnapshot.CurrentSchemaVersion = "v1" -> string!
+const Pilandok.Execution.UsageProvenanceSnapshot.CurrentSchemaVersion = "v1" -> string!
+Pilandok.Execution.ArtifactContentIdentity
+Pilandok.Execution.ArtifactContentIdentity.ArtifactContentIdentity() -> void
+Pilandok.Execution.ArtifactContentIdentity.ArtifactContentIdentity(string! contractVersion, string! hash) -> void
+Pilandok.Execution.ArtifactContentIdentity.ContractVersion.get -> string!
+Pilandok.Execution.ArtifactContentIdentity.Hash.get -> string!
+Pilandok.Execution.ArtifactContentIdentity.Validate() -> void
+Pilandok.Execution.BudgetAccounting
+Pilandok.Execution.BudgetCharge
+Pilandok.Execution.BudgetCharge.Amount.get -> Pilandok.Execution.BudgetQuantity
+Pilandok.Execution.BudgetCharge.BudgetCharge(string! dimension, Pilandok.Execution.BudgetQuantity amount) -> void
+Pilandok.Execution.BudgetCharge.Dimension.get -> string!
+Pilandok.Execution.BudgetConsumptionDecision
+Pilandok.Execution.BudgetConsumptionDecision.Accepted.get -> bool
+Pilandok.Execution.BudgetConsumptionDecision.BudgetConsumptionDecision(Pilandok.Execution.BudgetConsumptionSnapshot! Snapshot, Pilandok.Execution.BudgetExceededOutcome? Exceeded) -> void
+Pilandok.Execution.BudgetConsumptionDecision.Exceeded.get -> Pilandok.Execution.BudgetExceededOutcome?
+Pilandok.Execution.BudgetConsumptionDecision.Exceeded.init -> void
+Pilandok.Execution.BudgetConsumptionDecision.Snapshot.get -> Pilandok.Execution.BudgetConsumptionSnapshot!
+Pilandok.Execution.BudgetConsumptionDecision.Snapshot.init -> void
+Pilandok.Execution.BudgetConsumptionReceipt
+Pilandok.Execution.BudgetConsumptionReceipt.BudgetConsumptionReceipt(Pilandok.Execution.DelegationId delegationId, System.Guid receiptId, string! definitionVersion, long sequence, System.DateTimeOffset recordedAt, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.BudgetCharge!>! charges) -> void
+Pilandok.Execution.BudgetConsumptionReceipt.Charges.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.BudgetCharge!>!
+Pilandok.Execution.BudgetConsumptionReceipt.DefinitionVersion.get -> string!
+Pilandok.Execution.BudgetConsumptionReceipt.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.BudgetConsumptionReceipt.ReceiptId.get -> System.Guid
+Pilandok.Execution.BudgetConsumptionReceipt.RecordedAt.get -> System.DateTimeOffset
+Pilandok.Execution.BudgetConsumptionReceipt.Sequence.get -> long
+Pilandok.Execution.BudgetConsumptionReceipt.Validate() -> void
+Pilandok.Execution.BudgetConsumptionSnapshot
+Pilandok.Execution.BudgetConsumptionSnapshot.BudgetConsumptionSnapshot(Pilandok.Execution.DelegationId delegationId, string! definitionVersion, long lastSequence, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.BudgetCharge!>? charges = null, int receiptCount = 0, System.Collections.Generic.IReadOnlyList<System.Guid>? receiptIds = null) -> void
+Pilandok.Execution.BudgetConsumptionSnapshot.Charges.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.BudgetCharge!>!
+Pilandok.Execution.BudgetConsumptionSnapshot.DefinitionVersion.get -> string!
+Pilandok.Execution.BudgetConsumptionSnapshot.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.BudgetConsumptionSnapshot.LastSequence.get -> long
+Pilandok.Execution.BudgetConsumptionSnapshot.ReceiptCount.get -> int
+Pilandok.Execution.BudgetConsumptionSnapshot.ReceiptIds.get -> System.Collections.Generic.IReadOnlyList<System.Guid>!
+Pilandok.Execution.BudgetConsumptionSnapshot.Validate() -> void
+Pilandok.Execution.BudgetDefinition
+Pilandok.Execution.BudgetDefinition.BudgetDefinition(string! version, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.BudgetLimit!>! limits) -> void
+Pilandok.Execution.BudgetDefinition.Limits.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.BudgetLimit!>!
+Pilandok.Execution.BudgetDefinition.TryGetLimit(string! dimension, out Pilandok.Execution.BudgetLimit? limit) -> bool
+Pilandok.Execution.BudgetDefinition.Validate() -> void
+Pilandok.Execution.BudgetDefinition.Version.get -> string!
+Pilandok.Execution.BudgetExceededOutcome
+Pilandok.Execution.BudgetExceededOutcome.BudgetExceededOutcome(Pilandok.Execution.DelegationId delegationId, string! definitionVersion, Pilandok.Execution.BudgetCharge! charge, Pilandok.Execution.BudgetQuantity limit, Pilandok.Execution.BudgetQuantity consumed, System.Guid triggeringReceiptId, string! reason, System.DateTimeOffset recordedAt) -> void
+Pilandok.Execution.BudgetExceededOutcome.BudgetExceededOutcome(Pilandok.Execution.DelegationId delegationId, string! definitionVersion, Pilandok.Execution.BudgetCharge! charge, Pilandok.Execution.BudgetQuantity limit, Pilandok.Execution.BudgetQuantity consumed, Pilandok.Execution.BudgetQuantity actualConsumed, Pilandok.Execution.BudgetCharge? refusedCharge, System.Guid decisionId, System.Guid? triggeringReceiptId, string! reason, System.DateTimeOffset recordedAt) -> void
+Pilandok.Execution.BudgetExceededOutcome.ActualConsumed.get -> Pilandok.Execution.BudgetQuantity
+Pilandok.Execution.BudgetExceededOutcome.Charge.get -> Pilandok.Execution.BudgetCharge!
+Pilandok.Execution.BudgetExceededOutcome.Consumed.get -> Pilandok.Execution.BudgetQuantity
+Pilandok.Execution.BudgetExceededOutcome.DefinitionVersion.get -> string!
+Pilandok.Execution.BudgetExceededOutcome.DecisionId.get -> System.Guid
+Pilandok.Execution.BudgetExceededOutcome.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.BudgetExceededOutcome.Limit.get -> Pilandok.Execution.BudgetQuantity
+Pilandok.Execution.BudgetExceededOutcome.Reason.get -> string!
+Pilandok.Execution.BudgetExceededOutcome.RefusedCharge.get -> Pilandok.Execution.BudgetCharge?
+Pilandok.Execution.BudgetExceededOutcome.RecordedAt.get -> System.DateTimeOffset
+Pilandok.Execution.BudgetExceededOutcome.TriggeringReceiptId.get -> System.Guid?
+Pilandok.Execution.BudgetLimit
+Pilandok.Execution.BudgetLimit.BudgetLimit(string! dimension, Pilandok.Execution.BudgetQuantity maximum) -> void
+Pilandok.Execution.BudgetLimit.Dimension.get -> string!
+Pilandok.Execution.BudgetLimit.Maximum.get -> Pilandok.Execution.BudgetQuantity
+Pilandok.Execution.BudgetQuantity
+Pilandok.Execution.BudgetQuantity.BudgetQuantity() -> void
+Pilandok.Execution.BudgetQuantity.BudgetQuantity(Pilandok.Execution.BudgetQuantityKind kind, long value, string? currency = null) -> void
+Pilandok.Execution.BudgetQuantity.Currency.get -> string?
+Pilandok.Execution.BudgetQuantity.Kind.get -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantity.Validate() -> void
+Pilandok.Execution.BudgetQuantity.Value.get -> long
+Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantityKind.Count = 0 -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantityKind.MicroCredits = 3 -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantityKind.Milliseconds = 1 -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantityKind.MinorCurrencyUnits = 4 -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantityKind.TimeSpanTicks = 5 -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.BudgetQuantityKind.Tokens = 2 -> Pilandok.Execution.BudgetQuantityKind
+Pilandok.Execution.CandidateId
+Pilandok.Execution.CandidateId.CandidateId() -> void
+Pilandok.Execution.CandidateId.CandidateId(System.Guid value) -> void
+Pilandok.Execution.CandidateId.Validate() -> void
+Pilandok.Execution.CandidateId.Value.get -> System.Guid
+Pilandok.Execution.CandidateRevisionConflictException
+Pilandok.Execution.CandidateRevisionConflictException.CandidateRevisionConflictException(string! message) -> void
+Pilandok.Execution.CandidateRevisionIdentity
+Pilandok.Execution.CandidateRevisionPublication
+Pilandok.Execution.CandidateRevisionPublication.Candidate.get -> Pilandok.Execution.CandidateRevisionReference!
+Pilandok.Execution.CandidateRevisionPublication.Candidate.init -> void
+Pilandok.Execution.CandidateRevisionPublication.CandidateRevisionPublication(Pilandok.Execution.CandidateRevisionReference! Candidate, bool IsNew) -> void
+Pilandok.Execution.CandidateRevisionPublication.IsNew.get -> bool
+Pilandok.Execution.CandidateRevisionPublication.IsNew.init -> void
+Pilandok.Execution.CandidateRevisionReference
+Pilandok.Execution.CandidateRevisionReference.Artifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.CandidateRevisionReference.CandidateId.get -> Pilandok.Execution.CandidateId
+Pilandok.Execution.CandidateRevisionReference.CandidateRevisionReference(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.StructuralNodeReference structuralNode, Pilandok.Execution.NodeGenerationId nodeGeneration, Pilandok.Execution.CandidateId candidateId, int revision, Pilandok.Execution.ArtifactContentIdentity contentIdentity, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, Pilandok.Execution.EvidenceBundle? evidence = null) -> void
+Pilandok.Execution.CandidateRevisionReference.ContentIdentity.get -> Pilandok.Execution.ArtifactContentIdentity
+Pilandok.Execution.CandidateRevisionReference.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.CandidateRevisionReference.Evidence.get -> Pilandok.Execution.EvidenceBundle?
+Pilandok.Execution.CandidateRevisionReference.NodeGeneration.get -> Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.CandidateRevisionReference.Revision.get -> int
+Pilandok.Execution.CandidateRevisionReference.StructuralNode.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.CapabilityDescriptor
+Pilandok.Execution.CapabilityDescriptor.Attributes.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.CapabilityDescriptor.CapabilityDescriptor(string! name, int version, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? attributes = null) -> void
+Pilandok.Execution.CapabilityDescriptor.Name.get -> string!
+Pilandok.Execution.CapabilityDescriptor.Version.get -> int
+Pilandok.Execution.CapabilityRequirement
+Pilandok.Execution.CapabilityRequirement.Attributes.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.CapabilityRequirement.CapabilityRequirement(string! name, int minimumVersion, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? attributes = null) -> void
+Pilandok.Execution.CapabilityRequirement.MinimumVersion.get -> int
+Pilandok.Execution.CapabilityRequirement.Name.get -> string!
+Pilandok.Execution.ContextCorrelationReference
+Pilandok.Execution.ContextCorrelationReference.ContextCorrelationReference(string! provider, string! kind, string! identifier, string? revision = null) -> void
+Pilandok.Execution.ContextCorrelationReference.Identifier.get -> string!
+Pilandok.Execution.ContextCorrelationReference.Kind.get -> string!
+Pilandok.Execution.ContextCorrelationReference.Provider.get -> string!
+Pilandok.Execution.ContextCorrelationReference.Revision.get -> string?
+Pilandok.Execution.ContextFacetAvailability
+Pilandok.Execution.ContextFacetAvailability.Included = 0 -> Pilandok.Execution.ContextFacetAvailability
+Pilandok.Execution.ContextFacetAvailability.Omitted = 2 -> Pilandok.Execution.ContextFacetAvailability
+Pilandok.Execution.ContextFacetAvailability.Truncated = 1 -> Pilandok.Execution.ContextFacetAvailability
+Pilandok.Execution.ContextFacetOutcome
+Pilandok.Execution.ContextFacetOutcome.Availability.get -> Pilandok.Execution.ContextFacetAvailability
+Pilandok.Execution.ContextFacetOutcome.ContextFacetOutcome(Pilandok.Execution.SupervisorContextFacet facet, Pilandok.Execution.ContextFacetAvailability availability, int itemCount, string? reason = null) -> void
+Pilandok.Execution.ContextFacetOutcome.Facet.get -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.ContextFacetOutcome.ItemCount.get -> int
+Pilandok.Execution.ContextFacetOutcome.Reason.get -> string?
+Pilandok.Execution.ContextProvenanceReference
+Pilandok.Execution.ContextProvenanceReference.ContentHash.get -> string?
+Pilandok.Execution.ContextProvenanceReference.ContextProvenanceReference(string! provider, string! kind, string! identifier, string? revision = null, string? contentHash = null) -> void
+Pilandok.Execution.ContextProvenanceReference.Identifier.get -> string!
+Pilandok.Execution.ContextProvenanceReference.Kind.get -> string!
+Pilandok.Execution.ContextProvenanceReference.Provider.get -> string!
+Pilandok.Execution.ContextProvenanceReference.Revision.get -> string?
+Pilandok.Execution.DelegationArtifactReference
+Pilandok.Execution.DelegationArtifactReference.ArtifactId.get -> string!
+Pilandok.Execution.DelegationArtifactReference.ContentIdentity.get -> Pilandok.Execution.ArtifactContentIdentity
+Pilandok.Execution.DelegationArtifactReference.DelegationArtifactReference(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.StructuralNodeReference structuralNode, Pilandok.Execution.NodeGenerationId nodeGeneration, string! provider, string! repository, string! artifactId, string! kind, int schemaVersion, string! location, Pilandok.Execution.ArtifactContentIdentity contentIdentity) -> void
+Pilandok.Execution.DelegationArtifactReference.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationArtifactReference.Kind.get -> string!
+Pilandok.Execution.DelegationArtifactReference.Location.get -> string!
+Pilandok.Execution.DelegationArtifactReference.NodeGeneration.get -> Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.DelegationArtifactReference.Provider.get -> string!
+Pilandok.Execution.DelegationArtifactReference.Repository.get -> string!
+Pilandok.Execution.DelegationArtifactReference.SchemaVersion.get -> int
+Pilandok.Execution.DelegationArtifactReference.StructuralNode.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.DelegationBudget
+Pilandok.Execution.DelegationBudget.DelegationBudget(int MaximumWorkerCalls = 8, int MaximumRetries = 1, System.TimeSpan? MaximumDuration = null, int MaximumParallelWorkers = 2) -> void
+Pilandok.Execution.DelegationBudget.MaximumDuration.get -> System.TimeSpan?
+Pilandok.Execution.DelegationBudget.MaximumDuration.init -> void
+Pilandok.Execution.DelegationBudget.MaximumParallelWorkers.get -> int
+Pilandok.Execution.DelegationBudget.MaximumParallelWorkers.init -> void
+Pilandok.Execution.DelegationBudget.MaximumRetries.get -> int
+Pilandok.Execution.DelegationBudget.MaximumRetries.init -> void
+Pilandok.Execution.DelegationBudget.MaximumWorkerCalls.get -> int
+Pilandok.Execution.DelegationBudget.MaximumWorkerCalls.init -> void
+Pilandok.Execution.DelegationBudget.Validate() -> void
+Pilandok.Execution.DelegationCallerScope
+Pilandok.Execution.DelegationCallerScope.DelegationCallerScope(string! identifier) -> void
+Pilandok.Execution.DelegationCallerScope.Identifier.get -> string!
+Pilandok.Execution.DelegationEvidence
+Pilandok.Execution.DelegationEvidence.ChangedFiles.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationEvidence.Commands.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationEvidence.DelegationEvidence(System.Collections.Generic.IReadOnlyList<string!>! changedFiles, System.Collections.Generic.IReadOnlyList<string!>! commands, int testsPassed, int testsFailed, bool? reviewApproved, int reviewFindingsResolved) -> void
+Pilandok.Execution.DelegationEvidence.ReviewApproved.get -> bool?
+Pilandok.Execution.DelegationEvidence.ReviewFindingsResolved.get -> int
+Pilandok.Execution.DelegationEvidence.TestsFailed.get -> int
+Pilandok.Execution.DelegationEvidence.TestsPassed.get -> int
+Pilandok.Execution.DelegationHandle
+Pilandok.Execution.DelegationHandle.DelegationHandle(Pilandok.Execution.DelegationId DelegationId, Pilandok.Execution.WorkflowReference! Workflow, Pilandok.Execution.DelegationState State) -> void
+Pilandok.Execution.DelegationHandle.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationHandle.DelegationId.init -> void
+Pilandok.Execution.DelegationHandle.State.get -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationHandle.State.init -> void
+Pilandok.Execution.DelegationHandle.Workflow.get -> Pilandok.Execution.WorkflowReference!
+Pilandok.Execution.DelegationHandle.Workflow.init -> void
+Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationId.DelegationId() -> void
+Pilandok.Execution.DelegationId.DelegationId(System.Guid Value) -> void
+Pilandok.Execution.DelegationId.Value.get -> System.Guid
+Pilandok.Execution.DelegationId.Value.init -> void
+Pilandok.Execution.DelegationProgress
+Pilandok.Execution.DelegationProgress.Checkpoint.get -> Pilandok.Execution.SupervisorCheckpointDescriptor?
+Pilandok.Execution.DelegationProgress.CompletedSteps.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationProgress.CurrentSteps.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationProgress.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationProgress.DelegationProgress(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.DelegationState state, long revision, System.Collections.Generic.IReadOnlyList<string!>! currentSteps, System.Collections.Generic.IReadOnlyList<string!>! completedSteps, int workerCalls, int retries, System.DateTimeOffset updatedAt, Pilandok.Execution.SupervisorCheckpointDescriptor? checkpoint = null) -> void
+Pilandok.Execution.DelegationProgress.Retries.get -> int
+Pilandok.Execution.DelegationProgress.Revision.get -> long
+Pilandok.Execution.DelegationProgress.State.get -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationProgress.UpdatedAt.get -> System.DateTimeOffset
+Pilandok.Execution.DelegationProgress.WorkerCalls.get -> int
+Pilandok.Execution.DelegationRequest
+Pilandok.Execution.DelegationRequest.AcceptanceCriteria.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationRequest.Budget.get -> Pilandok.Execution.DelegationBudget!
+Pilandok.Execution.DelegationRequest.Constraints.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationRequest.Objective.get -> string!
+Pilandok.Execution.DelegationRequest.RequestKey.get -> string!
+Pilandok.Execution.DelegationRequest.Workspace.get -> Pilandok.Execution.WorkspaceReference!
+Pilandok.Execution.DelegationResult
+Pilandok.Execution.DelegationResult.Artifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.DelegationResult.BudgetExceeded.get -> Pilandok.Execution.BudgetExceededOutcome?
+Pilandok.Execution.DelegationResult.CompletedAt.get -> System.DateTimeOffset
+Pilandok.Execution.DelegationResult.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationResult.DelegationResult(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.DelegationState state, string! summary, Pilandok.Execution.DelegationEvidence! evidence, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, System.Collections.Generic.IReadOnlyList<string!>! unresolvedConcerns, System.DateTimeOffset completedAt, Pilandok.Execution.EvidenceBundle? normalizedEvidence = null, Pilandok.Execution.BudgetExceededOutcome? budgetExceeded = null) -> void
+Pilandok.Execution.DelegationResult.Evidence.get -> Pilandok.Execution.DelegationEvidence!
+Pilandok.Execution.DelegationResult.NormalizedEvidence.get -> Pilandok.Execution.EvidenceBundle?
+Pilandok.Execution.DelegationResult.State.get -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationResult.Summary.get -> string!
+Pilandok.Execution.DelegationResult.UnresolvedConcerns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.DelegationResultId
+Pilandok.Execution.DelegationResultId.DelegationResultId() -> void
+Pilandok.Execution.DelegationResultId.DelegationResultId(System.Guid value) -> void
+Pilandok.Execution.DelegationResultId.Validate() -> void
+Pilandok.Execution.DelegationResultId.Value.get -> System.Guid
+Pilandok.Execution.DelegationResultReference
+Pilandok.Execution.DelegationResultReference.Artifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.DelegationResultReference.Candidate.get -> Pilandok.Execution.CandidateRevisionReference!
+Pilandok.Execution.DelegationResultReference.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.DelegationResultReference.DelegationResultReference(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.DelegationResultId resultId, Pilandok.Execution.CandidateRevisionReference! candidate, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, Pilandok.Execution.EvidenceBundle? evidence = null) -> void
+Pilandok.Execution.DelegationResultReference.Evidence.get -> Pilandok.Execution.EvidenceBundle?
+Pilandok.Execution.DelegationResultReference.ResultId.get -> Pilandok.Execution.DelegationResultId
+Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.BudgetExceeded = 5 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.Cancelled = 4 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.Completed = 2 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.Failed = 3 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.NeedsSupervisor = 6 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.Queued = 0 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.Running = 1 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.DelegationState.WaitingForSupervisor = 7 -> Pilandok.Execution.DelegationState
+Pilandok.Execution.EvidenceBundle
+Pilandok.Execution.EvidenceBundle.EvidenceBundle(System.Collections.Generic.IReadOnlyList<Pilandok.Execution.WorkerInvocationEvidence!>? invocations = null, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ValidationEvidence!>? validations = null, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ReviewEvidence!>? reviews = null) -> void
+Pilandok.Execution.EvidenceBundle.Invocations.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.WorkerInvocationEvidence!>!
+Pilandok.Execution.EvidenceBundle.Reviews.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ReviewEvidence!>!
+Pilandok.Execution.EvidenceBundle.Validations.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ValidationEvidence!>!
+Pilandok.Execution.EvidenceBundleIdentity
+Pilandok.Execution.EvidenceFinding
+Pilandok.Execution.EvidenceFinding.Code.get -> string!
+Pilandok.Execution.EvidenceFinding.Details.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.EvidenceFinding.EvidenceFinding(string! code, string! severity, string! summary, bool resolved, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? details = null) -> void
+Pilandok.Execution.EvidenceFinding.Resolved.get -> bool
+Pilandok.Execution.EvidenceFinding.Severity.get -> string!
+Pilandok.Execution.EvidenceFinding.Summary.get -> string!
+Pilandok.Execution.EvidenceKinds
+Pilandok.Execution.ExecutionIdentityRules
+Pilandok.Execution.ExecutorProfileReference
+Pilandok.Execution.ExecutorProfileReference.ExecutorProfileReference(string! provider, string! profile) -> void
+Pilandok.Execution.ExecutorProfileReference.Profile.get -> string!
+Pilandok.Execution.ExecutorProfileReference.Provider.get -> string!
+Pilandok.Execution.ExecutorProfileReference.Validate() -> void
+Pilandok.Execution.ExternalAgentReference
+Pilandok.Execution.ExternalAgentReference.ExternalAgentReference(string! provider, string! identifier, string! protocolVersion) -> void
+Pilandok.Execution.ExternalAgentReference.Identifier.get -> string!
+Pilandok.Execution.ExternalAgentReference.ProtocolVersion.get -> string!
+Pilandok.Execution.ExternalAgentReference.Provider.get -> string!
+Pilandok.Execution.ExternalAgentReference.Validate() -> void
+Pilandok.Execution.ExternalOperationBudgetHint
+Pilandok.Execution.ExternalOperationBudgetHint.ExternalOperationBudgetHint(int? maximumTokens = null, System.TimeSpan? maximumDuration = null) -> void
+Pilandok.Execution.ExternalOperationBudgetHint.MaximumDuration.get -> System.TimeSpan?
+Pilandok.Execution.ExternalOperationBudgetHint.MaximumTokens.get -> int?
+Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationDisposition.AlreadyTerminal = 2 -> Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationDisposition.ConfirmedCancelled = 1 -> Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationDisposition.Rejected = 3 -> Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationDisposition.Requested = 0 -> Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationDisposition.Unknown = 4 -> Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationReceipt
+Pilandok.Execution.ExternalOperationCancellationReceipt.CancellationKey.get -> string!
+Pilandok.Execution.ExternalOperationCancellationReceipt.Disposition.get -> Pilandok.Execution.ExternalOperationCancellationDisposition
+Pilandok.Execution.ExternalOperationCancellationReceipt.ExternalOperationCancellationReceipt(Pilandok.Execution.ExternalOperationHandle! handle, string! cancellationKey, Pilandok.Execution.ExternalOperationCancellationDisposition disposition, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset recordedAt, Pilandok.Execution.ExternalOperationFailure? failure = null) -> void
+Pilandok.Execution.ExternalOperationCancellationReceipt.Failure.get -> Pilandok.Execution.ExternalOperationFailure?
+Pilandok.Execution.ExternalOperationCancellationReceipt.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationCancellationReceipt.RecordedAt.get -> System.DateTimeOffset
+Pilandok.Execution.ExternalOperationCancellationReceipt.State.get -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationCancelRequest
+Pilandok.Execution.ExternalOperationCancelRequest.CancellationKey.get -> string!
+Pilandok.Execution.ExternalOperationCancelRequest.ExternalOperationCancelRequest(Pilandok.Execution.ExternalOperationHandle! handle, string! cancellationKey, string! reason) -> void
+Pilandok.Execution.ExternalOperationCancelRequest.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationCancelRequest.Reason.get -> string!
+Pilandok.Execution.ExternalOperationCorrelation
+Pilandok.Execution.ExternalOperationCorrelation.Agent.get -> Pilandok.Execution.ExternalAgentReference!
+Pilandok.Execution.ExternalOperationCorrelation.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.ExternalOperationCorrelation.EnsureTaskCaptured() -> void
+Pilandok.Execution.ExternalOperationCorrelation.ExecutionAttemptId.get -> string!
+Pilandok.Execution.ExternalOperationCorrelation.ExternalOperationCorrelation(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.WorkflowRunExecutionReference! workflowRun, Pilandok.Execution.StructuralNodeReference structuralNode, Pilandok.Execution.NodeGenerationId nodeGeneration, string! executionAttemptId, Pilandok.Execution.ExternalAgentReference! agent, Pilandok.Execution.ExternalTaskReference? task = null) -> void
+Pilandok.Execution.ExternalOperationCorrelation.NodeGeneration.get -> Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.ExternalOperationCorrelation.StructuralNode.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.ExternalOperationCorrelation.Task.get -> Pilandok.Execution.ExternalTaskReference?
+Pilandok.Execution.ExternalOperationCorrelation.Validate() -> void
+Pilandok.Execution.ExternalOperationCorrelation.WorkflowRun.get -> Pilandok.Execution.WorkflowRunExecutionReference!
+Pilandok.Execution.ExternalOperationFailure
+Pilandok.Execution.ExternalOperationFailure.Code.get -> string!
+Pilandok.Execution.ExternalOperationFailure.ExternalOperationFailure(Pilandok.Execution.ExternalOperationFailureKind kind, string! code, string! summary, bool retryable, string? providerCode = null) -> void
+Pilandok.Execution.ExternalOperationFailure.Kind.get -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailure.ProviderCode.get -> string?
+Pilandok.Execution.ExternalOperationFailure.Retryable.get -> bool
+Pilandok.Execution.ExternalOperationFailure.Summary.get -> string!
+Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailureKind.Cancellation = 2 -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailureKind.Rejection = 4 -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailureKind.Remote = 1 -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailureKind.ResultValidation = 5 -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailureKind.Timeout = 3 -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationFailureKind.Transport = 0 -> Pilandok.Execution.ExternalOperationFailureKind
+Pilandok.Execution.ExternalOperationHandle
+Pilandok.Execution.ExternalOperationHandle.Correlation.get -> Pilandok.Execution.ExternalOperationCorrelation!
+Pilandok.Execution.ExternalOperationHandle.ExternalOperationHandle(string! provider, string! value, string! protocolVersion, Pilandok.Execution.ExternalOperationCorrelation! correlation) -> void
+Pilandok.Execution.ExternalOperationHandle.ProtocolVersion.get -> string!
+Pilandok.Execution.ExternalOperationHandle.Provider.get -> string!
+Pilandok.Execution.ExternalOperationHandle.ToProviderAttemptReference() -> Pilandok.Execution.ProviderExecutionAttemptReference!
+Pilandok.Execution.ExternalOperationHandle.Validate() -> void
+Pilandok.Execution.ExternalOperationHandle.Value.get -> string!
+Pilandok.Execution.ExternalOperationHandleCapture
+Pilandok.Execution.ExternalOperationHandleCapture.CapturedAt.get -> System.DateTimeOffset
+Pilandok.Execution.ExternalOperationHandleCapture.ExternalOperationHandleCapture(Pilandok.Execution.ExternalOperationHandle! handle, System.DateTimeOffset capturedAt) -> void
+Pilandok.Execution.ExternalOperationHandleCapture.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationObservation
+Pilandok.Execution.ExternalOperationObservation.ExternalOperationObservation(Pilandok.Execution.ExternalOperationHandle! handle, long revision, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset observedAt, string? providerStatus = null, Pilandok.Execution.ExternalOperationFailure? failure = null, bool resultAvailable = false) -> void
+Pilandok.Execution.ExternalOperationObservation.Failure.get -> Pilandok.Execution.ExternalOperationFailure?
+Pilandok.Execution.ExternalOperationObservation.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationObservation.ObservedAt.get -> System.DateTimeOffset
+Pilandok.Execution.ExternalOperationObservation.ProviderStatus.get -> string?
+Pilandok.Execution.ExternalOperationObservation.ResultAvailable.get -> bool
+Pilandok.Execution.ExternalOperationObservation.Revision.get -> long
+Pilandok.Execution.ExternalOperationObservation.State.get -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationObservationRules
+Pilandok.Execution.ExternalOperationProvenanceSnapshot
+Pilandok.Execution.ExternalOperationProvenanceSnapshot.ExternalOperationProvenanceSnapshot(Pilandok.Execution.ModelProvenanceSnapshot? model, Pilandok.Execution.ToolProvenanceSnapshot! tools, Pilandok.Execution.UsageProvenanceSnapshot! usage, string! schemaVersion = "v1") -> void
+Pilandok.Execution.ExternalOperationProvenanceSnapshot.Model.get -> Pilandok.Execution.ModelProvenanceSnapshot?
+Pilandok.Execution.ExternalOperationProvenanceSnapshot.SchemaVersion.get -> string!
+Pilandok.Execution.ExternalOperationProvenanceSnapshot.Tools.get -> Pilandok.Execution.ToolProvenanceSnapshot!
+Pilandok.Execution.ExternalOperationProvenanceSnapshot.Usage.get -> Pilandok.Execution.UsageProvenanceSnapshot!
+Pilandok.Execution.ExternalOperationResult
+Pilandok.Execution.ExternalOperationResult.Artifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.ExternalOperationResult.CompletedAt.get -> System.DateTimeOffset
+Pilandok.Execution.ExternalOperationResult.ExternalOperationResult(Pilandok.Execution.ExternalOperationHandle! handle, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset completedAt, string! summary, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, Pilandok.Execution.ExternalOperationProvenanceSnapshot? provenance = null, Pilandok.Execution.ExternalOperationFailure? failure = null) -> void
+Pilandok.Execution.ExternalOperationResult.Failure.get -> Pilandok.Execution.ExternalOperationFailure?
+Pilandok.Execution.ExternalOperationResult.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationResult.Provenance.get -> Pilandok.Execution.ExternalOperationProvenanceSnapshot?
+Pilandok.Execution.ExternalOperationResult.State.get -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationResult.Summary.get -> string!
+Pilandok.Execution.ExternalOperationResumeReceipt
+Pilandok.Execution.ExternalOperationResumeReceipt.AcceptedAt.get -> System.DateTimeOffset
+Pilandok.Execution.ExternalOperationResumeReceipt.Disposition.get -> Pilandok.Execution.ExternalOperationStartDisposition
+Pilandok.Execution.ExternalOperationResumeReceipt.ExternalOperationResumeReceipt(Pilandok.Execution.ExternalOperationHandle! previousHandle, string! resumeKey, Pilandok.Execution.ExternalOperationHandle! handle, Pilandok.Execution.ExternalOperationStartDisposition disposition, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset acceptedAt) -> void
+Pilandok.Execution.ExternalOperationResumeReceipt.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationResumeReceipt.PreviousHandle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationResumeReceipt.ResumeKey.get -> string!
+Pilandok.Execution.ExternalOperationResumeReceipt.State.get -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationResumeRequest
+Pilandok.Execution.ExternalOperationResumeRequest.CorrectionArtifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.ExternalOperationResumeRequest.ExternalOperationResumeRequest(Pilandok.Execution.ExternalOperationHandle! handle, string! resumeKey, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>? correctionArtifacts = null, string? reason = null) -> void
+Pilandok.Execution.ExternalOperationResumeRequest.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationResumeRequest.Reason.get -> string?
+Pilandok.Execution.ExternalOperationResumeRequest.ResumeKey.get -> string!
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.Agent.get -> Pilandok.Execution.ExternalAgentReference!
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.Budget.get -> Pilandok.Execution.ExternalOperationBudgetHint?
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.Capability.get -> string!
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.Deadline.get -> System.DateTimeOffset?
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.ExternalOperationSemanticInputEnvelope(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.ExternalAgentReference! agent, string! capability, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! inputArtifacts, Pilandok.Execution.ExternalOperationBudgetHint? budget, System.DateTimeOffset? deadline) -> void
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.InputArtifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.ExternalOperationSemanticInputEnvelope.SchemaVersion.get -> string!
+Pilandok.Execution.ExternalOperationStartDisposition
+Pilandok.Execution.ExternalOperationStartDisposition.Created = 0 -> Pilandok.Execution.ExternalOperationStartDisposition
+Pilandok.Execution.ExternalOperationStartDisposition.Existing = 1 -> Pilandok.Execution.ExternalOperationStartDisposition
+Pilandok.Execution.ExternalOperationStartIdentity
+Pilandok.Execution.ExternalOperationStartIdentity.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.ExternalOperationStartIdentity.ExecutionAttemptId.get -> string!
+Pilandok.Execution.ExternalOperationStartIdentity.ExternalOperationStartIdentity(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.WorkflowRunExecutionReference! workflowRun, Pilandok.Execution.StructuralNodeReference structuralNode, Pilandok.Execution.NodeGenerationId nodeGeneration, string! executionAttemptId, string! idempotencyKey, string! semanticFingerprint) -> void
+Pilandok.Execution.ExternalOperationStartIdentity.IdempotencyKey.get -> string!
+Pilandok.Execution.ExternalOperationStartIdentity.NodeGeneration.get -> Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.ExternalOperationStartIdentity.SemanticFingerprint.get -> string!
+Pilandok.Execution.ExternalOperationStartIdentity.StructuralNode.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.ExternalOperationStartIdentity.Validate() -> void
+Pilandok.Execution.ExternalOperationStartIdentity.WorkflowRun.get -> Pilandok.Execution.WorkflowRunExecutionReference!
+Pilandok.Execution.ExternalOperationStartReceipt
+Pilandok.Execution.ExternalOperationStartReceipt.AcceptedAt.get -> System.DateTimeOffset
+Pilandok.Execution.ExternalOperationStartReceipt.Disposition.get -> Pilandok.Execution.ExternalOperationStartDisposition
+Pilandok.Execution.ExternalOperationStartReceipt.ExternalOperationStartReceipt(Pilandok.Execution.ExternalOperationStartIdentity! identity, Pilandok.Execution.ExternalOperationHandle! handle, Pilandok.Execution.ExternalOperationStartDisposition disposition, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset acceptedAt) -> void
+Pilandok.Execution.ExternalOperationStartReceipt.Handle.get -> Pilandok.Execution.ExternalOperationHandle!
+Pilandok.Execution.ExternalOperationStartReceipt.Identity.get -> Pilandok.Execution.ExternalOperationStartIdentity!
+Pilandok.Execution.ExternalOperationStartReceipt.State.get -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationStartRequest
+Pilandok.Execution.ExternalOperationStartRequest.Budget.get -> Pilandok.Execution.ExternalOperationBudgetHint?
+Pilandok.Execution.ExternalOperationStartRequest.Capability.get -> string!
+Pilandok.Execution.ExternalOperationStartRequest.Correlation.get -> Pilandok.Execution.ExternalOperationCorrelation!
+Pilandok.Execution.ExternalOperationStartRequest.Deadline.get -> System.DateTimeOffset?
+Pilandok.Execution.ExternalOperationStartRequest.ExternalOperationStartRequest(Pilandok.Execution.ExternalOperationStartIdentity! identity, Pilandok.Execution.ExternalOperationCorrelation! correlation, string! capability, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! inputArtifacts, Pilandok.Execution.ExternalOperationBudgetHint? budget = null, System.DateTimeOffset? deadline = null) -> void
+Pilandok.Execution.ExternalOperationStartRequest.Identity.get -> Pilandok.Execution.ExternalOperationStartIdentity!
+Pilandok.Execution.ExternalOperationStartRequest.InputArtifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.ExternalOperationStartRequest.SemanticInput.get -> Pilandok.Execution.ExternalOperationSemanticInputEnvelope!
+Pilandok.Execution.ExternalOperationStartRequest.VerifySemanticFingerprint(Pilandok.Execution.IExternalOperationSemanticFingerprintVerifier! verifier) -> void
+Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Accepted = 0 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.CancellationRequested = 5 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Cancelled = 6 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Failed = 4 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Rejected = 8 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Running = 1 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Succeeded = 3 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.TimedOut = 7 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Unknown = 9 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalOperationState.Waiting = 2 -> Pilandok.Execution.ExternalOperationState
+Pilandok.Execution.ExternalTaskReference
+Pilandok.Execution.ExternalTaskReference.ExternalTaskReference(string! provider, string! identifier) -> void
+Pilandok.Execution.ExternalTaskReference.Identifier.get -> string!
+Pilandok.Execution.ExternalTaskReference.Provider.get -> string!
+Pilandok.Execution.ExternalTaskReference.Validate() -> void
+Pilandok.Execution.ICandidateRevisionPublicationRegistry
+Pilandok.Execution.ICandidateRevisionPublicationRegistry.PublishAsync(Pilandok.Execution.CandidateRevisionReference! candidate, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.CandidateRevisionPublication!>
+Pilandok.Execution.IDelegationService
+Pilandok.Execution.IDelegationService.CancelAsync(Pilandok.Execution.DelegationId id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pilandok.Execution.IDelegationService.DelegateAsync(Pilandok.Execution.DelegationCallerScope! caller, Pilandok.Execution.DelegationRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Execution.DelegationHandle!>!
+Pilandok.Execution.IDelegationService.GetResultAsync(Pilandok.Execution.DelegationId id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Execution.DelegationResult?>!
+Pilandok.Execution.IDelegationService.GetStatusAsync(Pilandok.Execution.DelegationId id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Execution.DelegationProgress?>!
+Pilandok.Execution.IExternalOperationHandleCaptureSink
+Pilandok.Execution.IExternalOperationHandleCaptureSink.CaptureAsync(Pilandok.Execution.ExternalOperationHandleCapture! capture, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Pilandok.Execution.IExternalOperationProvider
+Pilandok.Execution.IExternalOperationProvider.CancelAsync(Pilandok.Execution.ExternalOperationCancelRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.ExternalOperationCancellationReceipt!>
+Pilandok.Execution.IExternalOperationProvider.GetResultAsync(Pilandok.Execution.ExternalOperationHandle! handle, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.ExternalOperationResult!>
+Pilandok.Execution.IExternalOperationProvider.ObserveAsync(Pilandok.Execution.ExternalOperationHandle! handle, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.ExternalOperationObservation!>
+Pilandok.Execution.IExternalOperationProvider.ResumeAsync(Pilandok.Execution.ExternalOperationResumeRequest! request, Pilandok.Execution.IExternalOperationHandleCaptureSink! handleSink, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.ExternalOperationResumeReceipt!>
+Pilandok.Execution.IExternalOperationProvider.StartAsync(Pilandok.Execution.ExternalOperationStartRequest! request, Pilandok.Execution.IExternalOperationHandleCaptureSink! handleSink, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.ExternalOperationStartReceipt!>
+Pilandok.Execution.IExternalOperationSemanticFingerprintVerifier
+Pilandok.Execution.IExternalOperationSemanticFingerprintVerifier.Matches(Pilandok.Execution.ExternalOperationStartIdentity! identity, Pilandok.Execution.ExternalOperationSemanticInputEnvelope! semanticInput) -> bool
+Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.IndependenceAssessment.Different = 1 -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.IndependenceAssessment.NotApplicable = 3 -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.IndependenceAssessment.Same = 0 -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.IndependenceAssessment.Unknown = 2 -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.ISupervisorContextProvider
+Pilandok.Execution.ISupervisorContextProvider.GetAsync(Pilandok.Execution.SupervisorIdentity! supervisor, Pilandok.Execution.SupervisorContextRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Pilandok.Execution.SupervisorContextPackage!>
+Pilandok.Execution.ModelProvenanceSnapshot
+Pilandok.Execution.ModelProvenanceSnapshot.Model.get -> string!
+Pilandok.Execution.ModelProvenanceSnapshot.ModelProvenanceSnapshot(string! provider, string! model, string? modelRevision = null, string? profile = null, string! schemaVersion = "v1") -> void
+Pilandok.Execution.ModelProvenanceSnapshot.ModelRevision.get -> string?
+Pilandok.Execution.ModelProvenanceSnapshot.Profile.get -> string?
+Pilandok.Execution.ModelProvenanceSnapshot.Provider.get -> string!
+Pilandok.Execution.ModelProvenanceSnapshot.SchemaVersion.get -> string!
+Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.NodeGenerationId.NodeGenerationId() -> void
+Pilandok.Execution.NodeGenerationId.NodeGenerationId(System.Guid value) -> void
+Pilandok.Execution.NodeGenerationId.Validate() -> void
+Pilandok.Execution.NodeGenerationId.Value.get -> System.Guid
+Pilandok.Execution.ProviderDescriptor
+Pilandok.Execution.ProviderDescriptor.Capabilities.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.CapabilityDescriptor!>!
+Pilandok.Execution.ProviderDescriptor.Enabled.get -> bool
+Pilandok.Execution.ProviderDescriptor.Models.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.ProviderDescriptor.Provider.get -> string!
+Pilandok.Execution.ProviderExecutionAttemptReference
+Pilandok.Execution.ProviderExecutionAttemptReference.AttemptId.get -> string!
+Pilandok.Execution.ProviderExecutionAttemptReference.Handle.get -> string!
+Pilandok.Execution.ProviderExecutionAttemptReference.Provider.get -> string!
+Pilandok.Execution.ProviderExecutionAttemptReference.ProviderExecutionAttemptReference(string! provider, string! attemptId, string! handle) -> void
+Pilandok.Execution.ProviderExecutionAttemptReference.Validate() -> void
+Pilandok.Execution.ReviewEvidence
+Pilandok.Execution.ReviewEvidence.Candidate.get -> Pilandok.Execution.CandidateRevisionReference!
+Pilandok.Execution.ReviewEvidence.Findings.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.EvidenceFinding!>!
+Pilandok.Execution.ReviewEvidence.Independence.get -> Pilandok.Execution.ReviewIndependenceEvidence!
+Pilandok.Execution.ReviewEvidence.Invocation.get -> Pilandok.Execution.WorkerInvocationEvidence!
+Pilandok.Execution.ReviewEvidence.Outcome.get -> string!
+Pilandok.Execution.ReviewEvidence.Reviewer.get -> string!
+Pilandok.Execution.ReviewEvidence.ReviewEvidence(Pilandok.Execution.WorkerInvocationEvidence! invocation, string! outcome, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.EvidenceFinding!>! findings, Pilandok.Execution.ReviewIndependenceEvidence! independence, Pilandok.Execution.CandidateRevisionReference! candidate, string! reviewer) -> void
+Pilandok.Execution.ReviewIndependenceEvidence
+Pilandok.Execution.ReviewIndependenceEvidence.Context.get -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.ReviewIndependenceEvidence.Details.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.ReviewIndependenceEvidence.ImplementationInvocationId.get -> string!
+Pilandok.Execution.ReviewIndependenceEvidence.Invocation.get -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.ReviewIndependenceEvidence.Model.get -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.ReviewIndependenceEvidence.Profile.get -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.ReviewIndependenceEvidence.Provider.get -> Pilandok.Execution.IndependenceAssessment
+Pilandok.Execution.ReviewIndependenceEvidence.ReviewIndependenceEvidence(string! implementationInvocationId, string! reviewInvocationId, Pilandok.Execution.IndependenceAssessment invocation, Pilandok.Execution.IndependenceAssessment context, Pilandok.Execution.IndependenceAssessment profile, Pilandok.Execution.IndependenceAssessment model, Pilandok.Execution.IndependenceAssessment provider, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? details = null) -> void
+Pilandok.Execution.ReviewIndependenceEvidence.ReviewInvocationId.get -> string!
+Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.StructuralNodeReference.Identifier.get -> string!
+Pilandok.Execution.StructuralNodeReference.StructuralNodeReference() -> void
+Pilandok.Execution.StructuralNodeReference.StructuralNodeReference(string! identifier) -> void
+Pilandok.Execution.StructuralNodeReference.Validate() -> void
+Pilandok.Execution.SupervisorAction
+Pilandok.Execution.SupervisorAction.AddConstraint
+Pilandok.Execution.SupervisorAction.AddConstraint.AddConstraint(string! constraint) -> void
+Pilandok.Execution.SupervisorAction.AddConstraint.Constraint.get -> string!
+Pilandok.Execution.SupervisorAction.Approve
+Pilandok.Execution.SupervisorAction.Approve.Approve(string? rationale = null) -> void
+Pilandok.Execution.SupervisorAction.Approve.Rationale.get -> string?
+Pilandok.Execution.SupervisorAction.Cancel
+Pilandok.Execution.SupervisorAction.Cancel.Cancel(string! reason) -> void
+Pilandok.Execution.SupervisorAction.Cancel.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.ChangeExecutor
+Pilandok.Execution.SupervisorAction.ChangeExecutor.ChangeExecutor(Pilandok.Execution.ExecutorProfileReference! profile, string! reason) -> void
+Pilandok.Execution.SupervisorAction.ChangeExecutor.Profile.get -> Pilandok.Execution.ExecutorProfileReference!
+Pilandok.Execution.SupervisorAction.ChangeExecutor.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.Escalate
+Pilandok.Execution.SupervisorAction.Escalate.Escalate(string! reason) -> void
+Pilandok.Execution.SupervisorAction.Escalate.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.ReexecuteNode
+Pilandok.Execution.SupervisorAction.ReexecuteNode.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.ReexecuteNode.ReexecuteNode(Pilandok.Execution.StructuralNodeReference target, string! reason) -> void
+Pilandok.Execution.SupervisorAction.ReexecuteNode.Target.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.SupervisorAction.ReexecuteSubgraph
+Pilandok.Execution.SupervisorAction.ReexecuteSubgraph.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.ReexecuteSubgraph.ReexecuteSubgraph(Pilandok.Execution.StructuralNodeReference root, string! reason) -> void
+Pilandok.Execution.SupervisorAction.ReexecuteSubgraph.Root.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.SupervisorAction.Reject
+Pilandok.Execution.SupervisorAction.Reject.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.Reject.Reject(string! reason) -> void
+Pilandok.Execution.SupervisorAction.Respond
+Pilandok.Execution.SupervisorAction.Respond.Respond(string! response) -> void
+Pilandok.Execution.SupervisorAction.Respond.Response.get -> string!
+Pilandok.Execution.SupervisorAction.Retry
+Pilandok.Execution.SupervisorAction.Retry.Reason.get -> string!
+Pilandok.Execution.SupervisorAction.Retry.Retry(string! reason) -> void
+Pilandok.Execution.SupervisorAction.SelectAlternative
+Pilandok.Execution.SupervisorAction.SelectAlternative.AlternativeId.get -> string!
+Pilandok.Execution.SupervisorAction.SelectAlternative.Rationale.get -> string!
+Pilandok.Execution.SupervisorAction.SelectAlternative.SelectAlternative(string! alternativeId, string! rationale) -> void
+Pilandok.Execution.SupervisorCheckpointDescriptor
+Pilandok.Execution.SupervisorCheckpointDescriptor.CheckpointId.get -> Pilandok.Execution.SupervisorCheckpointId
+Pilandok.Execution.SupervisorCheckpointDescriptor.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.SupervisorCheckpointDescriptor.DependentProgressGated.get -> bool
+Pilandok.Execution.SupervisorCheckpointDescriptor.ExpectedObservableRevision.get -> long
+Pilandok.Execution.SupervisorCheckpointDescriptor.NodeGeneration.get -> Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.SupervisorCheckpointDescriptor.StructuralNode.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.SupervisorCheckpointDescriptor.Validate() -> void
+Pilandok.Execution.SupervisorCheckpointDescriptor.WorkflowRun.get -> Pilandok.Execution.WorkflowRunExecutionReference!
+Pilandok.Execution.SupervisorCheckpointId
+Pilandok.Execution.SupervisorCheckpointId.SupervisorCheckpointId() -> void
+Pilandok.Execution.SupervisorCheckpointId.SupervisorCheckpointId(System.Guid value) -> void
+Pilandok.Execution.SupervisorCheckpointId.Validate() -> void
+Pilandok.Execution.SupervisorCheckpointId.Value.get -> System.Guid
+Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextFacet.Artifacts = 4 -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextFacet.Correlations = 8 -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextFacet.None = 0 -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextFacet.PrimitiveReferences = 16 -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextFacet.Status = 1 -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextFacet.Summary = 2 -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextItem
+Pilandok.Execution.SupervisorContextItem.Facet.get -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextItem.Key.get -> string!
+Pilandok.Execution.SupervisorContextItem.SupervisorContextItem(Pilandok.Execution.SupervisorContextFacet facet, string! key, string! text) -> void
+Pilandok.Execution.SupervisorContextItem.Text.get -> string!
+Pilandok.Execution.SupervisorContextItem.Utf8ByteCount.get -> int
+Pilandok.Execution.SupervisorContextLimits
+Pilandok.Execution.SupervisorContextLimits.MaxInlineSummaryBytes.get -> int
+Pilandok.Execution.SupervisorContextLimits.MaxItems.get -> int
+Pilandok.Execution.SupervisorContextLimits.SupervisorContextLimits(int maxItems, int maxInlineSummaryBytes) -> void
+Pilandok.Execution.SupervisorContextPackage
+Pilandok.Execution.SupervisorContextPackage.AppliedLimits.get -> Pilandok.Execution.SupervisorContextLimits!
+Pilandok.Execution.SupervisorContextPackage.Artifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.SupervisorContextPackage.CheckpointId.get -> Pilandok.Execution.SupervisorCheckpointId
+Pilandok.Execution.SupervisorContextPackage.Correlations.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ContextCorrelationReference!>!
+Pilandok.Execution.SupervisorContextPackage.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.SupervisorContextPackage.FacetOutcomes.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ContextFacetOutcome!>!
+Pilandok.Execution.SupervisorContextPackage.InlineSummaryUtf8Bytes.get -> int
+Pilandok.Execution.SupervisorContextPackage.Items.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.SupervisorContextItem!>!
+Pilandok.Execution.SupervisorContextPackage.PrimitiveReferences.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ContextProvenanceReference!>!
+Pilandok.Execution.SupervisorContextPackage.RequestedFacets.get -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextPackage.Revision.get -> long
+Pilandok.Execution.SupervisorContextPackage.SupervisorContextPackage(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.SupervisorCheckpointId checkpointId, long revision, Pilandok.Execution.SupervisorContextFacet requestedFacets, Pilandok.Execution.SupervisorContextLimits! appliedLimits, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.SupervisorContextItem!>! items, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ContextCorrelationReference!>! correlations, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ContextProvenanceReference!>! primitiveReferences, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ContextFacetOutcome!>! facetOutcomes) -> void
+Pilandok.Execution.SupervisorContextPackage.ValidateAgainst(Pilandok.Execution.SupervisorContextRequest! request, Pilandok.Execution.DelegationProgress! waitingProgress) -> void
+Pilandok.Execution.SupervisorContextRequest
+Pilandok.Execution.SupervisorContextRequest.CheckpointId.get -> Pilandok.Execution.SupervisorCheckpointId
+Pilandok.Execution.SupervisorContextRequest.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.SupervisorContextRequest.ExpectedRevision.get -> long
+Pilandok.Execution.SupervisorContextRequest.Limits.get -> Pilandok.Execution.SupervisorContextLimits!
+Pilandok.Execution.SupervisorContextRequest.RequestedFacets.get -> Pilandok.Execution.SupervisorContextFacet
+Pilandok.Execution.SupervisorContextRequest.SupervisorContextRequest(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.SupervisorCheckpointId checkpointId, long expectedRevision, Pilandok.Execution.SupervisorContextFacet requestedFacets, Pilandok.Execution.SupervisorContextLimits! limits) -> void
+Pilandok.Execution.SupervisorContextRequest.ValidateAgainst(Pilandok.Execution.DelegationProgress! waitingProgress) -> void
+Pilandok.Execution.SupervisorIdentity
+Pilandok.Execution.SupervisorIdentity.AuthorityScope.get -> string!
+Pilandok.Execution.SupervisorIdentity.Subject.get -> string!
+Pilandok.Execution.SupervisorIdentity.SupervisorIdentity(string! authorityScope, string! subject) -> void
+Pilandok.Execution.SupervisorIdentity.Validate() -> void
+Pilandok.Execution.SupervisorIntervention
+Pilandok.Execution.SupervisorIntervention.Action.get -> Pilandok.Execution.SupervisorAction!
+Pilandok.Execution.SupervisorIntervention.CheckpointId.get -> Pilandok.Execution.SupervisorCheckpointId
+Pilandok.Execution.SupervisorIntervention.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.SupervisorIntervention.ExpectedRevision.get -> long
+Pilandok.Execution.SupervisorIntervention.InterventionKey.get -> string!
+Pilandok.Execution.SupervisorIntervention.SupervisorIntervention(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.SupervisorCheckpointId checkpointId, string! interventionKey, long expectedRevision, Pilandok.Execution.SupervisorAction! action) -> void
+Pilandok.Execution.SupervisorIntervention.Validate() -> void
+Pilandok.Execution.ToolProvenance
+Pilandok.Execution.ToolProvenance.ContentIdentity.get -> Pilandok.Execution.ArtifactContentIdentity?
+Pilandok.Execution.ToolProvenance.Name.get -> string!
+Pilandok.Execution.ToolProvenance.ToolProvenance(string! name, string? version = null, Pilandok.Execution.ArtifactContentIdentity? contentIdentity = null) -> void
+Pilandok.Execution.ToolProvenance.Version.get -> string?
+Pilandok.Execution.ToolProvenanceSnapshot
+Pilandok.Execution.ToolProvenanceSnapshot.SchemaVersion.get -> string!
+Pilandok.Execution.ToolProvenanceSnapshot.ToolProvenanceSnapshot(System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ToolProvenance!>! tools, string! schemaVersion = "v1") -> void
+Pilandok.Execution.ToolProvenanceSnapshot.Tools.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.ToolProvenance!>!
+Pilandok.Execution.UsageProvenanceSnapshot
+Pilandok.Execution.UsageProvenanceSnapshot.Measurements.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.UsageProvenanceSnapshot.SchemaVersion.get -> string!
+Pilandok.Execution.UsageProvenanceSnapshot.UsageProvenanceSnapshot(System.Collections.Generic.IReadOnlyDictionary<string!, string!>? measurements = null, string! schemaVersion = "v1") -> void
+Pilandok.Execution.ValidationEvidence
+Pilandok.Execution.ValidationEvidence.Candidate.get -> Pilandok.Execution.CandidateRevisionReference?
+Pilandok.Execution.ValidationEvidence.Findings.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.EvidenceFinding!>!
+Pilandok.Execution.ValidationEvidence.Invocation.get -> Pilandok.Execution.WorkerInvocationEvidence!
+Pilandok.Execution.ValidationEvidence.Outcome.get -> string!
+Pilandok.Execution.ValidationEvidence.ValidationEvidence(Pilandok.Execution.WorkerInvocationEvidence! invocation, string! outcome, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.EvidenceFinding!>! findings, string? validator = null, Pilandok.Execution.CandidateRevisionReference? candidate = null) -> void
+Pilandok.Execution.ValidationEvidence.Validator.get -> string?
+Pilandok.Execution.WakeHint
+Pilandok.Execution.WakeHint.AfterRevision.get -> long
+Pilandok.Execution.WakeHint.CheckpointId.get -> Pilandok.Execution.SupervisorCheckpointId?
+Pilandok.Execution.WakeHint.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.WakeHint.ExpiresAt.get -> System.DateTimeOffset?
+Pilandok.Execution.WakeHint.Reason.get -> string!
+Pilandok.Execution.WakeHint.WakeHint(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.SupervisorCheckpointId? checkpointId, string! reason, long afterRevision, System.DateTimeOffset? expiresAt = null) -> void
+Pilandok.Execution.WorkerInvocationEvidence
+Pilandok.Execution.WorkerInvocationEvidence.Attempt.get -> Pilandok.Execution.ProviderExecutionAttemptReference!
+Pilandok.Execution.WorkerInvocationEvidence.Candidate.get -> Pilandok.Execution.CandidateRevisionReference?
+Pilandok.Execution.WorkerInvocationEvidence.Capability.get -> string?
+Pilandok.Execution.WorkerInvocationEvidence.CompletedAt.get -> System.DateTimeOffset?
+Pilandok.Execution.WorkerInvocationEvidence.DelegationId.get -> Pilandok.Execution.DelegationId
+Pilandok.Execution.WorkerInvocationEvidence.Disposition.get -> string!
+Pilandok.Execution.WorkerInvocationEvidence.ExecutionCategory.get -> string!
+Pilandok.Execution.WorkerInvocationEvidence.ExecutionCorrelation.get -> Pilandok.Execution.ExternalOperationCorrelation?
+Pilandok.Execution.WorkerInvocationEvidence.InputArtifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.WorkerInvocationEvidence.NodeGeneration.get -> Pilandok.Execution.NodeGenerationId
+Pilandok.Execution.WorkerInvocationEvidence.OutputArtifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.WorkerInvocationEvidence.Profile.get -> string?
+Pilandok.Execution.WorkerInvocationEvidence.ProviderData.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.WorkerInvocationEvidence.RequestedModel.get -> string?
+Pilandok.Execution.WorkerInvocationEvidence.RequestedProvider.get -> string?
+Pilandok.Execution.WorkerInvocationEvidence.ResolvedModel.get -> string?
+Pilandok.Execution.WorkerInvocationEvidence.StartedAt.get -> System.DateTimeOffset
+Pilandok.Execution.WorkerInvocationEvidence.StructuralNode.get -> Pilandok.Execution.StructuralNodeReference
+Pilandok.Execution.WorkerInvocationEvidence.ToolCapabilities.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.WorkerInvocationEvidence.Usage.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Pilandok.Execution.WorkerInvocationEvidence.WorkerInvocationEvidence(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.StructuralNodeReference structuralNode, Pilandok.Execution.NodeGenerationId nodeGeneration, string! executionCategory, Pilandok.Execution.ProviderExecutionAttemptReference! attempt, string! disposition, System.DateTimeOffset startedAt, System.DateTimeOffset? completedAt, string? capability, string? profile, string? requestedProvider, string? requestedModel, string? resolvedModel, System.Collections.Generic.IReadOnlyList<string!>! toolCapabilities, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! inputArtifacts, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! outputArtifacts, Pilandok.Execution.CandidateRevisionReference? candidate = null, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? usage = null, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? providerData = null, Pilandok.Execution.ExternalOperationCorrelation? executionCorrelation = null) -> void
+Pilandok.Execution.WorkflowReference
+Pilandok.Execution.WorkflowReference.Identifier.get -> string!
+Pilandok.Execution.WorkflowReference.Identifier.init -> void
+Pilandok.Execution.WorkflowReference.Provider.get -> string!
+Pilandok.Execution.WorkflowReference.Provider.init -> void
+Pilandok.Execution.WorkflowReference.Validate() -> void
+Pilandok.Execution.WorkflowReference.WorkflowReference(string! Provider, string! Identifier) -> void
+Pilandok.Execution.WorkflowRunExecutionReference
+Pilandok.Execution.WorkflowRunExecutionReference.ExecutionEpoch.get -> string!
+Pilandok.Execution.WorkflowRunExecutionReference.Provider.get -> string!
+Pilandok.Execution.WorkflowRunExecutionReference.Validate() -> void
+Pilandok.Execution.WorkflowRunExecutionReference.WorkflowRunExecutionReference(string! provider, string! workflowRunId, string! executionEpoch) -> void
+Pilandok.Execution.WorkflowRunExecutionReference.WorkflowRunId.get -> string!
+Pilandok.Execution.WorkspaceReference
+Pilandok.Execution.WorkspaceReference.Identifier.get -> string!
+Pilandok.Execution.WorkspaceReference.Identifier.init -> void
+Pilandok.Execution.WorkspaceReference.Provider.get -> string!
+Pilandok.Execution.WorkspaceReference.Provider.init -> void
+Pilandok.Execution.WorkspaceReference.Revision.get -> string?
+Pilandok.Execution.WorkspaceReference.Revision.init -> void
+Pilandok.Execution.WorkspaceReference.Validate() -> void
+Pilandok.Execution.WorkspaceReference.WorkspaceReference(string! Provider, string! Identifier, string? Revision = null) -> void
+override Pilandok.Execution.CandidateId.ToString() -> string!
+override Pilandok.Execution.DelegationId.ToString() -> string!
+override Pilandok.Execution.DelegationResultId.ToString() -> string!
+override Pilandok.Execution.SupervisorAction.AddConstraint.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.AddConstraint.Validate() -> void
+override Pilandok.Execution.SupervisorAction.Approve.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.Approve.Validate() -> void
+override Pilandok.Execution.SupervisorAction.Cancel.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.Cancel.Validate() -> void
+override Pilandok.Execution.SupervisorAction.ChangeExecutor.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.ChangeExecutor.Validate() -> void
+override Pilandok.Execution.SupervisorAction.Escalate.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.Escalate.Validate() -> void
+override Pilandok.Execution.SupervisorAction.ReexecuteNode.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.ReexecuteNode.Validate() -> void
+override Pilandok.Execution.SupervisorAction.ReexecuteSubgraph.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.ReexecuteSubgraph.Validate() -> void
+override Pilandok.Execution.SupervisorAction.Reject.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.Reject.Validate() -> void
+override Pilandok.Execution.SupervisorAction.Respond.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.Respond.Validate() -> void
+override Pilandok.Execution.SupervisorAction.Retry.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.Retry.Validate() -> void
+override Pilandok.Execution.SupervisorAction.SelectAlternative.Kind.get -> string!
+override Pilandok.Execution.SupervisorAction.SelectAlternative.Validate() -> void
+static Pilandok.Execution.ArtifactContentIdentity.Sha256Bytes(string! hash) -> Pilandok.Execution.ArtifactContentIdentity
+static Pilandok.Execution.BudgetAccounting.Apply(Pilandok.Execution.BudgetDefinition! definition, Pilandok.Execution.BudgetConsumptionSnapshot! current, Pilandok.Execution.BudgetConsumptionReceipt! receipt, string? exceededReason = null) -> Pilandok.Execution.BudgetConsumptionDecision!
+static Pilandok.Execution.BudgetAccounting.Empty(Pilandok.Execution.BudgetDefinition! definition, Pilandok.Execution.DelegationId delegationId) -> Pilandok.Execution.BudgetConsumptionSnapshot!
+static Pilandok.Execution.BudgetQuantity.Count(long value) -> Pilandok.Execution.BudgetQuantity
+static Pilandok.Execution.BudgetQuantity.MicroCredits(long value) -> Pilandok.Execution.BudgetQuantity
+static Pilandok.Execution.BudgetQuantity.Milliseconds(long value) -> Pilandok.Execution.BudgetQuantity
+static Pilandok.Execution.BudgetQuantity.MinorCurrencyUnits(string! currency, long value) -> Pilandok.Execution.BudgetQuantity
+static Pilandok.Execution.BudgetQuantity.Ticks(long value) -> Pilandok.Execution.BudgetQuantity
+static Pilandok.Execution.BudgetQuantity.Tokens(long value) -> Pilandok.Execution.BudgetQuantity
+static Pilandok.Execution.CandidateRevisionIdentity.SemanticallyEqual(Pilandok.Execution.CandidateRevisionReference! left, Pilandok.Execution.CandidateRevisionReference! right) -> bool
+static Pilandok.Execution.CandidateRevisionIdentity.SubjectEqual(Pilandok.Execution.CandidateRevisionReference? left, Pilandok.Execution.CandidateRevisionReference? right) -> bool
+static Pilandok.Execution.DelegationId.New() -> Pilandok.Execution.DelegationId
+static Pilandok.Execution.EvidenceBundleIdentity.SemanticallyEqual(Pilandok.Execution.EvidenceBundle? left, Pilandok.Execution.EvidenceBundle? right) -> bool
+static Pilandok.Execution.ExecutionIdentityRules.EnsureReopenedWorkNewRunAndEpoch(Pilandok.Execution.WorkflowRunExecutionReference! previous, Pilandok.Execution.WorkflowRunExecutionReference! candidate) -> void
+static Pilandok.Execution.ExecutionIdentityRules.EnsureRetryOrReconnectSameGeneration(Pilandok.Execution.NodeGenerationId original, Pilandok.Execution.NodeGenerationId candidate) -> void
+static Pilandok.Execution.ExecutionIdentityRules.EnsureSemanticReexecutionNewGeneration(Pilandok.Execution.NodeGenerationId previous, Pilandok.Execution.NodeGenerationId candidate) -> void
+static Pilandok.Execution.ExternalOperationObservationRules.ValidateProgression(Pilandok.Execution.ExternalOperationObservation! previous, Pilandok.Execution.ExternalOperationObservation! current) -> void

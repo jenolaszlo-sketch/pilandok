@@ -1,0 +1,65 @@
+#nullable enable
+Pilandok.Execution.DelegationResult.DelegationResult(Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.DelegationState state, string! summary, Pilandok.Execution.DelegationEvidence! evidence, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, System.Collections.Generic.IReadOnlyList<string!>! unresolvedConcerns, System.DateTimeOffset completedAt, Pilandok.Execution.EvidenceBundle? normalizedEvidence, Pilandok.Execution.BudgetExceededOutcome? budgetExceeded, Pilandok.Execution.DelegationResultReference? resultReference) -> void
+Pilandok.Execution.DelegationResult.Candidate.get -> Pilandok.Execution.CandidateRevisionReference?
+Pilandok.Execution.DelegationResult.ResultReference.get -> Pilandok.Execution.DelegationResultReference?
+Pilandok.Execution.ExternalOperationResult.Candidate.get -> Pilandok.Execution.CandidateRevisionReference?
+Pilandok.Execution.ExternalOperationResult.ExternalOperationResult(Pilandok.Execution.ExternalOperationHandle! handle, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset completedAt, string! summary, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, Pilandok.Execution.CandidateRevisionReference! candidate, Pilandok.Execution.ExternalOperationProvenanceSnapshot? provenance = null, Pilandok.Execution.ExternalOperationFailure? failure = null) -> void
+Pilandok.Execution.ExternalOperationResult.ExternalOperationResult(Pilandok.Execution.ExternalOperationHandle! handle, Pilandok.Execution.ExternalOperationState state, System.DateTimeOffset completedAt, string! summary, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! artifacts, Pilandok.Execution.ExternalOperationProvenanceSnapshot? provenance, Pilandok.Execution.ExternalOperationFailure? failure, Pilandok.Execution.CandidateRevisionReference? candidate) -> void
+Pilandok.Execution.ExternalOperationProviderException
+Pilandok.Execution.ExternalOperationProviderException.ExternalOperationProviderException(Pilandok.Execution.ExternalOperationFailure! failure) -> void
+Pilandok.Execution.ExternalOperationProviderException.Failure.get -> Pilandok.Execution.ExternalOperationFailure!
+Pilandok.Execution.IExternalOperationSemanticFingerprintVerifier.Compute(Pilandok.Execution.ExternalOperationSemanticInputEnvelope! semanticInput) -> string!
+Pilandok.Execution.DelegationRequest.Provider.get -> string!
+Pilandok.Execution.DelegationRequest.RequiredCapabilities.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.CapabilityRequirement!>!
+Pilandok.Execution.ProviderDescriptor.ProviderDescriptor(string! provider, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.CapabilityDescriptor!>! capabilities, bool enabled = true, System.Collections.Generic.IReadOnlyList<string!>? models = null) -> void
+Pilandok.Execution.DelegationRequest.DelegationRequest(string! requestKey, string! objective, string! provider, Pilandok.Execution.WorkspaceReference! workspace, System.Collections.Generic.IReadOnlyList<string!>! acceptanceCriteria, System.Collections.Generic.IReadOnlyList<string!>! constraints, Pilandok.Execution.DelegationBudget! budget, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.CapabilityRequirement!>? requiredCapabilities = null, Pilandok.Execution.DelegationAdmissionFence? admissionFence = null, string? parentGrantId = null, Pilandok.Execution.RequestedAuthority? requestedAuthority = null) -> void
+Pilandok.Execution.DelegationRequest.AdmissionFence.get -> Pilandok.Execution.DelegationAdmissionFence?
+Pilandok.Execution.DelegationRequest.ParentGrantId.get -> string?
+Pilandok.Execution.DelegationRequest.RequestedAuthority.get -> Pilandok.Execution.RequestedAuthority?
+Pilandok.Execution.RequestedAuthority
+Pilandok.Execution.RequestedAuthority.RequestedAuthority(System.Collections.Generic.IReadOnlyList<string!>! actions, Pilandok.Execution.RequestedAuthorityScope! scope, System.Collections.Generic.IReadOnlyList<Pilandok.Execution.RequestedAuthorityScope!>! exclusions, System.DateTimeOffset notBefore, System.DateTimeOffset expiresAt) -> void
+Pilandok.Execution.RequestedAuthority.Actions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Execution.RequestedAuthority.Scope.get -> Pilandok.Execution.RequestedAuthorityScope!
+Pilandok.Execution.RequestedAuthority.Exclusions.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.RequestedAuthorityScope!>!
+Pilandok.Execution.RequestedAuthority.NotBefore.get -> System.DateTimeOffset
+Pilandok.Execution.RequestedAuthority.ExpiresAt.get -> System.DateTimeOffset
+Pilandok.Execution.RequestedAuthorityScope
+Pilandok.Execution.RequestedAuthorityScope.RequestedAuthorityScope(string! workspaceId, string! relativePath, Pilandok.Execution.RequestedAuthorityScopeKind kind) -> void
+Pilandok.Execution.RequestedAuthorityScope.WorkspaceId.get -> string!
+Pilandok.Execution.RequestedAuthorityScope.RelativePath.get -> string!
+Pilandok.Execution.RequestedAuthorityScope.Kind.get -> Pilandok.Execution.RequestedAuthorityScopeKind
+Pilandok.Execution.RequestedAuthorityScopeKind
+Pilandok.Execution.RequestedAuthorityScopeKind.Exact = 0 -> Pilandok.Execution.RequestedAuthorityScopeKind
+Pilandok.Execution.RequestedAuthorityScopeKind.Subtree = 1 -> Pilandok.Execution.RequestedAuthorityScopeKind
+Pilandok.Execution.DelegationAdmissionFence
+Pilandok.Execution.DelegationAdmissionFence.DelegationAdmissionFence(string! kind, string! identifier, string! revision, string? fingerprint = null) -> void
+Pilandok.Execution.DelegationAdmissionFence.Fingerprint.get -> string?
+Pilandok.Execution.DelegationAdmissionFence.Identifier.get -> string!
+Pilandok.Execution.DelegationAdmissionFence.Kind.get -> string!
+Pilandok.Execution.DelegationAdmissionFence.Revision.get -> string!
+Pilandok.Execution.DelegationAdmissionFence.Validate() -> void
+Pilandok.Execution.SupervisionSessionReference
+Pilandok.Execution.SupervisionSessionReference.SupervisionSessionReference() -> void
+Pilandok.Execution.SupervisionSessionReference.SupervisionSessionReference(string! identifier) -> void
+Pilandok.Execution.SupervisionSessionReference.Identifier.get -> string!
+Pilandok.Execution.SupervisionSessionReference.Validate() -> void
+Pilandok.Execution.SupervisorCheckpointDescriptor.SupervisorCheckpointDescriptor(Pilandok.Execution.SupervisorCheckpointId checkpointId, Pilandok.Execution.SupervisionSessionReference session, Pilandok.Execution.DelegationId delegationId, Pilandok.Execution.DelegationAdmissionFence? fence, Pilandok.Execution.WorkflowRunExecutionReference! workflowRun, Pilandok.Execution.StructuralNodeReference structuralNode, Pilandok.Execution.NodeGenerationId nodeGeneration, long expectedObservableRevision, bool dependentProgressGated) -> void
+Pilandok.Execution.SupervisorCheckpointDescriptor.Session.get -> Pilandok.Execution.SupervisionSessionReference
+Pilandok.Execution.SupervisorCheckpointDescriptor.Fence.get -> Pilandok.Execution.DelegationAdmissionFence?
+static Pilandok.Execution.ContextProvenanceReference.Snapshot(string! provider, string! identifier, string? contentHash = null) -> Pilandok.Execution.ContextProvenanceReference!
+static Pilandok.Execution.ContextProvenanceReference.Publication(string! provider, string! kind, string! identifier, string? revision = null, string? contentHash = null) -> Pilandok.Execution.ContextProvenanceReference!
+Pilandok.Execution.IDelegationInputMaterializer
+Pilandok.Execution.IDelegationInputMaterializer.Materialize(Pilandok.Execution.DelegationRequest! request, Pilandok.Execution.DelegationId delegationId) -> Pilandok.Execution.MaterializedDelegationInputs!
+Pilandok.Execution.MaterializedDelegationInputs
+Pilandok.Execution.MaterializedDelegationInputs.MaterializedDelegationInputs(System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>! inputArtifacts, Pilandok.Execution.ExternalOperationBudgetHint? budget, System.DateTimeOffset? deadline, Pilandok.Execution.ExternalAgentReference! agent) -> void
+Pilandok.Execution.MaterializedDelegationInputs.Agent.get -> Pilandok.Execution.ExternalAgentReference!
+Pilandok.Execution.MaterializedDelegationInputs.Budget.get -> Pilandok.Execution.ExternalOperationBudgetHint?
+Pilandok.Execution.MaterializedDelegationInputs.Deadline.get -> System.DateTimeOffset?
+Pilandok.Execution.MaterializedDelegationInputs.InputArtifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Execution.DelegationArtifactReference!>!
+Pilandok.Execution.DelegationExecutionAttachment
+Pilandok.Execution.DelegationExecutionAttachment.DelegationExecutionAttachment(string! kind, string! value) -> void
+Pilandok.Execution.DelegationExecutionAttachment.Kind.get -> string!
+Pilandok.Execution.DelegationExecutionAttachment.Value.get -> string!
+Pilandok.Execution.ExternalOperationStartRequest.ExecutionAttachment.get -> Pilandok.Execution.DelegationExecutionAttachment?
+Pilandok.Execution.ExternalOperationStartRequest.ExecutionAttachment.init -> void
+Pilandok.Execution.DelegationState.AuthorityDenied = 8 -> Pilandok.Execution.DelegationState

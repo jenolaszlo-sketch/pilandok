@@ -1,0 +1,301 @@
+#nullable enable
+abstract Pilandok.Planning.AI.PromptBuilderBase<TContext>.BuildTemplateModel(TContext context) -> object!
+abstract Pilandok.Planning.AI.PromptBuilderBase<TContext>.Template.get -> Pilandok.Planning.AI.PromptTemplate!
+abstract Pilandok.Planning.AI.PromptBuilderBase<TContext>.Validate(TContext context) -> void
+override Pilandok.Planning.AI.PlanningBootstrapPromptContext.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.PlanningBootstrapPromptContext.GetHashCode() -> int
+override Pilandok.Planning.AI.PlanningBootstrapPromptContext.ToString() -> string!
+override Pilandok.Planning.AI.PlanningDecisionPromptContext.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.PlanningDecisionPromptContext.GetHashCode() -> int
+override Pilandok.Planning.AI.PlanningDecisionPromptContext.ToString() -> string!
+override Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.GetHashCode() -> int
+override Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.ToString() -> string!
+override Pilandok.Planning.AI.PlanningStagePlanProposalResult.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.PlanningStagePlanProposalResult.GetHashCode() -> int
+override Pilandok.Planning.AI.PlanningStagePlanProposalResult.ToString() -> string!
+override Pilandok.Planning.AI.PromptTemplate.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.PromptTemplate.GetHashCode() -> int
+override Pilandok.Planning.AI.PromptTemplate.ToString() -> string!
+override Pilandok.Planning.AI.WorkflowAuthorAttempt.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.WorkflowAuthorAttempt.GetHashCode() -> int
+override Pilandok.Planning.AI.WorkflowAuthorAttempt.ToString() -> string!
+override Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.WorkflowAuthoringPromptContext.GetHashCode() -> int
+override Pilandok.Planning.AI.WorkflowAuthoringPromptContext.ToString() -> string!
+override Pilandok.Planning.AI.WorkflowAuthorResult.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.WorkflowAuthorResult.GetHashCode() -> int
+override Pilandok.Planning.AI.WorkflowAuthorResult.ToString() -> string!
+override Pilandok.Planning.AI.WorkflowPatchPromptContext.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.WorkflowPatchPromptContext.GetHashCode() -> int
+override Pilandok.Planning.AI.WorkflowPatchPromptContext.ToString() -> string!
+override Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.WorkflowPatchProposalAttempt.GetHashCode() -> int
+override Pilandok.Planning.AI.WorkflowPatchProposalAttempt.ToString() -> string!
+override Pilandok.Planning.AI.WorkflowPatchProposalResult.Equals(object? obj) -> bool
+override Pilandok.Planning.AI.WorkflowPatchProposalResult.GetHashCode() -> int
+override Pilandok.Planning.AI.WorkflowPatchProposalResult.ToString() -> string!
+Pilandok.Planning.AI.CatalogueSummaryBuilder
+Pilandok.Planning.AI.EmbeddedPromptLoader
+Pilandok.Planning.AI.EmbeddedPromptLoader.EmbeddedPromptLoader(System.Reflection.Assembly? assembly = null) -> void
+Pilandok.Planning.AI.EmbeddedPromptLoader.LoadAsync(string! promptName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Pilandok.Planning.AI.FilePromptLoader
+Pilandok.Planning.AI.FilePromptLoader.FilePromptLoader(string! promptRoot) -> void
+Pilandok.Planning.AI.FilePromptLoader.LoadAsync(string! promptName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Pilandok.Planning.AI.ILlmPromptContext
+Pilandok.Planning.AI.ILlmPromptContext.MaxTokens.get -> int
+Pilandok.Planning.AI.ILlmPromptContext.Temperature.get -> double
+Pilandok.Planning.AI.IPromptBuilder<TContext>
+Pilandok.Planning.AI.IPromptBuilder<TContext>.BuildAsync(TContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Penghou.Baize.LlmRequest!>!
+Pilandok.Planning.AI.IPromptLoader
+Pilandok.Planning.AI.IPromptLoader.LoadAsync(string! promptName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Pilandok.Planning.AI.IPromptTemplateEngine
+Pilandok.Planning.AI.IPromptTemplateEngine.RenderAsync(string! templateName, object! model, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Pilandok.Planning.AI.LlmPlanningDecider
+Pilandok.Planning.AI.LlmPlanningDecider.DecideAsync(Pilandok.Planning.PlanningDecisionContext! observation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningDecisionResult!>!
+Pilandok.Planning.AI.LlmPlanningDecider.LlmPlanningDecider(Penghou.Baize.Router.ILlmRouter! llmRouter, Pilandok.Planning.AI.IPromptBuilder<Pilandok.Planning.AI.PlanningDecisionPromptContext!>! promptBuilder, string! model, int maxTokens = 2000, int maxAttempts = 3, int maxFailureCharacters = 4000) -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptBuilder
+Pilandok.Planning.AI.PlanningBootstrapPromptBuilder.PlanningBootstrapPromptBuilder(Pilandok.Planning.AI.IPromptTemplateEngine! templateEngine) -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.<Clone>$() -> Pilandok.Planning.AI.PlanningBootstrapPromptContext!
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.CatalogueVersion.get -> string!
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.CatalogueVersion.init -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.CurrentRevisions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.CurrentRevisions.init -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.Deconstruct(out string! Goal, out string! StageCatalogue, out string! CatalogueVersion, out System.Collections.Generic.IReadOnlyList<string!>! CurrentRevisions, out int MaxTokens, out string? PreviousFailure) -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.Equals(Pilandok.Planning.AI.PlanningBootstrapPromptContext? other) -> bool
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.Goal.get -> string!
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.Goal.init -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.MaxTokens.get -> int
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.MaxTokens.init -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.PlanningBootstrapPromptContext(string! Goal, string! StageCatalogue, string! CatalogueVersion, System.Collections.Generic.IReadOnlyList<string!>! CurrentRevisions, int MaxTokens, string? PreviousFailure = null) -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.PreviousFailure.get -> string?
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.PreviousFailure.init -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.StageCatalogue.get -> string!
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.StageCatalogue.init -> void
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.Temperature.get -> double
+Pilandok.Planning.AI.PlanningBootstrapPromptContext.Temperature.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptBuilder
+Pilandok.Planning.AI.PlanningDecisionPromptBuilder.PlanningDecisionPromptBuilder(Pilandok.Planning.AI.IPromptTemplateEngine! templateEngine) -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext
+Pilandok.Planning.AI.PlanningDecisionPromptContext.<Clone>$() -> Pilandok.Planning.AI.PlanningDecisionPromptContext!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.Deconstruct(out string! Goal, out string! ExecutionPlan, out string! DesignFingerprint, out string! WorkflowVersion, out bool WorkflowComplete, out string! EvidenceSummary, out System.Collections.Generic.IReadOnlyList<string!>! FreshArtifacts, out System.Collections.Generic.IReadOnlyList<string!>! SupersededPins, out int IterationsRemaining, out int MutationsRemaining, out int StructuralRemaining, out int ModelCallsRemaining, out int? TokensRemaining, out int MaxTokens, out string? PreviousFailure) -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.DesignFingerprint.get -> string!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.DesignFingerprint.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.Equals(Pilandok.Planning.AI.PlanningDecisionPromptContext? other) -> bool
+Pilandok.Planning.AI.PlanningDecisionPromptContext.EvidenceSummary.get -> string!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.EvidenceSummary.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.ExecutionPlan.get -> string!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.ExecutionPlan.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.FreshArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.FreshArtifacts.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.Goal.get -> string!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.Goal.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.IterationsRemaining.get -> int
+Pilandok.Planning.AI.PlanningDecisionPromptContext.IterationsRemaining.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.MaxTokens.get -> int
+Pilandok.Planning.AI.PlanningDecisionPromptContext.MaxTokens.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.ModelCallsRemaining.get -> int
+Pilandok.Planning.AI.PlanningDecisionPromptContext.ModelCallsRemaining.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.MutationsRemaining.get -> int
+Pilandok.Planning.AI.PlanningDecisionPromptContext.MutationsRemaining.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.PlanningDecisionPromptContext(string! Goal, string! ExecutionPlan, string! DesignFingerprint, string! WorkflowVersion, bool WorkflowComplete, string! EvidenceSummary, System.Collections.Generic.IReadOnlyList<string!>! FreshArtifacts, System.Collections.Generic.IReadOnlyList<string!>! SupersededPins, int IterationsRemaining, int MutationsRemaining, int StructuralRemaining, int ModelCallsRemaining, int? TokensRemaining, int MaxTokens, string? PreviousFailure = null) -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.PreviousFailure.get -> string?
+Pilandok.Planning.AI.PlanningDecisionPromptContext.PreviousFailure.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.StructuralRemaining.get -> int
+Pilandok.Planning.AI.PlanningDecisionPromptContext.StructuralRemaining.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.SupersededPins.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.SupersededPins.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.Temperature.get -> double
+Pilandok.Planning.AI.PlanningDecisionPromptContext.Temperature.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.TokensRemaining.get -> int?
+Pilandok.Planning.AI.PlanningDecisionPromptContext.TokensRemaining.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.WorkflowComplete.get -> bool
+Pilandok.Planning.AI.PlanningDecisionPromptContext.WorkflowComplete.init -> void
+Pilandok.Planning.AI.PlanningDecisionPromptContext.WorkflowVersion.get -> string!
+Pilandok.Planning.AI.PlanningDecisionPromptContext.WorkflowVersion.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.<Clone>$() -> Pilandok.Planning.AI.PlanningStagePlanProposalAttempt!
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Accepted.get -> bool
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Accepted.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Attempt.get -> int
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Attempt.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Content.get -> string!
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Content.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Deconstruct(out int Attempt, out string! Content, out bool Accepted, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Diagnostics.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.Equals(Pilandok.Planning.AI.PlanningStagePlanProposalAttempt? other) -> bool
+Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.PlanningStagePlanProposalAttempt(int Attempt, string! Content, bool Accepted, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalResult
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.<Clone>$() -> Pilandok.Planning.AI.PlanningStagePlanProposalResult!
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Attempts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.PlanningStagePlanProposalAttempt!>!
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Attempts.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Deconstruct(out bool Succeeded, out Pilandok.Planning.PlanningStagePlan? Plan, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.PlanningStagePlanProposalAttempt!>! Attempts, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Diagnostics.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Equals(Pilandok.Planning.AI.PlanningStagePlanProposalResult? other) -> bool
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Plan.get -> Pilandok.Planning.PlanningStagePlan?
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Plan.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.PlanningStagePlanProposalResult(bool Succeeded, Pilandok.Planning.PlanningStagePlan? Plan, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.PlanningStagePlanProposalAttempt!>! Attempts, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Succeeded.get -> bool
+Pilandok.Planning.AI.PlanningStagePlanProposalResult.Succeeded.init -> void
+Pilandok.Planning.AI.PlanningStagePlanProposer
+Pilandok.Planning.AI.PlanningStagePlanProposer.PlanningStagePlanProposer(Penghou.Baize.Router.ILlmRouter! llmRouter, Pilandok.Planning.AI.IPromptBuilder<Pilandok.Planning.AI.PlanningBootstrapPromptContext!>! promptBuilder, int maxAttempts = 3, int maxFailureCharacters = 4000) -> void
+Pilandok.Planning.AI.PlanningStagePlanProposer.ProposeAsync(string! goal, Pilandok.Planning.PlanningStageCatalogue! catalogue, System.Collections.Generic.IReadOnlyList<string!>! currentRevisions, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.AI.PlanningStagePlanProposalResult!>!
+Pilandok.Planning.AI.PromptBuilderBase<TContext>
+Pilandok.Planning.AI.PromptBuilderBase<TContext>.BuildAsync(TContext context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Penghou.Baize.LlmRequest!>!
+Pilandok.Planning.AI.PromptBuilderBase<TContext>.PromptBuilderBase(Pilandok.Planning.AI.IPromptTemplateEngine! templateEngine) -> void
+Pilandok.Planning.AI.PromptTemplate
+Pilandok.Planning.AI.PromptTemplate.<Clone>$() -> Pilandok.Planning.AI.PromptTemplate!
+Pilandok.Planning.AI.PromptTemplate.Deconstruct(out string! SystemPromptName, out string! UserTemplateName) -> void
+Pilandok.Planning.AI.PromptTemplate.Equals(Pilandok.Planning.AI.PromptTemplate? other) -> bool
+Pilandok.Planning.AI.PromptTemplate.PromptTemplate(string! SystemPromptName, string! UserTemplateName) -> void
+Pilandok.Planning.AI.PromptTemplate.SystemPromptName.get -> string!
+Pilandok.Planning.AI.PromptTemplate.SystemPromptName.init -> void
+Pilandok.Planning.AI.PromptTemplate.UserTemplateName.get -> string!
+Pilandok.Planning.AI.PromptTemplate.UserTemplateName.init -> void
+Pilandok.Planning.AI.PromptTemplateException
+Pilandok.Planning.AI.PromptTemplateException.Phase.get -> string!
+Pilandok.Planning.AI.PromptTemplateException.PromptTemplateException(string! templateName, string! phase, string! detail, System.Exception? innerException = null) -> void
+Pilandok.Planning.AI.PromptTemplateException.TemplateName.get -> string!
+Pilandok.Planning.AI.ScribanPromptTemplateEngine
+Pilandok.Planning.AI.ScribanPromptTemplateEngine.RenderAsync(string! templateName, object! model, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Pilandok.Planning.AI.ScribanPromptTemplateEngine.ScribanPromptTemplateEngine(Pilandok.Planning.AI.IPromptLoader! promptLoader) -> void
+Pilandok.Planning.AI.WorkflowAuthor
+Pilandok.Planning.AI.WorkflowAuthor.AuthorAsync(string! request, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.AI.WorkflowAuthorResult!>!
+Pilandok.Planning.AI.WorkflowAuthor.AuthorFromPatchAsync(string! goal, string! executionPlan, string! priorDsl, Penghou.Fuwen.WorkflowPlan! priorPlan, Pilandok.Planning.WorkflowPatch! patch, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.AI.WorkflowAuthorResult!>!
+Pilandok.Planning.AI.WorkflowAuthor.AuthorFromPlanAsync(string! goal, string! executionPlan, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.AI.WorkflowAuthorResult!>!
+Pilandok.Planning.AI.WorkflowAuthor.WorkflowAuthor(Penghou.Baize.Router.ILlmRouter! llmRouter, Pilandok.Planning.AI.IPromptBuilder<Pilandok.Planning.AI.WorkflowAuthoringPromptContext!>! promptBuilder, Penghou.Fuwen.Compiler.ITrustedCatalogue! catalogue, int maxAttempts = 3, int maxFailureCharacters = 4000) -> void
+Pilandok.Planning.AI.WorkflowAuthorAttempt
+Pilandok.Planning.AI.WorkflowAuthorAttempt.<Clone>$() -> Pilandok.Planning.AI.WorkflowAuthorAttempt!
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Admitted.get -> bool
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Admitted.init -> void
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Attempt.get -> int
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Attempt.init -> void
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Deconstruct(out int Attempt, out string! Dsl, out bool Admitted, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Diagnostics.init -> void
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Dsl.get -> string!
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Dsl.init -> void
+Pilandok.Planning.AI.WorkflowAuthorAttempt.Equals(Pilandok.Planning.AI.WorkflowAuthorAttempt? other) -> bool
+Pilandok.Planning.AI.WorkflowAuthorAttempt.WorkflowAuthorAttempt(int Attempt, string! Dsl, bool Admitted, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptBuilder
+Pilandok.Planning.AI.WorkflowAuthoringPromptBuilder.WorkflowAuthoringPromptBuilder(Pilandok.Planning.AI.IPromptTemplateEngine! templateEngine) -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.<Clone>$() -> Pilandok.Planning.AI.WorkflowAuthoringPromptContext!
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.CatalogueSummary.get -> string!
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.CatalogueSummary.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.ChangedSteps.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.ChangedSteps.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Deconstruct(out string! Request, out string! CatalogueSummary, out int MaxTokens, out string? PreviousFailure, out string? ExecutionPlan, out string? PriorDsl, out System.Collections.Generic.IReadOnlyList<string!>? ChangedSteps) -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Equals(Pilandok.Planning.AI.WorkflowAuthoringPromptContext? other) -> bool
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.ExecutionPlan.get -> string?
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.ExecutionPlan.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.MaxTokens.get -> int
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.MaxTokens.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.PreviousFailure.get -> string?
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.PreviousFailure.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.PriorDsl.get -> string?
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.PriorDsl.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Request.get -> string!
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Request.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Temperature.get -> double
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.Temperature.init -> void
+Pilandok.Planning.AI.WorkflowAuthoringPromptContext.WorkflowAuthoringPromptContext(string! Request, string! CatalogueSummary, int MaxTokens, string? PreviousFailure = null, string? ExecutionPlan = null, string? PriorDsl = null, System.Collections.Generic.IReadOnlyList<string!>? ChangedSteps = null) -> void
+Pilandok.Planning.AI.WorkflowAuthorResult
+Pilandok.Planning.AI.WorkflowAuthorResult.<Clone>$() -> Pilandok.Planning.AI.WorkflowAuthorResult!
+Pilandok.Planning.AI.WorkflowAuthorResult.Admission.get -> Penghou.Fuwen.Compiler.WorkflowAdmissionResult?
+Pilandok.Planning.AI.WorkflowAuthorResult.Admission.init -> void
+Pilandok.Planning.AI.WorkflowAuthorResult.Attempts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.WorkflowAuthorAttempt!>!
+Pilandok.Planning.AI.WorkflowAuthorResult.Attempts.init -> void
+Pilandok.Planning.AI.WorkflowAuthorResult.Deconstruct(out bool Succeeded, out string! Dsl, out Penghou.Fuwen.Compiler.WorkflowAdmissionResult? Admission, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.WorkflowAuthorAttempt!>! Attempts, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowAuthorResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.WorkflowAuthorResult.Diagnostics.init -> void
+Pilandok.Planning.AI.WorkflowAuthorResult.Dsl.get -> string!
+Pilandok.Planning.AI.WorkflowAuthorResult.Dsl.init -> void
+Pilandok.Planning.AI.WorkflowAuthorResult.Equals(Pilandok.Planning.AI.WorkflowAuthorResult? other) -> bool
+Pilandok.Planning.AI.WorkflowAuthorResult.Succeeded.get -> bool
+Pilandok.Planning.AI.WorkflowAuthorResult.Succeeded.init -> void
+Pilandok.Planning.AI.WorkflowAuthorResult.WorkflowAuthorResult(bool Succeeded, string! Dsl, Penghou.Fuwen.Compiler.WorkflowAdmissionResult? Admission, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.WorkflowAuthorAttempt!>! Attempts, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowPatchPromptBuilder
+Pilandok.Planning.AI.WorkflowPatchPromptBuilder.WorkflowPatchPromptBuilder(Pilandok.Planning.AI.IPromptTemplateEngine! templateEngine) -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext
+Pilandok.Planning.AI.WorkflowPatchPromptContext.<Clone>$() -> Pilandok.Planning.AI.WorkflowPatchPromptContext!
+Pilandok.Planning.AI.WorkflowPatchPromptContext.BaseDesignFingerprint.get -> string!
+Pilandok.Planning.AI.WorkflowPatchPromptContext.BaseDesignFingerprint.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.CatalogueSummary.get -> string!
+Pilandok.Planning.AI.WorkflowPatchPromptContext.CatalogueSummary.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.ChangedArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.WorkflowPatchPromptContext.ChangedArtifacts.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.Deconstruct(out string! Goal, out string! ExecutionPlan, out string! BaseDesignFingerprint, out System.Collections.Generic.IReadOnlyList<string!>! ChangedArtifacts, out string! CatalogueSummary, out int MaxTokens, out string? PreviousFailure) -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.Equals(Pilandok.Planning.AI.WorkflowPatchPromptContext? other) -> bool
+Pilandok.Planning.AI.WorkflowPatchPromptContext.ExecutionPlan.get -> string!
+Pilandok.Planning.AI.WorkflowPatchPromptContext.ExecutionPlan.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.Goal.get -> string!
+Pilandok.Planning.AI.WorkflowPatchPromptContext.Goal.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.MaxTokens.get -> int
+Pilandok.Planning.AI.WorkflowPatchPromptContext.MaxTokens.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.PreviousFailure.get -> string?
+Pilandok.Planning.AI.WorkflowPatchPromptContext.PreviousFailure.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.Temperature.get -> double
+Pilandok.Planning.AI.WorkflowPatchPromptContext.Temperature.init -> void
+Pilandok.Planning.AI.WorkflowPatchPromptContext.WorkflowPatchPromptContext(string! Goal, string! ExecutionPlan, string! BaseDesignFingerprint, System.Collections.Generic.IReadOnlyList<string!>! ChangedArtifacts, string! CatalogueSummary, int MaxTokens, string? PreviousFailure = null) -> void
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.<Clone>$() -> Pilandok.Planning.AI.WorkflowPatchProposalAttempt!
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Accepted.get -> bool
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Accepted.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Attempt.get -> int
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Attempt.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Content.get -> string!
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Content.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Deconstruct(out int Attempt, out string! Content, out bool Accepted, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Diagnostics.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.Equals(Pilandok.Planning.AI.WorkflowPatchProposalAttempt? other) -> bool
+Pilandok.Planning.AI.WorkflowPatchProposalAttempt.WorkflowPatchProposalAttempt(int Attempt, string! Content, bool Accepted, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult
+Pilandok.Planning.AI.WorkflowPatchProposalResult.<Clone>$() -> Pilandok.Planning.AI.WorkflowPatchProposalResult!
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Applied.get -> Pilandok.Planning.PlanningDesign?
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Applied.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Attempts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.WorkflowPatchProposalAttempt!>!
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Attempts.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Deconstruct(out bool Succeeded, out Pilandok.Planning.WorkflowPatch? Patch, out Pilandok.Planning.PlanningDesign? Applied, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.WorkflowPatchProposalAttempt!>! Attempts, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Diagnostics.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Equals(Pilandok.Planning.AI.WorkflowPatchProposalResult? other) -> bool
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Patch.get -> Pilandok.Planning.WorkflowPatch?
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Patch.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Succeeded.get -> bool
+Pilandok.Planning.AI.WorkflowPatchProposalResult.Succeeded.init -> void
+Pilandok.Planning.AI.WorkflowPatchProposalResult.WorkflowPatchProposalResult(bool Succeeded, Pilandok.Planning.WorkflowPatch? Patch, Pilandok.Planning.PlanningDesign? Applied, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.AI.WorkflowPatchProposalAttempt!>! Attempts, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AI.WorkflowPatchProposer
+Pilandok.Planning.AI.WorkflowPatchProposer.ProposeAsync(string! goal, Pilandok.Planning.PlanningDesign! current, string! executionPlan, System.Collections.Generic.IReadOnlyList<string!>! changedArtifacts, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.AI.WorkflowPatchProposalResult!>!
+Pilandok.Planning.AI.WorkflowPatchProposer.WorkflowPatchProposer(Penghou.Baize.Router.ILlmRouter! llmRouter, Pilandok.Planning.AI.IPromptBuilder<Pilandok.Planning.AI.WorkflowPatchPromptContext!>! promptBuilder, Penghou.Fuwen.Compiler.ITrustedCatalogueDiscovery? descriptorCatalogue = null, int maxAttempts = 3, int maxFailureCharacters = 4000) -> void
+static Pilandok.Planning.AI.CatalogueSummaryBuilder.Render(System.Collections.Generic.IEnumerable<Penghou.Fuwen.Compiler.TrustedCatalogueDescriptor!>! descriptors) -> string!
+static Pilandok.Planning.AI.PlanningBootstrapPromptContext.operator !=(Pilandok.Planning.AI.PlanningBootstrapPromptContext? left, Pilandok.Planning.AI.PlanningBootstrapPromptContext? right) -> bool
+static Pilandok.Planning.AI.PlanningBootstrapPromptContext.operator ==(Pilandok.Planning.AI.PlanningBootstrapPromptContext? left, Pilandok.Planning.AI.PlanningBootstrapPromptContext? right) -> bool
+static Pilandok.Planning.AI.PlanningDecisionPromptContext.operator !=(Pilandok.Planning.AI.PlanningDecisionPromptContext? left, Pilandok.Planning.AI.PlanningDecisionPromptContext? right) -> bool
+static Pilandok.Planning.AI.PlanningDecisionPromptContext.operator ==(Pilandok.Planning.AI.PlanningDecisionPromptContext? left, Pilandok.Planning.AI.PlanningDecisionPromptContext? right) -> bool
+static Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.operator !=(Pilandok.Planning.AI.PlanningStagePlanProposalAttempt? left, Pilandok.Planning.AI.PlanningStagePlanProposalAttempt? right) -> bool
+static Pilandok.Planning.AI.PlanningStagePlanProposalAttempt.operator ==(Pilandok.Planning.AI.PlanningStagePlanProposalAttempt? left, Pilandok.Planning.AI.PlanningStagePlanProposalAttempt? right) -> bool
+static Pilandok.Planning.AI.PlanningStagePlanProposalResult.operator !=(Pilandok.Planning.AI.PlanningStagePlanProposalResult? left, Pilandok.Planning.AI.PlanningStagePlanProposalResult? right) -> bool
+static Pilandok.Planning.AI.PlanningStagePlanProposalResult.operator ==(Pilandok.Planning.AI.PlanningStagePlanProposalResult? left, Pilandok.Planning.AI.PlanningStagePlanProposalResult? right) -> bool
+static Pilandok.Planning.AI.PromptTemplate.operator !=(Pilandok.Planning.AI.PromptTemplate? left, Pilandok.Planning.AI.PromptTemplate? right) -> bool
+static Pilandok.Planning.AI.PromptTemplate.operator ==(Pilandok.Planning.AI.PromptTemplate? left, Pilandok.Planning.AI.PromptTemplate? right) -> bool
+static Pilandok.Planning.AI.WorkflowAuthor.ExtractDsl(string! content) -> string!
+static Pilandok.Planning.AI.WorkflowAuthorAttempt.operator !=(Pilandok.Planning.AI.WorkflowAuthorAttempt? left, Pilandok.Planning.AI.WorkflowAuthorAttempt? right) -> bool
+static Pilandok.Planning.AI.WorkflowAuthorAttempt.operator ==(Pilandok.Planning.AI.WorkflowAuthorAttempt? left, Pilandok.Planning.AI.WorkflowAuthorAttempt? right) -> bool
+static Pilandok.Planning.AI.WorkflowAuthoringPromptContext.operator !=(Pilandok.Planning.AI.WorkflowAuthoringPromptContext? left, Pilandok.Planning.AI.WorkflowAuthoringPromptContext? right) -> bool
+static Pilandok.Planning.AI.WorkflowAuthoringPromptContext.operator ==(Pilandok.Planning.AI.WorkflowAuthoringPromptContext? left, Pilandok.Planning.AI.WorkflowAuthoringPromptContext? right) -> bool
+static Pilandok.Planning.AI.WorkflowAuthorResult.operator !=(Pilandok.Planning.AI.WorkflowAuthorResult? left, Pilandok.Planning.AI.WorkflowAuthorResult? right) -> bool
+static Pilandok.Planning.AI.WorkflowAuthorResult.operator ==(Pilandok.Planning.AI.WorkflowAuthorResult? left, Pilandok.Planning.AI.WorkflowAuthorResult? right) -> bool
+static Pilandok.Planning.AI.WorkflowPatchPromptContext.operator !=(Pilandok.Planning.AI.WorkflowPatchPromptContext? left, Pilandok.Planning.AI.WorkflowPatchPromptContext? right) -> bool
+static Pilandok.Planning.AI.WorkflowPatchPromptContext.operator ==(Pilandok.Planning.AI.WorkflowPatchPromptContext? left, Pilandok.Planning.AI.WorkflowPatchPromptContext? right) -> bool
+static Pilandok.Planning.AI.WorkflowPatchProposalAttempt.operator !=(Pilandok.Planning.AI.WorkflowPatchProposalAttempt? left, Pilandok.Planning.AI.WorkflowPatchProposalAttempt? right) -> bool
+static Pilandok.Planning.AI.WorkflowPatchProposalAttempt.operator ==(Pilandok.Planning.AI.WorkflowPatchProposalAttempt? left, Pilandok.Planning.AI.WorkflowPatchProposalAttempt? right) -> bool
+static Pilandok.Planning.AI.WorkflowPatchProposalResult.operator !=(Pilandok.Planning.AI.WorkflowPatchProposalResult? left, Pilandok.Planning.AI.WorkflowPatchProposalResult? right) -> bool
+static Pilandok.Planning.AI.WorkflowPatchProposalResult.operator ==(Pilandok.Planning.AI.WorkflowPatchProposalResult? left, Pilandok.Planning.AI.WorkflowPatchProposalResult? right) -> bool
+virtual Pilandok.Planning.AI.PromptBuilderBase<TContext>.BuildMetadata(TContext context) -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+virtual Pilandok.Planning.AI.PromptBuilderBase<TContext>.BuildResponseFormat(TContext context) -> Penghou.Baize.LlmResponseFormat?
+virtual Pilandok.Planning.AI.PromptBuilderBase<TContext>.BuildTools(TContext context) -> System.Collections.Generic.IReadOnlyList<Penghou.Baize.LlmTool!>!
