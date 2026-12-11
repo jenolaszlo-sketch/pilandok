@@ -31,7 +31,7 @@ jobs:
       # NuGet cannot validate, so a fully-published version short-circuits
       # the whole job. To repair symbols for an old version, rebuild its
       # exact tag commit and push from there; otherwise ship a new version.
-      - name: Resolve version and check feed
+      - name: Resolve version and check feed (all 7 Pilandok.* IDs)
         id: release
         shell: bash
         run: |
@@ -42,7 +42,14 @@ jobs:
           version=$(echo "$version" | tr '[:upper:]' '[:lower:]')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           missing=0
-          for id in pilandok.execution.abstractions pilandok.execution pilandok.execution.codex pilandok.execution.authorization; do
+          for id in \
+            pilandok.execution.abstractions \
+            pilandok.execution \
+            pilandok.execution.codex \
+            pilandok.execution.authorization \
+            pilandok.planning \
+            pilandok.planning.ai \
+            pilandok.planning.durable; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://api.nuget.org/v3-flatcontainer/$id/$version/$id.nuspec")
             echo "$id @ $version -> HTTP $code"
             if [ "$code" != "200" ]; then missing=1; fi
@@ -50,20 +57,47 @@ jobs:
           echo "missing=$missing" >> "$GITHUB_OUTPUT"
           if [ "$missing" = "0" ]; then echo "Version $version is already fully published; nothing to do."; fi
 
-      - name: Pack
+      - name: Pack (dependency order)
         if: steps.release.outputs.missing == '1'
         shell: bash
         run: |
+          mkdir -p ./artifacts
+          # Dependency order: abstractions first, then dependents.
           for csproj in \
             src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj \
             src/Pilandok.Execution/Pilandok.Execution.csproj \
             src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj \
-            src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj; do
+            src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj \
+            src/Pilandok.Planning/Pilandok.Planning.csproj \
+            src/Pilandok.Planning.AI/Pilandok.Planning.AI.csproj \
+            src/Pilandok.Planning.Durable/Pilandok.Planning.Durable.csproj; do
             dotnet pack "$csproj" \
               --configuration Release \
               --output ./artifacts \
               --property:PackageVersion="${{ steps.release.outputs.version }}"
           done
+
+      - name: Verify artifact integrity (names, count, hashes)
+        if: steps.release.outputs.missing == '1'
+        shell: bash
+        run: |
+          version="${{ steps.release.outputs.version }}"
+          expected=(
+            "pilandok.execution.abstractions.$version.nupkg"
+            "pilandok.execution.$version.nupkg"
+            "pilandok.execution.codex.$version.nupkg"
+            "pilandok.execution.authorization.$version.nupkg"
+            "pilandok.planning.$version.nupkg"
+            "pilandok.planning.ai.$version.nupkg"
+            "pilandok.planning.durable.$version.nupkg"
+          )
+          for f in "${expected[@]}"; do
+            if [ ! -f "./artifacts/$f" ]; then echo "MISSING artifact $f"; exit 1; fi
+          done
+          count=$(find ./artifacts -maxdepth 1 -name '*.nupkg' | wc -l)
+          if [ "$count" != "7" ]; then echo "expected 7 nupkg, found $count"; exit 1; fi
+          sha256sum ./artifacts/*.nupkg ./artifacts/*.snupkg | tee ./artifacts/SHA256SUMS.txt
+          echo "artifact integrity verified: 7 nupkg (+ snupkg) hashed"
 
       - name: NuGet login (OIDC -> temp API key)
         if: steps.release.outputs.missing == '1'
