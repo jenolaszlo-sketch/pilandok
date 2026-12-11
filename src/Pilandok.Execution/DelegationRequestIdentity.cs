@@ -1,0 +1,301 @@
+using System.Buffers;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
+namespace Pilandok.Execution;
+
+/// <summary>The versioned, deterministic identity of normalized request content.</summary>
+public readonly record struct DelegationRequestFingerprint
+{
+    /// <summary>Fingerprint format version for the admission-fence request contract.</summary>
+    public const string CurrentVersion = "v3";
+
+    /// <summary>Creates a validated version and lowercase hexadecimal hash pair.</summary>
+    public DelegationRequestFingerprint(string version, string hash)
+    {
+        Version = RequireVersion(version);
+        Hash = RequireHash(hash);
+    }
+
+    /// <summary>Gets the canonical fingerprint format version.</summary>
+    public string Version { get; }
+    /// <summary>Gets the lowercase SHA-256 hexadecimal digest.</summary>
+    public string Hash { get; }
+
+    /// <summary>Validates the stored version and digest.</summary>
+    public void Validate()
+    {
+        RequireVersion(Version);
+        RequireHash(Hash);
+    }
+
+    /// <summary>Returns the stable <c>version:hash</c> representation.</summary>
+    public override string ToString() => $"{Version}:{Hash}";
+
+    private static string RequireVersion(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length > 32 || value != value.Trim()
+            || !IsAsciiLowercaseLetterOrDigit(value[0])
+            || value.Any(character => !IsAsciiLowercaseLetterOrDigit(character)
+                && character is not ('.' or '-' or '_')))
+        {
+            throw new ArgumentException(
+                "Fingerprint version must be a bounded lowercase ASCII label starting with a letter or digit.",
+                nameof(value));
+        }
+
+        return value;
+    }
+
+    private static bool IsAsciiLowercaseLetterOrDigit(char value) =>
+        value is >= 'a' and <= 'z' or >= '0' and <= '9';
+
+    private static string RequireHash(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length != 64
+            || value.Any(character => !Uri.IsHexDigit(character) || char.IsUpper(character)))
+        {
+            throw new ArgumentException("Fingerprint hash must contain 64 lowercase hexadecimal characters.", nameof(value));
+        }
+
+        return value;
+    }
+}
+
+/// <summary>
+/// Normalizes delegation request content and computes its versioned SHA-256 identity.
+/// The canonical form covers the caller-supplied provider, required
+/// capabilities, and the optional opaque admission fence. The caller scope and
+/// <see cref="DelegationRequest.RequestKey"/> are intentionally excluded from
+/// content fingerprints and are compared separately by acceptance.
+/// Requested-authority fields are likewise excluded: delegation identity stays
+/// stable across re-scoping, while authority intent is versioned by Hufu's
+/// derivation identity instead. Same delegation plus different requested
+/// authority therefore yields distinct derivations, never a conflict.
+/// </summary>
+public static class DelegationRequestIdentity
+{
+    /// <summary>Computes the versioned SHA-256 identity of a validated request.</summary>
+    public static DelegationRequestFingerprint Compute(DelegationRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        DelegationRequestValidator.Validate(request);
+
+        var json = Canonicalize(request);
+        var bytes = Encoding.UTF8.GetBytes(json);
+        var hash = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        return new DelegationRequestFingerprint(DelegationRequestFingerprint.CurrentVersion, hash);
+    }
+
+    /// <summary>Returns the canonical JSON bytes' UTF-16 representation for diagnostics and tests.</summary>
+    public static string Canonicalize(DelegationRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        DelegationRequestValidator.Validate(request);
+
+        var writerBuffer = new ArrayBufferWriter<byte>();
+        using (var writer = new Utf8JsonWriter(writerBuffer, new JsonWriterOptions { Indented = false }))
+        {
+            writer.WriteStartObject();
+            writer.WritePropertyName("acceptanceCriteria");
+            WriteTextList(writer, request.AcceptanceCriteria);
+            writer.WritePropertyName("admissionFence");
+            if (request.AdmissionFence is null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStartObject();
+                writer.WriteString("kind", request.AdmissionFence.Kind);
+                writer.WriteString("identifier", request.AdmissionFence.Identifier);
+                writer.WriteString("revision", request.AdmissionFence.Revision);
+                if (request.AdmissionFence.Fingerprint is null)
+                {
+                    writer.WriteNull("fingerprint");
+                }
+                else
+                {
+                    writer.WriteString("fingerprint", request.AdmissionFence.Fingerprint);
+                }
+
+                writer.WriteEndObject();
+            }
+
+            writer.WritePropertyName("budget");
+            writer.WriteStartObject();
+            writer.WriteNumber("maximumDurationTicks", request.Budget.MaximumDuration?.Ticks ?? 0);
+            writer.WriteNumber("maximumParallelWorkers", request.Budget.MaximumParallelWorkers);
+            writer.WriteNumber("maximumRetries", request.Budget.MaximumRetries);
+            writer.WriteNumber("maximumWorkerCalls", request.Budget.MaximumWorkerCalls);
+            writer.WriteEndObject();
+            writer.WritePropertyName("constraints");
+            WriteTextList(writer, request.Constraints);
+            writer.WriteString("objective", NormalizeText(request.Objective));
+            writer.WriteString("provider", request.Provider);
+            writer.WritePropertyName("requiredCapabilities");
+            WriteCapabilityRequirements(writer, request.RequiredCapabilities);
+            writer.WritePropertyName("workspace");
+            writer.WriteStartObject();
+            writer.WriteString("identifier", request.Workspace.Identifier);
+            if (request.Workspace.Revision is null)
+            {
+                writer.WriteNull("revision");
+            }
+            else
+            {
+                writer.WriteString("revision", request.Workspace.Revision);
+            }
+
+            writer.WriteString("provider", request.Workspace.Provider);
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+            writer.Flush();
+        }
+
+        return Encoding.UTF8.GetString(writerBuffer.WrittenSpan);
+    }
+
+    /// <summary>
+    /// Normalization uses Unicode NFC, converts CRLF/CR to LF, and trims only
+    /// leading/trailing Unicode whitespace. Internal whitespace and list order
+    /// remain semantic. JSON is compact UTF-8 with explicit property order.
+    /// </summary>
+    public static string NormalizeText(string value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return value.Normalize(NormalizationForm.FormC)
+            .Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Replace('\r', '\n')
+            .Trim();
+    }
+
+    private static void WriteTextList(Utf8JsonWriter writer, IReadOnlyList<string> values)
+    {
+        writer.WriteStartArray();
+        foreach (var value in values)
+        {
+            writer.WriteStringValue(NormalizeText(value));
+        }
+
+        writer.WriteEndArray();
+    }
+
+    private static void WriteCapabilityRequirements(Utf8JsonWriter writer, IReadOnlyList<CapabilityRequirement> values)
+    {
+        writer.WriteStartArray();
+        foreach (var requirement in values)
+        {
+            writer.WriteStartObject();
+            writer.WriteString("name", requirement.Name);
+            writer.WriteNumber("minimumVersion", requirement.MinimumVersion);
+            writer.WritePropertyName("attributes");
+            writer.WriteStartObject();
+            foreach (var pair in requirement.Attributes.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+            {
+                writer.WriteString(pair.Key, pair.Value);
+            }
+
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+        }
+
+        writer.WriteEndArray();
+    }
+}
+
+/// <summary>Raised when a caller reuses a request key for different content.</summary>
+public sealed class DelegationRequestKeyConflictException : InvalidOperationException
+{
+    /// <summary>Initializes an exception for a request key reused with different content.</summary>
+    public DelegationRequestKeyConflictException(
+        DelegationCallerScope caller,
+        string requestKey,
+        DelegationRequestFingerprint existingFingerprint,
+        DelegationRequestFingerprint suppliedFingerprint)
+        : base($"Request key '{requestKey}' is already bound to different content for caller scope '{caller.Identifier}'.")
+    {
+        Caller = caller;
+        RequestKey = requestKey;
+        ExistingFingerprint = existingFingerprint;
+        SuppliedFingerprint = suppliedFingerprint;
+    }
+
+    /// <summary>Gets the caller scope in which the conflict occurred.</summary>
+    public DelegationCallerScope Caller { get; }
+    /// <summary>Gets the conflicting request key.</summary>
+    public string RequestKey { get; }
+    /// <summary>Gets the fingerprint already bound to the key.</summary>
+    public DelegationRequestFingerprint ExistingFingerprint { get; }
+    /// <summary>Gets the supplied fingerprint that conflicted with the existing binding.</summary>
+    public DelegationRequestFingerprint SuppliedFingerprint { get; }
+}
+
+/// <summary>The result of an idempotent acceptance operation.</summary>
+/// <summary>Result of accepting a caller-scoped request key.</summary>
+/// <param name="DelegationId">Stable identifier assigned to the accepted request.</param>
+/// <param name="Fingerprint">Normalized request content identity.</param>
+/// <param name="IsNew">Whether this call created the binding rather than replaying it.</param>
+public sealed record DelegationAcceptance(
+    DelegationId DelegationId,
+    DelegationRequestFingerprint Fingerprint,
+    bool IsNew);
+
+/// <summary>
+/// The smallest acceptance boundary: it binds one caller-scoped key to one
+/// normalized request before provider work or cost can be started.
+/// </summary>
+public interface IDelegationAcceptanceRegistry
+{
+    /// <summary>Accepts a request idempotently within the caller scope.</summary>
+    ValueTask<DelegationAcceptance> AcceptAsync(
+        DelegationCallerScope caller,
+        DelegationRequest request,
+        CancellationToken cancellationToken = default);
+}
+
+/// <summary>Thread-safe in-memory acceptance registry with caller-scoped idempotency.</summary>
+public sealed class InMemoryDelegationAcceptanceRegistry : IDelegationAcceptanceRegistry
+{
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<ScopedRequestKey, AcceptedRequest> _accepted = new();
+
+    /// <summary>Returns the original acceptance for an identical replay; conflicting content is rejected.</summary>
+    public ValueTask<DelegationAcceptance> AcceptAsync(
+        DelegationCallerScope caller,
+        DelegationRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ArgumentNullException.ThrowIfNull(caller);
+        ArgumentNullException.ThrowIfNull(request);
+        DelegationRequestValidator.Validate(request);
+
+        var callerScope = caller.Identifier;
+        var normalizedKey = request.RequestKey;
+        var fingerprint = DelegationRequestIdentity.Compute(request);
+        var key = new ScopedRequestKey(callerScope, normalizedKey);
+        var candidate = new AcceptedRequest(
+            DelegationId: DelegationId.New(),
+            Fingerprint: fingerprint);
+
+        var existingOrAdded = _accepted.GetOrAdd(key, candidate);
+        if (existingOrAdded.Fingerprint != fingerprint)
+        {
+            throw new DelegationRequestKeyConflictException(
+                caller,
+                normalizedKey,
+                existingOrAdded.Fingerprint,
+                fingerprint);
+        }
+
+        return ValueTask.FromResult(new DelegationAcceptance(
+            existingOrAdded.DelegationId,
+            existingOrAdded.Fingerprint,
+            ReferenceEquals(existingOrAdded, candidate)));
+    }
+
+    private readonly record struct ScopedRequestKey(string Caller, string RequestKey);
+
+    private sealed record AcceptedRequest(DelegationId DelegationId, DelegationRequestFingerprint Fingerprint);
+}

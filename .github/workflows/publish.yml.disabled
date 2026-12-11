@@ -35,14 +35,14 @@ jobs:
         id: release
         shell: bash
         run: |
-          version=$(dotnet msbuild src/Penghou.Qingniao/Penghou.Qingniao.csproj -getProperty:Version -nologo)
+          version=$(dotnet msbuild src/Pilandok.Execution/Pilandok.Execution.csproj -getProperty:Version -nologo)
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             version="${GITHUB_REF_NAME#v}"
           fi
           version=$(echo "$version" | tr '[:upper:]' '[:lower:]')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           missing=0
-          for id in penghou.qingniao.abstractions penghou.qingniao penghou.qingniao.codex penghou.qingniao.hufu; do
+          for id in pilandok.execution.abstractions pilandok.execution pilandok.execution.codex pilandok.execution.authorization; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://api.nuget.org/v3-flatcontainer/$id/$version/$id.nuspec")
             echo "$id @ $version -> HTTP $code"
             if [ "$code" != "200" ]; then missing=1; fi
@@ -55,10 +55,10 @@ jobs:
         shell: bash
         run: |
           for csproj in \
-            src/Penghou.Qingniao.Abstractions/Penghou.Qingniao.Abstractions.csproj \
-            src/Penghou.Qingniao/Penghou.Qingniao.csproj \
-            src/Penghou.Qingniao.Codex/Penghou.Qingniao.Codex.csproj \
-            src/Penghou.Qingniao.Hufu/Penghou.Qingniao.Hufu.csproj; do
+            src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj \
+            src/Pilandok.Execution/Pilandok.Execution.csproj \
+            src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj \
+            src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj; do
             dotnet pack "$csproj" \
               --configuration Release \
               --output ./artifacts \

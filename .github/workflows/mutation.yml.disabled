@@ -1,6 +1,6 @@
 # Disabled — mutation qualification workflow (NOT ACTIVATED)
 
-# Prepared under PILANDOK-INTEGRATION-01 Phase G.5. This file is intentionally
+# Prepared under PILANDOK-IDENTITY-01. This file is intentionally
 # disabled (`.disabled` extension) and must not be activated without separate
 # owner authorization. It triggers on no events.
 #
@@ -16,7 +16,7 @@
 #   mutation:
 #     strategy:
 #       matrix:
-#         mode: [security-codex, security-hufu, project-qingniao, project-abstractions, project-guihua]
+#         mode: [security-codex, security-authorization, project-execution, project-execution-abstractions, project-planning]
 #     runs-on: ${{ matrix.mode == 'security-codex' && 'windows-latest' || 'ubuntu-latest' }}
 #     steps:
 #       - uses: actions/checkout@v4
@@ -30,7 +30,7 @@
 #         uses: actions/upload-artifact@v4
 #         with:
 #           name: mutation-${{ matrix.mode }}
-#           path: integration/INTEGRATION-01/logs/mutation/
+#           path: release/IDENTITY-01/logs/mutation/
 #
 # Operating model (documented, not activated): local dev = focused runs (M1–M3);
 # PRs = M5 incremental (`--since`); security-sensitive changes = M2 mandatory;

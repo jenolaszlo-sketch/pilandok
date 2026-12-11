@@ -14,8 +14,8 @@ this repository.
 5. Mutation testing must be performed for materially changed eligible
    production logic (see `mutation/README.md` for modes M1–M5).
 6. Security-sensitive changes require focused mutation qualification
-   (M2 security scope: `src/Penghou.Qingniao.Codex/**`,
-   `src/Penghou.Qingniao.Hufu/**`) regardless of aggregate code coverage.
+   (M2 security scope: `src/Pilandok.Execution.Codex/**`,
+   `src/Pilandok.Execution.Authorization/**`) regardless of aggregate code coverage.
 7. Full mutation qualification (M4) is required for release candidates,
    subject to recorded tooling limitations and explicit owner disposition.
 8. Surviving mutants must be investigated according to risk (Priority 0

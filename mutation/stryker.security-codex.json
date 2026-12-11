@@ -1,6 +1,6 @@
-﻿{
+{
     "stryker-config":  {
-                           "project":  "Penghou.Qingniao.Codex.csproj",
+                           "project":  "Pilandok.Execution.Codex.csproj",
                            "target-framework":  "net10.0",
                            "configuration":  "Release",
                            "mutate":  [

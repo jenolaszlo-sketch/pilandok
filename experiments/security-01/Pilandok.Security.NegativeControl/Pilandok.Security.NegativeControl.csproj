@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\src\Penghou.Qingniao.Codex\Penghou.Qingniao.Codex.csproj" />
+    <ProjectReference Include="..\..\..\src\Pilandok.Execution.Codex\Pilandok.Execution.Codex.csproj" />
   </ItemGroup>
 
 </Project>

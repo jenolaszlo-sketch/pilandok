@@ -9,7 +9,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
-    <Authors>Penghou contributors</Authors>
+    <Authors>Pilandok contributors</Authors>
     <RepositoryUrl>https://github.com/jenolaszlo-sketch/pilandok</RepositoryUrl>
     <PackageProjectUrl>https://github.com/jenolaszlo-sketch/pilandok</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>

@@ -1,6 +1,6 @@
-﻿{
+{
     "stryker-config":  {
-                           "project":  "Penghou.Qingniao.Hufu.csproj",
+                           "project":  "Pilandok.Execution.Authorization.csproj",
                            "target-framework":  "net10.0",
                            "configuration":  "Release",
                            "mutate":  [

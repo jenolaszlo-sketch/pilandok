@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Penghou.Qingniao.Codex;
+using Pilandok.Execution.Codex;
 
-namespace Penghou.Qingniao.Security.NegativeControl;
+namespace Pilandok.Execution.Security.NegativeControl;
 
 /// <summary>
 /// PILANDOK-SECURITY-01 negative-control harness. The identical program is

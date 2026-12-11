@@ -10,8 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\components\guihua\src\Penghou.Guihua\Penghou.Guihua.csproj" />
-    <ProjectReference Include="..\..\..\src\Penghou.Qingniao\Penghou.Qingniao.csproj" />
+    <ProjectReference Include="..\..\..\src\\Pilandok.Planning\Pilandok.Planning.csproj" />
+    <ProjectReference Include="..\..\..\src\Pilandok.Execution\Pilandok.Execution.csproj" />
   </ItemGroup>
 
 </Project>

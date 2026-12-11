@@ -146,7 +146,7 @@ internal static class Program
             return;
         }
 
-        var options = new Penghou.Qingniao.Codex.CodexExecOptions(
+        var options = new Pilandok.Execution.Codex.CodexExecOptions(
             "probe", Path.Combine(link, "sub"), root);
         var expected = Path.Combine(real, "sub");
         var actual = options.WorkspaceDirectory;
@@ -172,7 +172,7 @@ internal static class Program
         var link = Path.Combine(root, "link");
         TryCreateJunction(link, real);
 
-        var options = new Penghou.Qingniao.Codex.CodexExecOptions(
+        var options = new Pilandok.Execution.Codex.CodexExecOptions(
             "probe", Path.Combine(link, "sub"), root);
         var admitted = options.WorkspaceDirectory;
 
@@ -210,7 +210,7 @@ internal static class Program
         var outside = NewRoot("component-swap-outside");
         Directory.CreateDirectory(Path.Combine(outside, "sub"));
 
-        var options = new Penghou.Qingniao.Codex.CodexExecOptions("probe", workspace, root);
+        var options = new Pilandok.Execution.Codex.CodexExecOptions("probe", workspace, root);
         var admitted = options.WorkspaceDirectory;
 
         // Swap the component that is still present in the stored resolved path.
@@ -250,7 +250,7 @@ internal static class Program
         var outside = NewRoot("root-substitution-outside");
         Directory.CreateDirectory(Path.Combine(outside, "real", "sub"));
 
-        var options = new Penghou.Qingniao.Codex.CodexExecOptions(
+        var options = new Pilandok.Execution.Codex.CodexExecOptions(
             "probe", Path.Combine(root, "real", "sub"), root);
         var admitted = options.WorkspaceDirectory;
 
