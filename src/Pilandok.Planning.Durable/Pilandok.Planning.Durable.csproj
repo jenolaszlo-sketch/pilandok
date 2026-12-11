@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>Pilandok.Planning.Durable</PackageId>
-    <Title>Penghou Guihua Zhinu</Title>
-    <Description>Durable execution integration for Penghou Guihua: versioned revision hosting over Zhinu workflows.</Description>
-    <PackageTags>workflow;planning;fuwen;zhinu;durable;ai;automation</PackageTags>
+    <Title>Pilandok Planning Durable</Title>
+    <Description>Durable execution integration for Pilandok.Planning (Zhinu adapter): versioned revision hosting over Zhinu workflows.</Description>
+    <PackageTags>pilandok;workflow;planning;fuwen;zhinu;durable;ai;automation</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
     <PublicApiAnalyzerEnabled>true</PublicApiAnalyzerEnabled>

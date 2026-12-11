@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>Pilandok.Execution.Authorization</PackageId>
-    <Title>Penghou Qingniao Hufu</Title>
-    <Description>Hufu-backed derived-authority preflight for Penghou Qingniao delegations: strict requested-authority mapping, status-preserving derivation, and an opaque execution attachment.</Description>
-    <PackageTags>delegation;authority;hufu;preflight;penghou;qingniao</PackageTags>
+    <Title>Pilandok Execution Authorization</Title>
+    <Description>Hufu-backed derived-authority preflight for Pilandok.Execution delegations: strict requested-authority mapping, status-preserving derivation, and an opaque execution attachment.</Description>
+    <PackageTags>pilandok;delegation;authority;hufu;preflight</PackageTags>
     <IsPackable>true</IsPackable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <EnablePackageValidation>true</EnablePackageValidation>

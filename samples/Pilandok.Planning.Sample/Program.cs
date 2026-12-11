@@ -83,7 +83,7 @@ Console.WriteLine(
 // 4. Content-addressed artifact catalog with provenance.
 var root = Path.Combine(
     Path.GetTempPath(),
-    "penghou-guihua-sample",
+    "pilandok-planning-sample",
     Guid.NewGuid().ToString("N"));
 try
 {

@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>Pilandok.Execution.Abstractions</PackageId>
-    <Title>Penghou Qingniao Abstractions</Title>
-    <Description>Provider-neutral contracts for durable, budget-aware delegation and supervision.</Description>
-    <PackageTags>delegation;supervision;agents;workflow;ai;penghou;qingniao</PackageTags>
+    <Title>Pilandok Execution Abstractions</Title>
+    <Description>Provider-neutral contracts for durable, budget-aware delegation and supervision in Pilandok.</Description>
+    <PackageTags>pilandok;delegation;supervision;agents;workflow;ai;abstractions</PackageTags>
     <IsPackable>true</IsPackable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <EnablePackageValidation>true</EnablePackageValidation>

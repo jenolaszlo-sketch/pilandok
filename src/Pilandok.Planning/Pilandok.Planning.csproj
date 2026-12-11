@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>Pilandok.Planning</PackageId>
-    <Title>Penghou Guihua</Title>
-    <Description>Reusable planning and workflow-evolution kernel for Fuwen workflows: patches, preservation, stages, graphs, artifacts, and iterative planning mechanics.</Description>
-    <PackageTags>workflow;planning;fuwen;mutation;artifacts;ai;automation</PackageTags>
+    <Title>Pilandok Planning</Title>
+    <Description>Reusable planning and workflow-evolution kernel for Fuwen workflows in Pilandok: patches, preservation, stages, graphs, artifacts, and iterative planning mechanics.</Description>
+    <PackageTags>pilandok;workflow;planning;fuwen;mutation;artifacts;ai;automation</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
     <PublicApiAnalyzerEnabled>true</PublicApiAnalyzerEnabled>

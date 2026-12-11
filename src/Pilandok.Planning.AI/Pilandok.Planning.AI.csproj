@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>Pilandok.Planning.AI</PackageId>
-    <Title>Penghou Guihua Baize</Title>
-    <Description>Model-backed workflow authoring for Penghou Guihua: authors, proposers, deciders, repair loops, and generic prompt packs.</Description>
-    <PackageTags>workflow;planning;fuwen;llm;baize;ai;automation</PackageTags>
+    <Title>Pilandok Planning AI</Title>
+    <Description>Model-backed workflow authoring for Pilandok.Planning (Baize adapter): authors, proposers, deciders, repair loops, and generic prompt packs.</Description>
+    <PackageTags>pilandok;workflow;planning;fuwen;llm;baize;ai;automation</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
     <PublicApiAnalyzerEnabled>true</PublicApiAnalyzerEnabled>
