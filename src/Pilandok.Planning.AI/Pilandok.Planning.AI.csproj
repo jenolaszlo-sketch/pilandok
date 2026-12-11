@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <PackageId>Pilandok.Planning.AI</PackageId>
+    <Title>Pilandok Planning AI</Title>
+    <Description>Model-backed workflow authoring for Pilandok.Planning (Baize adapter): authors, proposers, deciders, repair loops, and generic prompt packs.</Description>
+    <PackageTags>pilandok;workflow;planning;fuwen;llm;baize;ai;automation</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PublicApiAnalyzerEnabled>true</PublicApiAnalyzerEnabled>
+    <!-- Public API baselines are enforced: Shipped is empty during preview and
+         every public API is declared in Unshipped. Promote entries to Shipped
+         only when the contract freezes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="prompts\**\*.sbn" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pilandok.Planning\Pilandok.Planning.csproj" />
+    <PackageReference Include="Penghou.Fuwen.Compiler" Version="0.1.0-preview.11" />
+    <PackageReference Include="Penghou.Baize" Version="0.3.0-preview.6" />
+    <PackageReference Include="Penghou.Baize.Router" Version="0.3.0-preview.6" />
+    <PackageReference Include="Penghou.Baize.Tools" Version="0.3.0-preview.6" />
+    <PackageReference Include="Scriban" Version="7.2.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+</Project>

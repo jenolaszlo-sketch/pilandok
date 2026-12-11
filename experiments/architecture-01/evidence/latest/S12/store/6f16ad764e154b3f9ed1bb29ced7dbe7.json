@@ -1,0 +1,105 @@
+{
+  "ExecutionId": "6f16ad764e154b3f9ed1bb29ced7dbe7",
+  "IdempotencyKey": "key-indeterminate",
+  "PlanId": "plan-0001",
+  "PlanRevision": "sha256:plan/v1:87f5e1acf183ea833f875796f89edee1ed62321f43fc59e4caa5ad0b634354eb",
+  "DefinitionCatalogueVersion": "sha256:planning-stages/v1:5bd53f141fb69897f21ce3fc98a8770fe6cf3c74b11ec4dac0afc7165586699f",
+  "State": "Completed",
+  "Revision": 14,
+  "WorkItems": [
+    {
+      "WorkItemId": "analysis/intake",
+      "StageId": "analyze",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:analysis/intake:1:7893d4497925456eafcd8b13b9efa84f",
+      "RuntimeHandle": "adapter-a|analysis/intake|6f16ad764e154b3f9ed1bb29ced7dbe7:analysis/intake:1:7893d4497925456eafcd8b13b9efa84f",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:6f16ad764e154b3f9ed1bb29ced7dbe7:analysis/intake:1:7893d4497925456eafcd8b13b9efa84f",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "code/core",
+      "StageId": "implement",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:code/core:1:1ee6c5b279ce452eb86f9bafa300a6c6",
+      "RuntimeHandle": "adapter-a|code/core|6f16ad764e154b3f9ed1bb29ced7dbe7:code/core:1:1ee6c5b279ce452eb86f9bafa300a6c6",
+      "Attempt": 1,
+      "FailureReason": "external operation outcome could not be established",
+      "LastObservationSummary": "authoritative runtime record: completed",
+      "LastObservationHash": "sha256:evidence/v1:runtime-reconcile",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "StageId": "verify",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:evidence/verify:1:d21cc018f1dc432d88007fc464715ed9",
+      "RuntimeHandle": "adapter-a|evidence/verify|6f16ad764e154b3f9ed1bb29ced7dbe7:evidence/verify:1:d21cc018f1dc432d88007fc464715ed9",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:6f16ad764e154b3f9ed1bb29ced7dbe7:evidence/verify:1:d21cc018f1dc432d88007fc464715ed9",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    }
+  ],
+  "Authorizations": [],
+  "Approvals": [],
+  "Observations": [
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:analysis/intake:1:7893d4497925456eafcd8b13b9efa84f",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:6f16ad764e154b3f9ed1bb29ced7dbe7:analysis/intake:1:7893d4497925456eafcd8b13b9efa84f",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.2307249+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:code/core:1:1ee6c5b279ce452eb86f9bafa300a6c6",
+      "Outcome": "Indeterminate",
+      "Summary": "external operation outcome could not be established",
+      "EvidenceHash": "sha256:evidence/v1:6f16ad764e154b3f9ed1bb29ced7dbe7:code/core:1:1ee6c5b279ce452eb86f9bafa300a6c6",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.266465+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:code/core:1:1ee6c5b279ce452eb86f9bafa300a6c6",
+      "Outcome": "Succeeded",
+      "Summary": "authoritative runtime record: completed",
+      "EvidenceHash": "sha256:evidence/v1:runtime-reconcile",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.2854661+00:00"
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "AttemptId": "6f16ad764e154b3f9ed1bb29ced7dbe7:evidence/verify:1:d21cc018f1dc432d88007fc464715ed9",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:6f16ad764e154b3f9ed1bb29ced7dbe7:evidence/verify:1:d21cc018f1dc432d88007fc464715ed9",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.3140728+00:00"
+    }
+  ],
+  "CreatedAt": "2026-12-08T06:24:49.20183+00:00",
+  "UpdatedAt": "2026-12-08T06:24:49.3218849+00:00",
+  "CancelRequestKey": null,
+  "TerminalReason": "External outcome is indeterminate; recovery and reconciliation required.",
+  "RecoveryNote": null
+}

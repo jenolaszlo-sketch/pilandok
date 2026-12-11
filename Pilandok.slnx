@@ -1,29 +1,23 @@
 <Solution>
-  <Folder Name="/components/guihua/src/">
-    <Project Path="components/guihua/src/Penghou.Guihua/Penghou.Guihua.csproj" />
-    <Project Path="components/guihua/src/Penghou.Guihua.Baize/Penghou.Guihua.Baize.csproj" />
-    <Project Path="components/guihua/src/Penghou.Guihua.Zhinu/Penghou.Guihua.Zhinu.csproj" />
-  </Folder>
-  <Folder Name="/components/guihua/tests/">
-    <Project Path="components/guihua/tests/Penghou.Guihua.Tests/Penghou.Guihua.Tests.csproj" />
-    <Project Path="components/guihua/tests/Penghou.Guihua.Baize.Tests/Penghou.Guihua.Baize.Tests.csproj" />
-    <Project Path="components/guihua/tests/Penghou.Guihua.Zhinu.Tests/Penghou.Guihua.Zhinu.Tests.csproj" />
-  </Folder>
-  <Folder Name="/components/guihua/samples/">
-    <Project Path="components/guihua/samples/Penghou.Guihua.Sample/Penghou.Guihua.Sample.csproj" />
-  </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Penghou.Qingniao.Abstractions/Penghou.Qingniao.Abstractions.csproj" />
-    <Project Path="src/Penghou.Qingniao/Penghou.Qingniao.csproj" />
-    <Project Path="src/Penghou.Qingniao.Codex/Penghou.Qingniao.Codex.csproj" />
-    <Project Path="src/Penghou.Qingniao.Hufu/Penghou.Qingniao.Hufu.csproj" />
+    <Project Path="src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj" />
+    <Project Path="src/Pilandok.Execution/Pilandok.Execution.csproj" />
+    <Project Path="src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj" />
+    <Project Path="src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj" />
+    <Project Path="src/Pilandok.Planning/Pilandok.Planning.csproj" />
+    <Project Path="src/Pilandok.Planning.AI/Pilandok.Planning.AI.csproj" />
+    <Project Path="src/Pilandok.Planning.Durable/Pilandok.Planning.Durable.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Penghou.Qingniao.Tests/Penghou.Qingniao.Tests.csproj" />
-    <Project Path="tests/Penghou.Qingniao.Codex.Tests/Penghou.Qingniao.Codex.Tests.csproj" />
-    <Project Path="tests/Penghou.Qingniao.Hufu.Tests/Penghou.Qingniao.Hufu.Tests.csproj" />
+    <Project Path="tests/Pilandok.Execution.Tests/Pilandok.Execution.Tests.csproj" />
+    <Project Path="tests/Pilandok.Execution.Codex.Tests/Pilandok.Execution.Codex.Tests.csproj" />
+    <Project Path="tests/Pilandok.Execution.Authorization.Tests/Pilandok.Execution.Authorization.Tests.csproj" />
+    <Project Path="tests/Pilandok.Planning.Tests/Pilandok.Planning.Tests.csproj" />
+    <Project Path="tests/Pilandok.Planning.AI.Tests/Pilandok.Planning.AI.Tests.csproj" />
+    <Project Path="tests/Pilandok.Planning.Durable.Tests/Pilandok.Planning.Durable.Tests.csproj" />
   </Folder>
   <Folder Name="/samples/">
-    <Project Path="samples/Penghou.Qingniao.Sample/Penghou.Qingniao.Sample.csproj" />
+    <Project Path="samples/Pilandok.Execution.Sample/Pilandok.Execution.Sample.csproj" />
+    <Project Path="samples/Pilandok.Planning.Sample/Pilandok.Planning.Sample.csproj" />
   </Folder>
 </Solution>

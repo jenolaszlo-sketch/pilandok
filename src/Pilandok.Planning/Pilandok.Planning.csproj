@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <PackageId>Pilandok.Planning</PackageId>
+    <Title>Pilandok Planning</Title>
+    <Description>Reusable planning and workflow-evolution kernel for Fuwen workflows in Pilandok: patches, preservation, stages, graphs, artifacts, and iterative planning mechanics.</Description>
+    <PackageTags>pilandok;workflow;planning;fuwen;mutation;artifacts;ai;automation</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PublicApiAnalyzerEnabled>true</PublicApiAnalyzerEnabled>
+    <!-- Public API baselines are enforced: Shipped is empty during preview and
+         every public API is declared in Unshipped. Promote entries to Shipped
+         only when the contract freezes. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Penghou.Fuwen" Version="0.1.0-preview.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+</Project>

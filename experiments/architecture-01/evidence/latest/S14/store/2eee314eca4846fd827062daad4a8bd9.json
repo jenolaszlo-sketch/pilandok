@@ -1,0 +1,105 @@
+{
+  "ExecutionId": "2eee314eca4846fd827062daad4a8bd9",
+  "IdempotencyKey": "key-observation",
+  "PlanId": "plan-0001",
+  "PlanRevision": "sha256:plan/v1:87f5e1acf183ea833f875796f89edee1ed62321f43fc59e4caa5ad0b634354eb",
+  "DefinitionCatalogueVersion": "sha256:planning-stages/v1:5bd53f141fb69897f21ce3fc98a8770fe6cf3c74b11ec4dac0afc7165586699f",
+  "State": "Completed",
+  "Revision": 14,
+  "WorkItems": [
+    {
+      "WorkItemId": "analysis/intake",
+      "StageId": "analyze",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:analysis/intake:1:c89d3898d47a4783a08992542e1738a3",
+      "RuntimeHandle": "adapter-a|analysis/intake|2eee314eca4846fd827062daad4a8bd9:analysis/intake:1:c89d3898d47a4783a08992542e1738a3",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:2eee314eca4846fd827062daad4a8bd9:analysis/intake:1:c89d3898d47a4783a08992542e1738a3",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "code/core",
+      "StageId": "implement",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:code/core:1:81cf41968186492e867e7ba51fc0c2cd",
+      "RuntimeHandle": "adapter-a|code/core|2eee314eca4846fd827062daad4a8bd9:code/core:1:81cf41968186492e867e7ba51fc0c2cd",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:2eee314eca4846fd827062daad4a8bd9:code/core:1:81cf41968186492e867e7ba51fc0c2cd",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "StageId": "verify",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:evidence/verify:1:aea53cc151f2418394da77e7e47c3fe0",
+      "RuntimeHandle": "adapter-a|evidence/verify|2eee314eca4846fd827062daad4a8bd9:evidence/verify:1:aea53cc151f2418394da77e7e47c3fe0",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:2eee314eca4846fd827062daad4a8bd9:evidence/verify:1:aea53cc151f2418394da77e7e47c3fe0",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    }
+  ],
+  "Authorizations": [],
+  "Approvals": [],
+  "Observations": [
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:analysis/intake:1:c89d3898d47a4783a08992542e1738a3",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:2eee314eca4846fd827062daad4a8bd9:analysis/intake:1:c89d3898d47a4783a08992542e1738a3",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.7565421+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:code/core:1:81cf41968186492e867e7ba51fc0c2cd",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:2eee314eca4846fd827062daad4a8bd9:code/core:1:81cf41968186492e867e7ba51fc0c2cd",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.7928163+00:00"
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:evidence/verify:1:aea53cc151f2418394da77e7e47c3fe0",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:2eee314eca4846fd827062daad4a8bd9:evidence/verify:1:aea53cc151f2418394da77e7e47c3fe0",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.8282751+00:00"
+    },
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "2eee314eca4846fd827062daad4a8bd9:analysis/intake:1:c89d3898d47a4783a08992542e1738a3",
+      "Outcome": "Failed",
+      "Summary": "late failure after completion",
+      "EvidenceHash": "sha256:evidence/v1:late",
+      "Refused": true,
+      "RefusalReason": "Observation arrived after the attempt or execution was already terminal.",
+      "ObservedAt": "2026-12-08T06:24:49.857078+00:00"
+    }
+  ],
+  "CreatedAt": "2026-12-08T06:24:49.730067+00:00",
+  "UpdatedAt": "2026-12-08T06:24:49.8570791+00:00",
+  "CancelRequestKey": null,
+  "TerminalReason": null,
+  "RecoveryNote": null
+}

@@ -1,9 +1,11 @@
 # Codex CLI protocol support
 
 Which `codex exec --json` behavior this adapter supports, how it is verified,
-and what remains unverified. The adapter is tolerant by construction: unknown
-events are counted, never interpreted, and completion is never inferred from
-process exit alone.
+and what remains unverified. The adapter is tolerant of well-formed unknown
+events: they are counted, never interpreted, and completion is never inferred
+from process exit alone. Malformed protocol records (invalid JSON, a wrong
+field type, or a truncated record) are a distinct failure class and can never
+produce success.
 
 ## Supported versions
 
@@ -26,6 +28,7 @@ Modeled stdout events:
 | `turn.completed` | `TurnCompleted` | The only verified-completion evidence; last-wins usage is parsed. |
 | `error` | `ErrorEvent` | Classified failure (usage-limit vs remote). |
 | `turn.failed` | `TurnFailed` | Classified failure. |
+| malformed JSON, wrong field type, truncated record | `Malformed` | `codex.protocol-malformed` (`Remote` → `Failed`); first failure wins, so no later record can turn the operation into a success. |
 | anything else | `Unknown` | Counted; never converted into success. |
 
 Event shapes and versions are also pinned by `CodexJsonlEventTests` and by the
@@ -56,14 +59,37 @@ past the 128-operation tracking capacity removes acknowledged receipts before
 unread ones and counts unread evictions (`EvictedUnreadReceipts`) instead of
 silently discarding them.
 
-## Bounded start
+## Prompt transport
+
+The prompt is never a command-line argument. The adapter passes the CLI's
+stdin sentinel (`-`) and writes the prompt to the child's standard input, then
+closes it. Resume invocations carry no prompt and no stdin positional at all,
+so reconnecting cannot resubmit work. The prompt is therefore absent from the
+child's argv and from process listings; in-process diagnostics that must carry
+it for the write are not an exposure surface.
+
+The `codex exec -` stdin form is documented upstream. The recorded `0.157.0`
+live proof predates this change and used the argv form; the stdin path is
+qualified here against real synthetic children (multiline, Unicode, and
+multi-kilobyte prompts echoed through `more`/`cat`), not against the real CLI.
+
+## Bounded start and run duration
 
 A start is bounded by the request deadline when the host supplies one: if the
 child does not report a `thread.started` identity before the deadline, the
 adapter kills it and fails closed as `codex.start-timeout` rather than parking
-the start forever. Without a deadline the adapter waits indefinitely for a
-thread identity or process exit, so hosts should supply a deadline (the input
-materializer can do so).
+the start forever.
+
+The whole run is separately bounded by `CodexExecOptions.MaxRunDuration`
+(default 30 minutes, validated at adapter construction) and measured
+monotonically with a monotonic clock from the launch timestamp — not from the
+first output, so continuous output, a silent hang, blocked stdin, or blocked
+stdout/stderr cannot extend the bound. On expiry the watchdog records
+`codex.deadline-exceeded` first, kills the child, and cancels the run.
+Repeated starts for the same attempt attach to the tracked operation and
+cannot extend it. If termination is not confirmed, the operation reports an
+unconfirmed termination rather than success; a set of descendants is never
+reported as confirmed terminated.
 
 ## Recovery
 

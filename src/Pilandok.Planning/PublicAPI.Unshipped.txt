@@ -1,0 +1,861 @@
+#nullable enable
+const Pilandok.Planning.CanonicalJsonContentHash.Version = "v2" -> string!
+const Pilandok.Planning.PlanningArtifactCatalog.IndexKind = "planning-catalog" -> string!
+const Pilandok.Planning.PlanningArtifactCatalog.IndexStageKey = "index" -> string!
+const Pilandok.Planning.PlanningDesignIdentity.FingerprintScheme = "sha256:execution-design/v1:" -> string!
+const Pilandok.Planning.PlanningStageCatalogue.VersionScheme = "sha256:planning-stages/v1:" -> string!
+override Pilandok.Planning.ArtifactEnvelope<TPayload>.Equals(object? obj) -> bool
+override Pilandok.Planning.ArtifactEnvelope<TPayload>.GetHashCode() -> int
+override Pilandok.Planning.ArtifactEnvelope<TPayload>.ToString() -> string!
+override Pilandok.Planning.ArtifactReference.Equals(object? obj) -> bool
+override Pilandok.Planning.ArtifactReference.GetHashCode() -> int
+override Pilandok.Planning.ArtifactReference.ToString() -> string!
+override Pilandok.Planning.ArtifactWriteRequest<TPayload>.Equals(object? obj) -> bool
+override Pilandok.Planning.ArtifactWriteRequest<TPayload>.GetHashCode() -> int
+override Pilandok.Planning.ArtifactWriteRequest<TPayload>.ToString() -> string!
+override Pilandok.Planning.AuthoredRevision.Equals(object? obj) -> bool
+override Pilandok.Planning.AuthoredRevision.GetHashCode() -> int
+override Pilandok.Planning.AuthoredRevision.ToString() -> string!
+override Pilandok.Planning.FragmentArtifact.Equals(object? obj) -> bool
+override Pilandok.Planning.FragmentArtifact.GetHashCode() -> int
+override Pilandok.Planning.FragmentArtifact.ToString() -> string!
+override Pilandok.Planning.PlannedStage.Equals(object? obj) -> bool
+override Pilandok.Planning.PlannedStage.GetHashCode() -> int
+override Pilandok.Planning.PlannedStage.ToString() -> string!
+override Pilandok.Planning.PlanningArtifactImpact.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningArtifactImpact.GetHashCode() -> int
+override Pilandok.Planning.PlanningArtifactImpact.ToString() -> string!
+override Pilandok.Planning.PlanningArtifactKey.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningArtifactKey.GetHashCode() -> int
+override Pilandok.Planning.PlanningArtifactKey.ToString() -> string!
+override Pilandok.Planning.PlanningArtifactRecord.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningArtifactRecord.GetHashCode() -> int
+override Pilandok.Planning.PlanningArtifactRecord.ToString() -> string!
+override Pilandok.Planning.PlanningArtifactVersion.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningArtifactVersion.GetHashCode() -> int
+override Pilandok.Planning.PlanningArtifactVersion.ToString() -> string!
+override Pilandok.Planning.PlanningBinding.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningBinding.GetHashCode() -> int
+override Pilandok.Planning.PlanningBinding.ToString() -> string!
+override Pilandok.Planning.PlanningBindings.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningBindings.GetHashCode() -> int
+override Pilandok.Planning.PlanningBindings.ToString() -> string!
+override Pilandok.Planning.PlanningCheckpoint.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningCheckpoint.GetHashCode() -> int
+override Pilandok.Planning.PlanningCheckpoint.ToString() -> string!
+override Pilandok.Planning.PlanningDecision.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningDecision.GetHashCode() -> int
+override Pilandok.Planning.PlanningDecision.ToString() -> string!
+override Pilandok.Planning.PlanningDecisionContext.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningDecisionContext.GetHashCode() -> int
+override Pilandok.Planning.PlanningDecisionContext.ToString() -> string!
+override Pilandok.Planning.PlanningDecisionResult.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningDecisionResult.GetHashCode() -> int
+override Pilandok.Planning.PlanningDecisionResult.ToString() -> string!
+override Pilandok.Planning.PlanningDesign.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningDesign.GetHashCode() -> int
+override Pilandok.Planning.PlanningDesign.ToString() -> string!
+override Pilandok.Planning.PlanningGraph.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningGraph.GetHashCode() -> int
+override Pilandok.Planning.PlanningGraph.ToString() -> string!
+override Pilandok.Planning.PlanningGraphAssemblyResult.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningGraphAssemblyResult.GetHashCode() -> int
+override Pilandok.Planning.PlanningGraphAssemblyResult.ToString() -> string!
+override Pilandok.Planning.PlanningGraphFragment.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningGraphFragment.GetHashCode() -> int
+override Pilandok.Planning.PlanningGraphFragment.ToString() -> string!
+override Pilandok.Planning.PlanningGraphFragmentInput.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningGraphFragmentInput.GetHashCode() -> int
+override Pilandok.Planning.PlanningGraphFragmentInput.ToString() -> string!
+override Pilandok.Planning.PlanningLoopBudget.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningLoopBudget.GetHashCode() -> int
+override Pilandok.Planning.PlanningLoopBudget.ToString() -> string!
+override Pilandok.Planning.PlanningLoopOutcome.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningLoopOutcome.GetHashCode() -> int
+override Pilandok.Planning.PlanningLoopOutcome.ToString() -> string!
+override Pilandok.Planning.PlanningLoopPolicy.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningLoopPolicy.GetHashCode() -> int
+override Pilandok.Planning.PlanningLoopPolicy.ToString() -> string!
+override Pilandok.Planning.PlanningNodeBinding.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningNodeBinding.GetHashCode() -> int
+override Pilandok.Planning.PlanningNodeBinding.ToString() -> string!
+override Pilandok.Planning.PlanningStageCatalogue.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningStageCatalogue.GetHashCode() -> int
+override Pilandok.Planning.PlanningStageCatalogue.ToString() -> string!
+override Pilandok.Planning.PlanningStageDefinition.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningStageDefinition.GetHashCode() -> int
+override Pilandok.Planning.PlanningStageDefinition.ToString() -> string!
+override Pilandok.Planning.PlanningStagePlan.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningStagePlan.GetHashCode() -> int
+override Pilandok.Planning.PlanningStagePlan.ToString() -> string!
+override Pilandok.Planning.PlanningStagePlanProvenance.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningStagePlanProvenance.GetHashCode() -> int
+override Pilandok.Planning.PlanningStagePlanProvenance.ToString() -> string!
+override Pilandok.Planning.PlanningStageRunResult.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningStageRunResult.GetHashCode() -> int
+override Pilandok.Planning.PlanningStageRunResult.ToString() -> string!
+override Pilandok.Planning.PlanningStep.Equals(object? obj) -> bool
+override Pilandok.Planning.PlanningStep.GetHashCode() -> int
+override Pilandok.Planning.PlanningStep.ToString() -> string!
+override Pilandok.Planning.ProposedRevision.Equals(object? obj) -> bool
+override Pilandok.Planning.ProposedRevision.GetHashCode() -> int
+override Pilandok.Planning.ProposedRevision.ToString() -> string!
+override Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Equals(object? obj) -> bool
+override Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.GetHashCode() -> int
+override Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.ToString() -> string!
+override Pilandok.Planning.RevisionExecutionResult.Equals(object? obj) -> bool
+override Pilandok.Planning.RevisionExecutionResult.GetHashCode() -> int
+override Pilandok.Planning.RevisionExecutionResult.ToString() -> string!
+override Pilandok.Planning.StageExecutionInput.Equals(object? obj) -> bool
+override Pilandok.Planning.StageExecutionInput.GetHashCode() -> int
+override Pilandok.Planning.StageExecutionInput.ToString() -> string!
+override Pilandok.Planning.StageExecutionResult.Equals(object? obj) -> bool
+override Pilandok.Planning.StageExecutionResult.GetHashCode() -> int
+override Pilandok.Planning.StageExecutionResult.ToString() -> string!
+override Pilandok.Planning.StepDependencyEdit.Equals(object? obj) -> bool
+override Pilandok.Planning.StepDependencyEdit.GetHashCode() -> int
+override Pilandok.Planning.StepDependencyEdit.ToString() -> string!
+override Pilandok.Planning.WorkflowExecutionSnapshot.Equals(object? obj) -> bool
+override Pilandok.Planning.WorkflowExecutionSnapshot.GetHashCode() -> int
+override Pilandok.Planning.WorkflowExecutionSnapshot.ToString() -> string!
+override Pilandok.Planning.WorkflowPatch.Equals(object? obj) -> bool
+override Pilandok.Planning.WorkflowPatch.GetHashCode() -> int
+override Pilandok.Planning.WorkflowPatch.ToString() -> string!
+Pilandok.Planning.ArtifactEnvelope<TPayload>
+Pilandok.Planning.ArtifactEnvelope<TPayload>.<Clone>$() -> Pilandok.Planning.ArtifactEnvelope<TPayload>!
+Pilandok.Planning.ArtifactEnvelope<TPayload>.ArtifactEnvelope(Pilandok.Planning.ArtifactReference! Reference, string! WorkflowId, string! StageKey, System.DateTimeOffset CreatedAt, Pilandok.Planning.ArtifactStatus Status, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.ArtifactReference!>! Inputs, TPayload Payload) -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.CreatedAt.get -> System.DateTimeOffset
+Pilandok.Planning.ArtifactEnvelope<TPayload>.CreatedAt.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Deconstruct(out Pilandok.Planning.ArtifactReference! Reference, out string! WorkflowId, out string! StageKey, out System.DateTimeOffset CreatedAt, out Pilandok.Planning.ArtifactStatus Status, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.ArtifactReference!>! Inputs, out TPayload Payload) -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Equals(Pilandok.Planning.ArtifactEnvelope<TPayload>? other) -> bool
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Inputs.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.ArtifactReference!>!
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Inputs.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Payload.get -> TPayload
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Payload.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Reference.get -> Pilandok.Planning.ArtifactReference!
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Reference.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.SessionId.get -> string?
+Pilandok.Planning.ArtifactEnvelope<TPayload>.SessionId.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.StageKey.get -> string!
+Pilandok.Planning.ArtifactEnvelope<TPayload>.StageKey.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Status.get -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactEnvelope<TPayload>.Status.init -> void
+Pilandok.Planning.ArtifactEnvelope<TPayload>.WorkflowId.get -> string!
+Pilandok.Planning.ArtifactEnvelope<TPayload>.WorkflowId.init -> void
+Pilandok.Planning.ArtifactIntegrityException
+Pilandok.Planning.ArtifactIntegrityException.ArtifactIntegrityException(string! message, System.Exception? innerException = null) -> void
+Pilandok.Planning.ArtifactReference
+Pilandok.Planning.ArtifactReference.<Clone>$() -> Pilandok.Planning.ArtifactReference!
+Pilandok.Planning.ArtifactReference.ArtifactId.get -> string!
+Pilandok.Planning.ArtifactReference.ArtifactId.init -> void
+Pilandok.Planning.ArtifactReference.ArtifactReference(string! ArtifactId, string! Kind, int SchemaVersion, string! RelativePath, string! ContentHash) -> void
+Pilandok.Planning.ArtifactReference.ContentHash.get -> string!
+Pilandok.Planning.ArtifactReference.ContentHash.init -> void
+Pilandok.Planning.ArtifactReference.Deconstruct(out string! ArtifactId, out string! Kind, out int SchemaVersion, out string! RelativePath, out string! ContentHash) -> void
+Pilandok.Planning.ArtifactReference.Equals(Pilandok.Planning.ArtifactReference? other) -> bool
+Pilandok.Planning.ArtifactReference.HashVersion.get -> string!
+Pilandok.Planning.ArtifactReference.HashVersion.init -> void
+Pilandok.Planning.ArtifactReference.Kind.get -> string!
+Pilandok.Planning.ArtifactReference.Kind.init -> void
+Pilandok.Planning.ArtifactReference.RelativePath.get -> string!
+Pilandok.Planning.ArtifactReference.RelativePath.init -> void
+Pilandok.Planning.ArtifactReference.SchemaVersion.get -> int
+Pilandok.Planning.ArtifactReference.SchemaVersion.init -> void
+Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactStatus.Approved = 2 -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactStatus.Produced = 0 -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactStatus.Rejected = 3 -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactStatus.Superseded = 4 -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactStatus.Validated = 1 -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactWriteRequest<TPayload>
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.<Clone>$() -> Pilandok.Planning.ArtifactWriteRequest<TPayload>!
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.ArtifactWriteRequest(string! WorkflowId, string! Kind, int SchemaVersion, string! StageKey, Pilandok.Planning.ArtifactStatus Status, TPayload Payload, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.ArtifactReference!>? Inputs = null) -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Deconstruct(out string! WorkflowId, out string! Kind, out int SchemaVersion, out string! StageKey, out Pilandok.Planning.ArtifactStatus Status, out TPayload Payload, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.ArtifactReference!>? Inputs) -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Equals(Pilandok.Planning.ArtifactWriteRequest<TPayload>? other) -> bool
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Inputs.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.ArtifactReference!>?
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Inputs.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Kind.get -> string!
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Kind.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Payload.get -> TPayload
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Payload.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.SchemaVersion.get -> int
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.SchemaVersion.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.SessionId.get -> string?
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.SessionId.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.StageKey.get -> string!
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.StageKey.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Status.get -> Pilandok.Planning.ArtifactStatus
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.Status.init -> void
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.WorkflowId.get -> string!
+Pilandok.Planning.ArtifactWriteRequest<TPayload>.WorkflowId.init -> void
+Pilandok.Planning.AuthoredRevision
+Pilandok.Planning.AuthoredRevision.<Clone>$() -> Pilandok.Planning.AuthoredRevision!
+Pilandok.Planning.AuthoredRevision.AuthoredRevision(bool Succeeded, string! Dsl, Penghou.Fuwen.WorkflowPlan? Plan, int ModelCalls, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AuthoredRevision.Deconstruct(out bool Succeeded, out string! Dsl, out Penghou.Fuwen.WorkflowPlan? Plan, out int ModelCalls, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.AuthoredRevision.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.AuthoredRevision.Diagnostics.init -> void
+Pilandok.Planning.AuthoredRevision.Dsl.get -> string!
+Pilandok.Planning.AuthoredRevision.Dsl.init -> void
+Pilandok.Planning.AuthoredRevision.Equals(Pilandok.Planning.AuthoredRevision? other) -> bool
+Pilandok.Planning.AuthoredRevision.ModelCalls.get -> int
+Pilandok.Planning.AuthoredRevision.ModelCalls.init -> void
+Pilandok.Planning.AuthoredRevision.Plan.get -> Penghou.Fuwen.WorkflowPlan?
+Pilandok.Planning.AuthoredRevision.Plan.init -> void
+Pilandok.Planning.AuthoredRevision.Succeeded.get -> bool
+Pilandok.Planning.AuthoredRevision.Succeeded.init -> void
+Pilandok.Planning.CanonicalJsonContentHash
+Pilandok.Planning.FileSystemArtifactRepository
+Pilandok.Planning.FileSystemArtifactRepository.FileSystemArtifactRepository(string! rootPath) -> void
+Pilandok.Planning.FileSystemArtifactRepository.ReadAsync<TPayload>(Pilandok.Planning.ArtifactReference! reference, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ArtifactEnvelope<TPayload>?>!
+Pilandok.Planning.FileSystemArtifactRepository.ReadLatestAsync<TPayload>(string! workflowId, string! kind, string! stageKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ArtifactEnvelope<TPayload>?>!
+Pilandok.Planning.FileSystemArtifactRepository.WriteAsync<TPayload>(Pilandok.Planning.ArtifactWriteRequest<TPayload>! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ArtifactEnvelope<TPayload>!>!
+Pilandok.Planning.FragmentArtifact
+Pilandok.Planning.FragmentArtifact.<Clone>$() -> Pilandok.Planning.FragmentArtifact!
+Pilandok.Planning.FragmentArtifact.Deconstruct(out Pilandok.Planning.PlanningArtifactVersion! Version, out System.Text.Json.JsonElement Payload) -> void
+Pilandok.Planning.FragmentArtifact.Equals(Pilandok.Planning.FragmentArtifact? other) -> bool
+Pilandok.Planning.FragmentArtifact.FragmentArtifact(Pilandok.Planning.PlanningArtifactVersion! Version, System.Text.Json.JsonElement Payload) -> void
+Pilandok.Planning.FragmentArtifact.Payload.get -> System.Text.Json.JsonElement
+Pilandok.Planning.FragmentArtifact.Payload.init -> void
+Pilandok.Planning.FragmentArtifact.Version.get -> Pilandok.Planning.PlanningArtifactVersion!
+Pilandok.Planning.FragmentArtifact.Version.init -> void
+Pilandok.Planning.IArtifactRepository
+Pilandok.Planning.IArtifactRepository.ReadAsync<TPayload>(Pilandok.Planning.ArtifactReference! reference, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ArtifactEnvelope<TPayload>?>!
+Pilandok.Planning.IArtifactRepository.ReadLatestAsync<TPayload>(string! workflowId, string! kind, string! stageKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ArtifactEnvelope<TPayload>?>!
+Pilandok.Planning.IArtifactRepository.WriteAsync<TPayload>(Pilandok.Planning.ArtifactWriteRequest<TPayload>! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ArtifactEnvelope<TPayload>!>!
+Pilandok.Planning.IPlanningArtifactCatalog
+Pilandok.Planning.IPlanningArtifactCatalog.GetAsync(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! version, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord?>!
+Pilandok.Planning.IPlanningArtifactCatalog.GetCurrentAsync(string! workflowId, Pilandok.Planning.PlanningArtifactKey! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord?>!
+Pilandok.Planning.IPlanningArtifactCatalog.InvalidateAsync(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! changed, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactImpact!>!
+Pilandok.Planning.IPlanningArtifactCatalog.ListCurrentAsync(string! workflowId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>!>!
+Pilandok.Planning.IPlanningArtifactCatalog.ListRevisionsAsync(string! workflowId, Pilandok.Planning.PlanningArtifactKey! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>!>!
+Pilandok.Planning.IPlanningArtifactCatalog.PublishAsync<TPayload>(Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord!>!
+Pilandok.Planning.IPlanningArtifactCatalog.ReadPayloadAsync<TPayload>(Pilandok.Planning.PlanningArtifactRecord! record, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TPayload>!
+Pilandok.Planning.IPlanningArtifactCatalog.RevalidateAsync(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! version, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord!>!
+Pilandok.Planning.IPlanningDecider
+Pilandok.Planning.IPlanningDecider.DecideAsync(Pilandok.Planning.PlanningDecisionContext! observation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningDecisionResult!>!
+Pilandok.Planning.IPlanningDslCompiler
+Pilandok.Planning.IPlanningDslCompiler.CompileAsync(string! dsl, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Penghou.Fuwen.WorkflowPlan?>!
+Pilandok.Planning.IPlanningExecutionHost
+Pilandok.Planning.IPlanningExecutionHost.EnsureWorkflowAsync(string! workflowId, string! dsl, string! inputJson, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.WorkflowExecutionSnapshot!>!
+Pilandok.Planning.IPlanningExecutionHost.ExecuteRevisionAsync(string! workflowId, string! dsl, Pilandok.Planning.WorkflowPatch! patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.RevisionExecutionResult!>!
+Pilandok.Planning.IPlanningExecutionHost.ObserveAsync(string! workflowId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.WorkflowExecutionSnapshot!>!
+Pilandok.Planning.IPlanningExecutionHost.RegisterAsync(string! workflowId, string! version, string! dsl, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pilandok.Planning.IPlanningGraphFragmentBuilder
+Pilandok.Planning.IPlanningGraphFragmentBuilder.ArtifactKind.get -> string!
+Pilandok.Planning.IPlanningGraphFragmentBuilder.BuildFragment(Pilandok.Planning.PlanningGraphFragmentInput! input) -> Pilandok.Planning.PlanningGraphFragment!
+Pilandok.Planning.IPlanningStageExecutor
+Pilandok.Planning.IPlanningStageExecutor.ExecuteAsync(Pilandok.Planning.StageExecutionInput! input, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.StageExecutionResult!>!
+Pilandok.Planning.IPlanningStageExecutor.StageId.get -> string!
+Pilandok.Planning.IWorkflowAuthor
+Pilandok.Planning.IWorkflowAuthor.AuthorFromPatchAsync(string! goal, string! executionPlan, string! priorDsl, Penghou.Fuwen.WorkflowPlan! priorPlan, Pilandok.Planning.WorkflowPatch! patch, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.AuthoredRevision!>!
+Pilandok.Planning.IWorkflowPatchProposer
+Pilandok.Planning.IWorkflowPatchProposer.ProposeAsync(string! goal, Pilandok.Planning.PlanningDesign! current, string! executionPlan, System.Collections.Generic.IReadOnlyList<string!>! changedArtifacts, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.ProposedRevision!>!
+Pilandok.Planning.PatchPreservationValidator
+Pilandok.Planning.PlannedStage
+Pilandok.Planning.PlannedStage.<Clone>$() -> Pilandok.Planning.PlannedStage!
+Pilandok.Planning.PlannedStage.DependsOn.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlannedStage.DependsOn.init -> void
+Pilandok.Planning.PlannedStage.Equals(Pilandok.Planning.PlannedStage? other) -> bool
+Pilandok.Planning.PlannedStage.InputArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlannedStage.InputArtifacts.init -> void
+Pilandok.Planning.PlannedStage.Name.get -> string!
+Pilandok.Planning.PlannedStage.Name.init -> void
+Pilandok.Planning.PlannedStage.PlannedStage() -> void
+Pilandok.Planning.PlannedStage.StageId.get -> string!
+Pilandok.Planning.PlannedStage.StageId.init -> void
+Pilandok.Planning.PlanningAction
+Pilandok.Planning.PlanningAction.Expand = 0 -> Pilandok.Planning.PlanningAction
+Pilandok.Planning.PlanningAction.Finish = 3 -> Pilandok.Planning.PlanningAction
+Pilandok.Planning.PlanningAction.Revise = 1 -> Pilandok.Planning.PlanningAction
+Pilandok.Planning.PlanningAction.Validate = 2 -> Pilandok.Planning.PlanningAction
+Pilandok.Planning.PlanningArtifactCatalog
+Pilandok.Planning.PlanningArtifactCatalog.GetAsync(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! version, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord?>!
+Pilandok.Planning.PlanningArtifactCatalog.GetCurrentAsync(string! workflowId, Pilandok.Planning.PlanningArtifactKey! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord?>!
+Pilandok.Planning.PlanningArtifactCatalog.InvalidateAsync(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! changed, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactImpact!>!
+Pilandok.Planning.PlanningArtifactCatalog.ListCurrentAsync(string! workflowId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>!>!
+Pilandok.Planning.PlanningArtifactCatalog.ListRevisionsAsync(string! workflowId, Pilandok.Planning.PlanningArtifactKey! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>!>!
+Pilandok.Planning.PlanningArtifactCatalog.PlanningArtifactCatalog(Pilandok.Planning.IArtifactRepository! contentStore) -> void
+Pilandok.Planning.PlanningArtifactCatalog.PublishAsync<TPayload>(Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord!>!
+Pilandok.Planning.PlanningArtifactCatalog.ReadPayloadAsync<TPayload>(Pilandok.Planning.PlanningArtifactRecord! record, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TPayload>!
+Pilandok.Planning.PlanningArtifactCatalog.RevalidateAsync(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! version, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningArtifactRecord!>!
+Pilandok.Planning.PlanningArtifactImpact
+Pilandok.Planning.PlanningArtifactImpact.<Clone>$() -> Pilandok.Planning.PlanningArtifactImpact!
+Pilandok.Planning.PlanningArtifactImpact.Affected.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>!
+Pilandok.Planning.PlanningArtifactImpact.Affected.init -> void
+Pilandok.Planning.PlanningArtifactImpact.Deconstruct(out Pilandok.Planning.PlanningArtifactVersion! Root, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>! Affected) -> void
+Pilandok.Planning.PlanningArtifactImpact.Equals(Pilandok.Planning.PlanningArtifactImpact? other) -> bool
+Pilandok.Planning.PlanningArtifactImpact.PlanningArtifactImpact(Pilandok.Planning.PlanningArtifactVersion! Root, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactRecord!>! Affected) -> void
+Pilandok.Planning.PlanningArtifactImpact.Root.get -> Pilandok.Planning.PlanningArtifactVersion!
+Pilandok.Planning.PlanningArtifactImpact.Root.init -> void
+Pilandok.Planning.PlanningArtifactKey
+Pilandok.Planning.PlanningArtifactKey.<Clone>$() -> Pilandok.Planning.PlanningArtifactKey!
+Pilandok.Planning.PlanningArtifactKey.Deconstruct(out string! Kind, out string! Name) -> void
+Pilandok.Planning.PlanningArtifactKey.Equals(Pilandok.Planning.PlanningArtifactKey? other) -> bool
+Pilandok.Planning.PlanningArtifactKey.Kind.get -> string!
+Pilandok.Planning.PlanningArtifactKey.Kind.init -> void
+Pilandok.Planning.PlanningArtifactKey.Name.get -> string!
+Pilandok.Planning.PlanningArtifactKey.Name.init -> void
+Pilandok.Planning.PlanningArtifactKey.PlanningArtifactKey(string! Kind, string! Name) -> void
+Pilandok.Planning.PlanningArtifactKey.Value.get -> string!
+Pilandok.Planning.PlanningArtifactNotFoundException
+Pilandok.Planning.PlanningArtifactNotFoundException.PlanningArtifactNotFoundException(string! workflowId, Pilandok.Planning.PlanningArtifactVersion! version) -> void
+Pilandok.Planning.PlanningArtifactNotFoundException.Version.get -> Pilandok.Planning.PlanningArtifactVersion!
+Pilandok.Planning.PlanningArtifactNotFoundException.WorkflowId.get -> string!
+Pilandok.Planning.PlanningArtifactRecord
+Pilandok.Planning.PlanningArtifactRecord.<Clone>$() -> Pilandok.Planning.PlanningArtifactRecord!
+Pilandok.Planning.PlanningArtifactRecord.Content.get -> Pilandok.Planning.ArtifactReference!
+Pilandok.Planning.PlanningArtifactRecord.Content.init -> void
+Pilandok.Planning.PlanningArtifactRecord.CreatedAt.get -> System.DateTimeOffset
+Pilandok.Planning.PlanningArtifactRecord.CreatedAt.init -> void
+Pilandok.Planning.PlanningArtifactRecord.Deconstruct(out Pilandok.Planning.PlanningArtifactVersion! Version, out Pilandok.Planning.ArtifactReference! Content, out string! WorkflowId, out string! ProducedBy, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactVersion!>! Inputs, out Pilandok.Planning.PlanningArtifactState State, out System.DateTimeOffset CreatedAt) -> void
+Pilandok.Planning.PlanningArtifactRecord.Equals(Pilandok.Planning.PlanningArtifactRecord? other) -> bool
+Pilandok.Planning.PlanningArtifactRecord.Inputs.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactVersion!>!
+Pilandok.Planning.PlanningArtifactRecord.Inputs.init -> void
+Pilandok.Planning.PlanningArtifactRecord.Key.get -> Pilandok.Planning.PlanningArtifactKey!
+Pilandok.Planning.PlanningArtifactRecord.PlanningArtifactRecord(Pilandok.Planning.PlanningArtifactVersion! Version, Pilandok.Planning.ArtifactReference! Content, string! WorkflowId, string! ProducedBy, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactVersion!>! Inputs, Pilandok.Planning.PlanningArtifactState State, System.DateTimeOffset CreatedAt) -> void
+Pilandok.Planning.PlanningArtifactRecord.ProducedBy.get -> string!
+Pilandok.Planning.PlanningArtifactRecord.ProducedBy.init -> void
+Pilandok.Planning.PlanningArtifactRecord.Revision.get -> int
+Pilandok.Planning.PlanningArtifactRecord.SessionId.get -> string?
+Pilandok.Planning.PlanningArtifactRecord.SessionId.init -> void
+Pilandok.Planning.PlanningArtifactRecord.State.get -> Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PlanningArtifactRecord.State.init -> void
+Pilandok.Planning.PlanningArtifactRecord.Version.get -> Pilandok.Planning.PlanningArtifactVersion!
+Pilandok.Planning.PlanningArtifactRecord.Version.init -> void
+Pilandok.Planning.PlanningArtifactRecord.WorkflowId.get -> string!
+Pilandok.Planning.PlanningArtifactRecord.WorkflowId.init -> void
+Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PlanningArtifactState.Candidate = 0 -> Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PlanningArtifactState.Stale = 2 -> Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PlanningArtifactState.Superseded = 3 -> Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PlanningArtifactState.Valid = 1 -> Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PlanningArtifactVersion
+Pilandok.Planning.PlanningArtifactVersion.<Clone>$() -> Pilandok.Planning.PlanningArtifactVersion!
+Pilandok.Planning.PlanningArtifactVersion.Deconstruct(out Pilandok.Planning.PlanningArtifactKey! Key, out int Revision) -> void
+Pilandok.Planning.PlanningArtifactVersion.Equals(Pilandok.Planning.PlanningArtifactVersion? other) -> bool
+Pilandok.Planning.PlanningArtifactVersion.Key.get -> Pilandok.Planning.PlanningArtifactKey!
+Pilandok.Planning.PlanningArtifactVersion.Key.init -> void
+Pilandok.Planning.PlanningArtifactVersion.PlanningArtifactVersion(Pilandok.Planning.PlanningArtifactKey! Key, int Revision) -> void
+Pilandok.Planning.PlanningArtifactVersion.Revision.get -> int
+Pilandok.Planning.PlanningArtifactVersion.Revision.init -> void
+Pilandok.Planning.PlanningArtifactVersion.Value.get -> string!
+Pilandok.Planning.PlanningBinding
+Pilandok.Planning.PlanningBinding.<Clone>$() -> Pilandok.Planning.PlanningBinding!
+Pilandok.Planning.PlanningBinding.Capability.get -> string!
+Pilandok.Planning.PlanningBinding.Capability.init -> void
+Pilandok.Planning.PlanningBinding.ContextArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningBinding.ContextArtifacts.init -> void
+Pilandok.Planning.PlanningBinding.Descriptor.get -> Penghou.Fuwen.DescriptorReference!
+Pilandok.Planning.PlanningBinding.Descriptor.init -> void
+Pilandok.Planning.PlanningBinding.Equals(Pilandok.Planning.PlanningBinding? other) -> bool
+Pilandok.Planning.PlanningBinding.ModelProfile.get -> string!
+Pilandok.Planning.PlanningBinding.ModelProfile.init -> void
+Pilandok.Planning.PlanningBinding.PlanningBinding() -> void
+Pilandok.Planning.PlanningBinding.Role.get -> string!
+Pilandok.Planning.PlanningBinding.Role.init -> void
+Pilandok.Planning.PlanningBindings
+Pilandok.Planning.PlanningBindings.<Clone>$() -> Pilandok.Planning.PlanningBindings!
+Pilandok.Planning.PlanningBindings.Equals(Pilandok.Planning.PlanningBindings? other) -> bool
+Pilandok.Planning.PlanningBindings.Nodes.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningNodeBinding!>!
+Pilandok.Planning.PlanningBindings.Nodes.init -> void
+Pilandok.Planning.PlanningBindings.PlanningBindings() -> void
+Pilandok.Planning.PlanningBindings.WorkflowName.get -> string!
+Pilandok.Planning.PlanningBindings.WorkflowName.init -> void
+Pilandok.Planning.PlanningCheckpoint
+Pilandok.Planning.PlanningCheckpoint.<Clone>$() -> Pilandok.Planning.PlanningCheckpoint!
+Pilandok.Planning.PlanningCheckpoint.ConsecutiveNoOps.get -> int
+Pilandok.Planning.PlanningCheckpoint.ConsecutiveNoOps.init -> void
+Pilandok.Planning.PlanningCheckpoint.DecisionLog.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningCheckpoint.DecisionLog.init -> void
+Pilandok.Planning.PlanningCheckpoint.Design.get -> Pilandok.Planning.PlanningDesign!
+Pilandok.Planning.PlanningCheckpoint.Design.init -> void
+Pilandok.Planning.PlanningCheckpoint.DesignFingerprint.get -> string!
+Pilandok.Planning.PlanningCheckpoint.DesignFingerprint.init -> void
+Pilandok.Planning.PlanningCheckpoint.Dsl.get -> string!
+Pilandok.Planning.PlanningCheckpoint.Dsl.init -> void
+Pilandok.Planning.PlanningCheckpoint.Equals(Pilandok.Planning.PlanningCheckpoint? other) -> bool
+Pilandok.Planning.PlanningCheckpoint.Iteration.get -> int
+Pilandok.Planning.PlanningCheckpoint.Iteration.init -> void
+Pilandok.Planning.PlanningCheckpoint.KnownArtifactRevisions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningCheckpoint.KnownArtifactRevisions.init -> void
+Pilandok.Planning.PlanningCheckpoint.ModelCalls.get -> int
+Pilandok.Planning.PlanningCheckpoint.ModelCalls.init -> void
+Pilandok.Planning.PlanningCheckpoint.Mutations.get -> int
+Pilandok.Planning.PlanningCheckpoint.Mutations.init -> void
+Pilandok.Planning.PlanningCheckpoint.PlanningCheckpoint() -> void
+Pilandok.Planning.PlanningCheckpoint.ReportedTokens.get -> int?
+Pilandok.Planning.PlanningCheckpoint.ReportedTokens.init -> void
+Pilandok.Planning.PlanningCheckpoint.Status.get -> Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningCheckpoint.Status.init -> void
+Pilandok.Planning.PlanningCheckpoint.StructuralIterations.get -> int
+Pilandok.Planning.PlanningCheckpoint.StructuralIterations.init -> void
+Pilandok.Planning.PlanningCheckpoint.TerminalReason.get -> string?
+Pilandok.Planning.PlanningCheckpoint.TerminalReason.init -> void
+Pilandok.Planning.PlanningCheckpoint.WorkflowId.get -> string!
+Pilandok.Planning.PlanningCheckpoint.WorkflowId.init -> void
+Pilandok.Planning.PlanningCheckpoint.WorkflowVersion.get -> string!
+Pilandok.Planning.PlanningCheckpoint.WorkflowVersion.init -> void
+Pilandok.Planning.PlanningDecision
+Pilandok.Planning.PlanningDecision.<Clone>$() -> Pilandok.Planning.PlanningDecision!
+Pilandok.Planning.PlanningDecision.Action.get -> Pilandok.Planning.PlanningAction
+Pilandok.Planning.PlanningDecision.Action.init -> void
+Pilandok.Planning.PlanningDecision.ArtifactRevisions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningDecision.ArtifactRevisions.init -> void
+Pilandok.Planning.PlanningDecision.DesignFingerprint.get -> string!
+Pilandok.Planning.PlanningDecision.DesignFingerprint.init -> void
+Pilandok.Planning.PlanningDecision.Equals(Pilandok.Planning.PlanningDecision? other) -> bool
+Pilandok.Planning.PlanningDecision.FinishReason.get -> string?
+Pilandok.Planning.PlanningDecision.FinishReason.init -> void
+Pilandok.Planning.PlanningDecision.MotivatingArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningDecision.MotivatingArtifacts.init -> void
+Pilandok.Planning.PlanningDecision.PlanningDecision() -> void
+Pilandok.Planning.PlanningDecision.ProduceStages.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlannedStage!>!
+Pilandok.Planning.PlanningDecision.ProduceStages.init -> void
+Pilandok.Planning.PlanningDecision.Rationale.get -> string!
+Pilandok.Planning.PlanningDecision.Rationale.init -> void
+Pilandok.Planning.PlanningDecision.WorkflowVersion.get -> string!
+Pilandok.Planning.PlanningDecision.WorkflowVersion.init -> void
+Pilandok.Planning.PlanningDecisionContext
+Pilandok.Planning.PlanningDecisionContext.<Clone>$() -> Pilandok.Planning.PlanningDecisionContext!
+Pilandok.Planning.PlanningDecisionContext.Deconstruct(out string! Goal, out string! ExecutionPlan, out string! DesignFingerprint, out System.Collections.Generic.IReadOnlyList<string!>! FreshArtifactRevisions, out System.Collections.Generic.IReadOnlyList<string!>! SupersededPins, out string! WorkflowVersion, out bool WorkflowComplete, out string! EvidenceSummary, out Pilandok.Planning.PlanningLoopBudget! Remaining, out Pilandok.Planning.PlanningCheckpoint? PriorCheckpoint, out string? PreviousFailure) -> void
+Pilandok.Planning.PlanningDecisionContext.DesignFingerprint.get -> string!
+Pilandok.Planning.PlanningDecisionContext.DesignFingerprint.init -> void
+Pilandok.Planning.PlanningDecisionContext.Equals(Pilandok.Planning.PlanningDecisionContext? other) -> bool
+Pilandok.Planning.PlanningDecisionContext.EvidenceSummary.get -> string!
+Pilandok.Planning.PlanningDecisionContext.EvidenceSummary.init -> void
+Pilandok.Planning.PlanningDecisionContext.ExecutionPlan.get -> string!
+Pilandok.Planning.PlanningDecisionContext.ExecutionPlan.init -> void
+Pilandok.Planning.PlanningDecisionContext.FreshArtifactRevisions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningDecisionContext.FreshArtifactRevisions.init -> void
+Pilandok.Planning.PlanningDecisionContext.Goal.get -> string!
+Pilandok.Planning.PlanningDecisionContext.Goal.init -> void
+Pilandok.Planning.PlanningDecisionContext.PlanningDecisionContext(string! Goal, string! ExecutionPlan, string! DesignFingerprint, System.Collections.Generic.IReadOnlyList<string!>! FreshArtifactRevisions, System.Collections.Generic.IReadOnlyList<string!>! SupersededPins, string! WorkflowVersion, bool WorkflowComplete, string! EvidenceSummary, Pilandok.Planning.PlanningLoopBudget! Remaining, Pilandok.Planning.PlanningCheckpoint? PriorCheckpoint, string? PreviousFailure = null) -> void
+Pilandok.Planning.PlanningDecisionContext.PreviousFailure.get -> string?
+Pilandok.Planning.PlanningDecisionContext.PreviousFailure.init -> void
+Pilandok.Planning.PlanningDecisionContext.PriorCheckpoint.get -> Pilandok.Planning.PlanningCheckpoint?
+Pilandok.Planning.PlanningDecisionContext.PriorCheckpoint.init -> void
+Pilandok.Planning.PlanningDecisionContext.Remaining.get -> Pilandok.Planning.PlanningLoopBudget!
+Pilandok.Planning.PlanningDecisionContext.Remaining.init -> void
+Pilandok.Planning.PlanningDecisionContext.SupersededPins.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningDecisionContext.SupersededPins.init -> void
+Pilandok.Planning.PlanningDecisionContext.WorkflowComplete.get -> bool
+Pilandok.Planning.PlanningDecisionContext.WorkflowComplete.init -> void
+Pilandok.Planning.PlanningDecisionContext.WorkflowVersion.get -> string!
+Pilandok.Planning.PlanningDecisionContext.WorkflowVersion.init -> void
+Pilandok.Planning.PlanningDecisionResult
+Pilandok.Planning.PlanningDecisionResult.<Clone>$() -> Pilandok.Planning.PlanningDecisionResult!
+Pilandok.Planning.PlanningDecisionResult.Decision.get -> Pilandok.Planning.PlanningDecision?
+Pilandok.Planning.PlanningDecisionResult.Decision.init -> void
+Pilandok.Planning.PlanningDecisionResult.Deconstruct(out bool Succeeded, out Pilandok.Planning.PlanningDecision? Decision, out int ModelCalls, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.PlanningDecisionResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningDecisionResult.Diagnostics.init -> void
+Pilandok.Planning.PlanningDecisionResult.Equals(Pilandok.Planning.PlanningDecisionResult? other) -> bool
+Pilandok.Planning.PlanningDecisionResult.ModelCalls.get -> int
+Pilandok.Planning.PlanningDecisionResult.ModelCalls.init -> void
+Pilandok.Planning.PlanningDecisionResult.PlanningDecisionResult(bool Succeeded, Pilandok.Planning.PlanningDecision? Decision, int ModelCalls, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.PlanningDecisionResult.Succeeded.get -> bool
+Pilandok.Planning.PlanningDecisionResult.Succeeded.init -> void
+Pilandok.Planning.PlanningDesign
+Pilandok.Planning.PlanningDesign.<Clone>$() -> Pilandok.Planning.PlanningDesign!
+Pilandok.Planning.PlanningDesign.Bindings.get -> Pilandok.Planning.PlanningBindings!
+Pilandok.Planning.PlanningDesign.Bindings.init -> void
+Pilandok.Planning.PlanningDesign.Deconstruct(out Pilandok.Planning.PlanningGraph! Graph, out Pilandok.Planning.PlanningBindings! Bindings) -> void
+Pilandok.Planning.PlanningDesign.Equals(Pilandok.Planning.PlanningDesign? other) -> bool
+Pilandok.Planning.PlanningDesign.Graph.get -> Pilandok.Planning.PlanningGraph!
+Pilandok.Planning.PlanningDesign.Graph.init -> void
+Pilandok.Planning.PlanningDesign.PlanningDesign(Pilandok.Planning.PlanningGraph! Graph, Pilandok.Planning.PlanningBindings! Bindings) -> void
+Pilandok.Planning.PlanningDesignIdentity
+Pilandok.Planning.PlanningGraph
+Pilandok.Planning.PlanningGraph.<Clone>$() -> Pilandok.Planning.PlanningGraph!
+Pilandok.Planning.PlanningGraph.Equals(Pilandok.Planning.PlanningGraph? other) -> bool
+Pilandok.Planning.PlanningGraph.InputType.get -> string!
+Pilandok.Planning.PlanningGraph.InputType.init -> void
+Pilandok.Planning.PlanningGraph.OutputType.get -> string!
+Pilandok.Planning.PlanningGraph.OutputType.init -> void
+Pilandok.Planning.PlanningGraph.PlanningGraph() -> void
+Pilandok.Planning.PlanningGraph.Steps.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStep!>!
+Pilandok.Planning.PlanningGraph.Steps.init -> void
+Pilandok.Planning.PlanningGraph.WorkflowName.get -> string!
+Pilandok.Planning.PlanningGraph.WorkflowName.init -> void
+Pilandok.Planning.PlanningGraphAssemblyResult
+Pilandok.Planning.PlanningGraphAssemblyResult.<Clone>$() -> Pilandok.Planning.PlanningGraphAssemblyResult!
+Pilandok.Planning.PlanningGraphAssemblyResult.Deconstruct(out Pilandok.Planning.PlanningDesign! Design, out System.Collections.Generic.IReadOnlyList<string!>! SkippedKinds) -> void
+Pilandok.Planning.PlanningGraphAssemblyResult.Design.get -> Pilandok.Planning.PlanningDesign!
+Pilandok.Planning.PlanningGraphAssemblyResult.Design.init -> void
+Pilandok.Planning.PlanningGraphAssemblyResult.Equals(Pilandok.Planning.PlanningGraphAssemblyResult? other) -> bool
+Pilandok.Planning.PlanningGraphAssemblyResult.PlanningGraphAssemblyResult(Pilandok.Planning.PlanningDesign! Design, System.Collections.Generic.IReadOnlyList<string!>! SkippedKinds) -> void
+Pilandok.Planning.PlanningGraphAssemblyResult.SkippedKinds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningGraphAssemblyResult.SkippedKinds.init -> void
+Pilandok.Planning.PlanningGraphFragment
+Pilandok.Planning.PlanningGraphFragment.<Clone>$() -> Pilandok.Planning.PlanningGraphFragment!
+Pilandok.Planning.PlanningGraphFragment.Bindings.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningNodeBinding!>!
+Pilandok.Planning.PlanningGraphFragment.Bindings.init -> void
+Pilandok.Planning.PlanningGraphFragment.Deconstruct(out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStep!>! Steps, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningNodeBinding!>! Bindings) -> void
+Pilandok.Planning.PlanningGraphFragment.Equals(Pilandok.Planning.PlanningGraphFragment? other) -> bool
+Pilandok.Planning.PlanningGraphFragment.PlanningGraphFragment(System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStep!>! Steps, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningNodeBinding!>! Bindings) -> void
+Pilandok.Planning.PlanningGraphFragment.Steps.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStep!>!
+Pilandok.Planning.PlanningGraphFragment.Steps.init -> void
+Pilandok.Planning.PlanningGraphFragmentAssembler
+Pilandok.Planning.PlanningGraphFragmentInput
+Pilandok.Planning.PlanningGraphFragmentInput.<Clone>$() -> Pilandok.Planning.PlanningGraphFragmentInput!
+Pilandok.Planning.PlanningGraphFragmentInput.ArtifactKind.get -> string!
+Pilandok.Planning.PlanningGraphFragmentInput.ArtifactKind.init -> void
+Pilandok.Planning.PlanningGraphFragmentInput.Artifacts.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.FragmentArtifact!>!
+Pilandok.Planning.PlanningGraphFragmentInput.Artifacts.init -> void
+Pilandok.Planning.PlanningGraphFragmentInput.Deconstruct(out string! ArtifactKind, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.FragmentArtifact!>! Artifacts, out Penghou.Fuwen.DescriptorReference! Descriptor) -> void
+Pilandok.Planning.PlanningGraphFragmentInput.Descriptor.get -> Penghou.Fuwen.DescriptorReference!
+Pilandok.Planning.PlanningGraphFragmentInput.Descriptor.init -> void
+Pilandok.Planning.PlanningGraphFragmentInput.Equals(Pilandok.Planning.PlanningGraphFragmentInput? other) -> bool
+Pilandok.Planning.PlanningGraphFragmentInput.PlanningGraphFragmentInput(string! ArtifactKind, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.FragmentArtifact!>! Artifacts, Penghou.Fuwen.DescriptorReference! Descriptor) -> void
+Pilandok.Planning.PlanningGraphSummary
+Pilandok.Planning.PlanningLoop
+Pilandok.Planning.PlanningLoop.PlanningLoop(Pilandok.Planning.IPlanningDecider! decider, Pilandok.Planning.IWorkflowPatchProposer! proposer, Pilandok.Planning.IWorkflowAuthor! author, Pilandok.Planning.IPlanningExecutionHost! executionHost, Pilandok.Planning.IPlanningArtifactCatalog! catalog, Pilandok.Planning.PlanningLoopPolicy! policy, Pilandok.Planning.IPlanningDslCompiler! dslCompiler, Pilandok.Planning.PlanningStageRunner? stageRunner = null) -> void
+Pilandok.Planning.PlanningLoop.RunAsync(string! workflowId, string! goal, Pilandok.Planning.PlanningDesign! initial, string! initialDsl, string! catalogueSummary, string! model, int maxTokens = 4000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningLoopOutcome!>!
+Pilandok.Planning.PlanningLoopBudget
+Pilandok.Planning.PlanningLoopBudget.<Clone>$() -> Pilandok.Planning.PlanningLoopBudget!
+Pilandok.Planning.PlanningLoopBudget.Deconstruct(out int IterationsRemaining, out int MutationsRemaining, out int StructuralIterationsRemaining, out int ModelCallsRemaining, out int? TokensRemaining) -> void
+Pilandok.Planning.PlanningLoopBudget.Equals(Pilandok.Planning.PlanningLoopBudget? other) -> bool
+Pilandok.Planning.PlanningLoopBudget.IterationsRemaining.get -> int
+Pilandok.Planning.PlanningLoopBudget.IterationsRemaining.init -> void
+Pilandok.Planning.PlanningLoopBudget.ModelCallsRemaining.get -> int
+Pilandok.Planning.PlanningLoopBudget.ModelCallsRemaining.init -> void
+Pilandok.Planning.PlanningLoopBudget.MutationsRemaining.get -> int
+Pilandok.Planning.PlanningLoopBudget.MutationsRemaining.init -> void
+Pilandok.Planning.PlanningLoopBudget.PlanningLoopBudget(int IterationsRemaining, int MutationsRemaining, int StructuralIterationsRemaining, int ModelCallsRemaining, int? TokensRemaining) -> void
+Pilandok.Planning.PlanningLoopBudget.StructuralIterationsRemaining.get -> int
+Pilandok.Planning.PlanningLoopBudget.StructuralIterationsRemaining.init -> void
+Pilandok.Planning.PlanningLoopBudget.TokensRemaining.get -> int?
+Pilandok.Planning.PlanningLoopBudget.TokensRemaining.init -> void
+Pilandok.Planning.PlanningLoopOutcome
+Pilandok.Planning.PlanningLoopOutcome.<Clone>$() -> Pilandok.Planning.PlanningLoopOutcome!
+Pilandok.Planning.PlanningLoopOutcome.Checkpoint.get -> Pilandok.Planning.PlanningCheckpoint!
+Pilandok.Planning.PlanningLoopOutcome.Checkpoint.init -> void
+Pilandok.Planning.PlanningLoopOutcome.Deconstruct(out Pilandok.Planning.PlanningLoopStatus Status, out string! Reason, out Pilandok.Planning.PlanningCheckpoint! Checkpoint, out Pilandok.Planning.PlanningDesign! FinalDesign) -> void
+Pilandok.Planning.PlanningLoopOutcome.Equals(Pilandok.Planning.PlanningLoopOutcome? other) -> bool
+Pilandok.Planning.PlanningLoopOutcome.FinalDesign.get -> Pilandok.Planning.PlanningDesign!
+Pilandok.Planning.PlanningLoopOutcome.FinalDesign.init -> void
+Pilandok.Planning.PlanningLoopOutcome.PlanningLoopOutcome(Pilandok.Planning.PlanningLoopStatus Status, string! Reason, Pilandok.Planning.PlanningCheckpoint! Checkpoint, Pilandok.Planning.PlanningDesign! FinalDesign) -> void
+Pilandok.Planning.PlanningLoopOutcome.Reason.get -> string!
+Pilandok.Planning.PlanningLoopOutcome.Reason.init -> void
+Pilandok.Planning.PlanningLoopOutcome.Status.get -> Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningLoopOutcome.Status.init -> void
+Pilandok.Planning.PlanningLoopPolicy
+Pilandok.Planning.PlanningLoopPolicy.<Clone>$() -> Pilandok.Planning.PlanningLoopPolicy!
+Pilandok.Planning.PlanningLoopPolicy.Equals(Pilandok.Planning.PlanningLoopPolicy? other) -> bool
+Pilandok.Planning.PlanningLoopPolicy.MaxConsecutiveNoOps.get -> int
+Pilandok.Planning.PlanningLoopPolicy.MaxConsecutiveNoOps.init -> void
+Pilandok.Planning.PlanningLoopPolicy.MaxIterations.get -> int
+Pilandok.Planning.PlanningLoopPolicy.MaxIterations.init -> void
+Pilandok.Planning.PlanningLoopPolicy.MaxModelCalls.get -> int
+Pilandok.Planning.PlanningLoopPolicy.MaxModelCalls.init -> void
+Pilandok.Planning.PlanningLoopPolicy.MaxMutations.get -> int
+Pilandok.Planning.PlanningLoopPolicy.MaxMutations.init -> void
+Pilandok.Planning.PlanningLoopPolicy.MaxPlanningDepth.get -> int
+Pilandok.Planning.PlanningLoopPolicy.MaxPlanningDepth.init -> void
+Pilandok.Planning.PlanningLoopPolicy.MaxTotalTokens.get -> int?
+Pilandok.Planning.PlanningLoopPolicy.MaxTotalTokens.init -> void
+Pilandok.Planning.PlanningLoopPolicy.MaxWorkflowNodes.get -> int
+Pilandok.Planning.PlanningLoopPolicy.MaxWorkflowNodes.init -> void
+Pilandok.Planning.PlanningLoopPolicy.PlanningLoopPolicy() -> void
+Pilandok.Planning.PlanningLoopPolicy.Validate() -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningLoopStatus.Exhausted = 2 -> Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningLoopStatus.Failed = 3 -> Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningLoopStatus.Finished = 1 -> Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningLoopStatus.Running = 0 -> Pilandok.Planning.PlanningLoopStatus
+Pilandok.Planning.PlanningNodeBinding
+Pilandok.Planning.PlanningNodeBinding.<Clone>$() -> Pilandok.Planning.PlanningNodeBinding!
+Pilandok.Planning.PlanningNodeBinding.Binding.get -> Pilandok.Planning.PlanningBinding!
+Pilandok.Planning.PlanningNodeBinding.Binding.init -> void
+Pilandok.Planning.PlanningNodeBinding.Equals(Pilandok.Planning.PlanningNodeBinding? other) -> bool
+Pilandok.Planning.PlanningNodeBinding.PlanningNodeBinding() -> void
+Pilandok.Planning.PlanningNodeBinding.StepId.get -> string!
+Pilandok.Planning.PlanningNodeBinding.StepId.init -> void
+Pilandok.Planning.PlanningStageCatalogue
+Pilandok.Planning.PlanningStageCatalogue.<Clone>$() -> Pilandok.Planning.PlanningStageCatalogue!
+Pilandok.Planning.PlanningStageCatalogue.Definitions.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStageDefinition!>!
+Pilandok.Planning.PlanningStageCatalogue.Definitions.init -> void
+Pilandok.Planning.PlanningStageCatalogue.Equals(Pilandok.Planning.PlanningStageCatalogue? other) -> bool
+Pilandok.Planning.PlanningStageCatalogue.PlanningStageCatalogue() -> void
+Pilandok.Planning.PlanningStageCatalogue.Version.get -> string!
+Pilandok.Planning.PlanningStageCatalogue.Version.init -> void
+Pilandok.Planning.PlanningStageCatalogueSummary
+Pilandok.Planning.PlanningStageDefinition
+Pilandok.Planning.PlanningStageDefinition.<Clone>$() -> Pilandok.Planning.PlanningStageDefinition!
+Pilandok.Planning.PlanningStageDefinition.ArtifactKind.get -> string!
+Pilandok.Planning.PlanningStageDefinition.ArtifactKind.init -> void
+Pilandok.Planning.PlanningStageDefinition.Equals(Pilandok.Planning.PlanningStageDefinition? other) -> bool
+Pilandok.Planning.PlanningStageDefinition.Id.get -> string!
+Pilandok.Planning.PlanningStageDefinition.Id.init -> void
+Pilandok.Planning.PlanningStageDefinition.InputKinds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStageDefinition.InputKinds.init -> void
+Pilandok.Planning.PlanningStageDefinition.MaxAttempts.get -> int
+Pilandok.Planning.PlanningStageDefinition.MaxAttempts.init -> void
+Pilandok.Planning.PlanningStageDefinition.ModelProfile.get -> string!
+Pilandok.Planning.PlanningStageDefinition.ModelProfile.init -> void
+Pilandok.Planning.PlanningStageDefinition.OutputSchema.get -> string!
+Pilandok.Planning.PlanningStageDefinition.OutputSchema.init -> void
+Pilandok.Planning.PlanningStageDefinition.PlanningStageDefinition() -> void
+Pilandok.Planning.PlanningStageDefinition.SystemPack.get -> string!
+Pilandok.Planning.PlanningStageDefinition.SystemPack.init -> void
+Pilandok.Planning.PlanningStageDefinition.UserPack.get -> string!
+Pilandok.Planning.PlanningStageDefinition.UserPack.init -> void
+Pilandok.Planning.PlanningStagePlan
+Pilandok.Planning.PlanningStagePlan.<Clone>$() -> Pilandok.Planning.PlanningStagePlan!
+Pilandok.Planning.PlanningStagePlan.Equals(Pilandok.Planning.PlanningStagePlan? other) -> bool
+Pilandok.Planning.PlanningStagePlan.PlanningStagePlan() -> void
+Pilandok.Planning.PlanningStagePlan.Provenance.get -> Pilandok.Planning.PlanningStagePlanProvenance!
+Pilandok.Planning.PlanningStagePlan.Provenance.init -> void
+Pilandok.Planning.PlanningStagePlan.Rationale.get -> string!
+Pilandok.Planning.PlanningStagePlan.Rationale.init -> void
+Pilandok.Planning.PlanningStagePlan.Stages.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlannedStage!>!
+Pilandok.Planning.PlanningStagePlan.Stages.init -> void
+Pilandok.Planning.PlanningStagePlanProvenance
+Pilandok.Planning.PlanningStagePlanProvenance.<Clone>$() -> Pilandok.Planning.PlanningStagePlanProvenance!
+Pilandok.Planning.PlanningStagePlanProvenance.DefinitionCatalogueVersion.get -> string!
+Pilandok.Planning.PlanningStagePlanProvenance.DefinitionCatalogueVersion.init -> void
+Pilandok.Planning.PlanningStagePlanProvenance.Equals(Pilandok.Planning.PlanningStagePlanProvenance? other) -> bool
+Pilandok.Planning.PlanningStagePlanProvenance.InputRevisions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStagePlanProvenance.InputRevisions.init -> void
+Pilandok.Planning.PlanningStagePlanProvenance.PlanningStagePlanProvenance() -> void
+Pilandok.Planning.PlanningStagePlanProvenance.ProducedBy.get -> string!
+Pilandok.Planning.PlanningStagePlanProvenance.ProducedBy.init -> void
+Pilandok.Planning.PlanningStageRunner
+Pilandok.Planning.PlanningStageRunner.Catalogue.get -> Pilandok.Planning.PlanningStageCatalogue!
+Pilandok.Planning.PlanningStageRunner.PlanningStageRunner(Pilandok.Planning.PlanningStageCatalogue! catalogue, System.Collections.Generic.IReadOnlyDictionary<string!, Pilandok.Planning.IPlanningStageExecutor!>! executors, Pilandok.Planning.IPlanningArtifactCatalog! artifactCatalog) -> void
+Pilandok.Planning.PlanningStageRunner.RunAsync(string! workflowId, Pilandok.Planning.PlanningStagePlan! plan, System.Collections.Generic.IReadOnlySet<string!>! knownRevisions, string! request, System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>? seedInputs = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pilandok.Planning.PlanningStageRunResult!>!
+Pilandok.Planning.PlanningStageRunResult
+Pilandok.Planning.PlanningStageRunResult.<Clone>$() -> Pilandok.Planning.PlanningStageRunResult!
+Pilandok.Planning.PlanningStageRunResult.Deconstruct(out bool Succeeded, out System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! Outputs, out System.Collections.Generic.IReadOnlyList<string!>! Published, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.PlanningStageRunResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStageRunResult.Diagnostics.init -> void
+Pilandok.Planning.PlanningStageRunResult.Equals(Pilandok.Planning.PlanningStageRunResult? other) -> bool
+Pilandok.Planning.PlanningStageRunResult.Outputs.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Pilandok.Planning.PlanningStageRunResult.Outputs.init -> void
+Pilandok.Planning.PlanningStageRunResult.PlanningStageRunResult(bool Succeeded, System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! Outputs, System.Collections.Generic.IReadOnlyList<string!>! Published, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.PlanningStageRunResult.Published.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStageRunResult.Published.init -> void
+Pilandok.Planning.PlanningStageRunResult.Succeeded.get -> bool
+Pilandok.Planning.PlanningStageRunResult.Succeeded.init -> void
+Pilandok.Planning.PlanningStageValidator
+Pilandok.Planning.PlanningStep
+Pilandok.Planning.PlanningStep.<Clone>$() -> Pilandok.Planning.PlanningStep!
+Pilandok.Planning.PlanningStep.AcceptanceCriteria.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStep.AcceptanceCriteria.init -> void
+Pilandok.Planning.PlanningStep.DependsOn.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStep.DependsOn.init -> void
+Pilandok.Planning.PlanningStep.Equals(Pilandok.Planning.PlanningStep? other) -> bool
+Pilandok.Planning.PlanningStep.Id.get -> string!
+Pilandok.Planning.PlanningStep.Id.init -> void
+Pilandok.Planning.PlanningStep.PlanningStep() -> void
+Pilandok.Planning.PlanningStep.RequiredArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.PlanningStep.RequiredArtifacts.init -> void
+Pilandok.Planning.PlanningStep.Title.get -> string!
+Pilandok.Planning.PlanningStep.Title.init -> void
+Pilandok.Planning.ProposedRevision
+Pilandok.Planning.ProposedRevision.<Clone>$() -> Pilandok.Planning.ProposedRevision!
+Pilandok.Planning.ProposedRevision.Applied.get -> Pilandok.Planning.PlanningDesign?
+Pilandok.Planning.ProposedRevision.Applied.init -> void
+Pilandok.Planning.ProposedRevision.Deconstruct(out bool Succeeded, out Pilandok.Planning.WorkflowPatch? Patch, out Pilandok.Planning.PlanningDesign? Applied, out int ModelCalls, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.ProposedRevision.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.ProposedRevision.Diagnostics.init -> void
+Pilandok.Planning.ProposedRevision.Equals(Pilandok.Planning.ProposedRevision? other) -> bool
+Pilandok.Planning.ProposedRevision.ModelCalls.get -> int
+Pilandok.Planning.ProposedRevision.ModelCalls.init -> void
+Pilandok.Planning.ProposedRevision.Patch.get -> Pilandok.Planning.WorkflowPatch?
+Pilandok.Planning.ProposedRevision.Patch.init -> void
+Pilandok.Planning.ProposedRevision.ProposedRevision(bool Succeeded, Pilandok.Planning.WorkflowPatch? Patch, Pilandok.Planning.PlanningDesign? Applied, int ModelCalls, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.ProposedRevision.Succeeded.get -> bool
+Pilandok.Planning.ProposedRevision.Succeeded.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.<Clone>$() -> Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>!
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Deconstruct(out string! WorkflowId, out Pilandok.Planning.PlanningArtifactKey! Key, out int SchemaVersion, out string! ProducedBy, out TPayload Payload, out System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactVersion!>? Inputs, out Pilandok.Planning.PlanningArtifactState State) -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Equals(Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>? other) -> bool
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Inputs.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactVersion!>?
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Inputs.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Key.get -> Pilandok.Planning.PlanningArtifactKey!
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Key.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Payload.get -> TPayload
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.Payload.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.ProducedBy.get -> string!
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.ProducedBy.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.PublishPlanningArtifactRequest(string! WorkflowId, Pilandok.Planning.PlanningArtifactKey! Key, int SchemaVersion, string! ProducedBy, TPayload Payload, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningArtifactVersion!>? Inputs = null, Pilandok.Planning.PlanningArtifactState State = Pilandok.Planning.PlanningArtifactState.Candidate) -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.SchemaVersion.get -> int
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.SchemaVersion.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.SessionId.get -> string?
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.SessionId.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.State.get -> Pilandok.Planning.PlanningArtifactState
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.State.init -> void
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.WorkflowId.get -> string!
+Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.WorkflowId.init -> void
+Pilandok.Planning.RevisionExecutionResult
+Pilandok.Planning.RevisionExecutionResult.<Clone>$() -> Pilandok.Planning.RevisionExecutionResult!
+Pilandok.Planning.RevisionExecutionResult.Deconstruct(out string! WorkflowVersion, out string! EvidenceSummary, out int? ReportedTokens) -> void
+Pilandok.Planning.RevisionExecutionResult.Equals(Pilandok.Planning.RevisionExecutionResult? other) -> bool
+Pilandok.Planning.RevisionExecutionResult.EvidenceSummary.get -> string!
+Pilandok.Planning.RevisionExecutionResult.EvidenceSummary.init -> void
+Pilandok.Planning.RevisionExecutionResult.ReportedTokens.get -> int?
+Pilandok.Planning.RevisionExecutionResult.ReportedTokens.init -> void
+Pilandok.Planning.RevisionExecutionResult.RevisionExecutionResult(string! WorkflowVersion, string! EvidenceSummary, int? ReportedTokens) -> void
+Pilandok.Planning.RevisionExecutionResult.WorkflowVersion.get -> string!
+Pilandok.Planning.RevisionExecutionResult.WorkflowVersion.init -> void
+Pilandok.Planning.StageExecutionInput
+Pilandok.Planning.StageExecutionInput.<Clone>$() -> Pilandok.Planning.StageExecutionInput!
+Pilandok.Planning.StageExecutionInput.Deconstruct(out Pilandok.Planning.PlannedStage! Stage, out Pilandok.Planning.PlanningStageDefinition! Definition, out System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! UpstreamOutputs, out string! Request, out System.Collections.Generic.IReadOnlyList<string!>! UpstreamOrder) -> void
+Pilandok.Planning.StageExecutionInput.Definition.get -> Pilandok.Planning.PlanningStageDefinition!
+Pilandok.Planning.StageExecutionInput.Definition.init -> void
+Pilandok.Planning.StageExecutionInput.Equals(Pilandok.Planning.StageExecutionInput? other) -> bool
+Pilandok.Planning.StageExecutionInput.Request.get -> string!
+Pilandok.Planning.StageExecutionInput.Request.init -> void
+Pilandok.Planning.StageExecutionInput.Stage.get -> Pilandok.Planning.PlannedStage!
+Pilandok.Planning.StageExecutionInput.Stage.init -> void
+Pilandok.Planning.StageExecutionInput.StageExecutionInput(Pilandok.Planning.PlannedStage! Stage, Pilandok.Planning.PlanningStageDefinition! Definition, System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! UpstreamOutputs, string! Request, System.Collections.Generic.IReadOnlyList<string!>! UpstreamOrder) -> void
+Pilandok.Planning.StageExecutionInput.UpstreamOrder.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.StageExecutionInput.UpstreamOrder.init -> void
+Pilandok.Planning.StageExecutionInput.UpstreamOutputs.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Pilandok.Planning.StageExecutionInput.UpstreamOutputs.init -> void
+Pilandok.Planning.StageExecutionResult
+Pilandok.Planning.StageExecutionResult.<Clone>$() -> Pilandok.Planning.StageExecutionResult!
+Pilandok.Planning.StageExecutionResult.Deconstruct(out bool Succeeded, out System.Text.Json.JsonElement? Output, out System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.StageExecutionResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.StageExecutionResult.Diagnostics.init -> void
+Pilandok.Planning.StageExecutionResult.Equals(Pilandok.Planning.StageExecutionResult? other) -> bool
+Pilandok.Planning.StageExecutionResult.Output.get -> System.Text.Json.JsonElement?
+Pilandok.Planning.StageExecutionResult.Output.init -> void
+Pilandok.Planning.StageExecutionResult.StageExecutionResult(bool Succeeded, System.Text.Json.JsonElement? Output, System.Collections.Generic.IReadOnlyList<string!>! Diagnostics) -> void
+Pilandok.Planning.StageExecutionResult.Succeeded.get -> bool
+Pilandok.Planning.StageExecutionResult.Succeeded.init -> void
+Pilandok.Planning.StepDependencyEdit
+Pilandok.Planning.StepDependencyEdit.<Clone>$() -> Pilandok.Planning.StepDependencyEdit!
+Pilandok.Planning.StepDependencyEdit.DependsOn.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.StepDependencyEdit.DependsOn.init -> void
+Pilandok.Planning.StepDependencyEdit.Equals(Pilandok.Planning.StepDependencyEdit? other) -> bool
+Pilandok.Planning.StepDependencyEdit.StepDependencyEdit() -> void
+Pilandok.Planning.StepDependencyEdit.StepId.get -> string!
+Pilandok.Planning.StepDependencyEdit.StepId.init -> void
+Pilandok.Planning.WorkflowExecutionSnapshot
+Pilandok.Planning.WorkflowExecutionSnapshot.<Clone>$() -> Pilandok.Planning.WorkflowExecutionSnapshot!
+Pilandok.Planning.WorkflowExecutionSnapshot.Deconstruct(out string! WorkflowVersion, out bool IsComplete, out string! EvidenceSummary) -> void
+Pilandok.Planning.WorkflowExecutionSnapshot.Equals(Pilandok.Planning.WorkflowExecutionSnapshot? other) -> bool
+Pilandok.Planning.WorkflowExecutionSnapshot.EvidenceSummary.get -> string!
+Pilandok.Planning.WorkflowExecutionSnapshot.EvidenceSummary.init -> void
+Pilandok.Planning.WorkflowExecutionSnapshot.IsComplete.get -> bool
+Pilandok.Planning.WorkflowExecutionSnapshot.IsComplete.init -> void
+Pilandok.Planning.WorkflowExecutionSnapshot.WorkflowExecutionSnapshot(string! WorkflowVersion, bool IsComplete, string! EvidenceSummary) -> void
+Pilandok.Planning.WorkflowExecutionSnapshot.WorkflowVersion.get -> string!
+Pilandok.Planning.WorkflowExecutionSnapshot.WorkflowVersion.init -> void
+Pilandok.Planning.WorkflowPatch
+Pilandok.Planning.WorkflowPatch.<Clone>$() -> Pilandok.Planning.WorkflowPatch!
+Pilandok.Planning.WorkflowPatch.AddBindings.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningNodeBinding!>!
+Pilandok.Planning.WorkflowPatch.AddBindings.init -> void
+Pilandok.Planning.WorkflowPatch.AddSteps.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStep!>!
+Pilandok.Planning.WorkflowPatch.AddSteps.init -> void
+Pilandok.Planning.WorkflowPatch.AffectedStepIds() -> System.Collections.Generic.IReadOnlySet<string!>!
+Pilandok.Planning.WorkflowPatch.BaseDesignFingerprint.get -> string!
+Pilandok.Planning.WorkflowPatch.BaseDesignFingerprint.init -> void
+Pilandok.Planning.WorkflowPatch.DependencyEdits.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.StepDependencyEdit!>!
+Pilandok.Planning.WorkflowPatch.DependencyEdits.init -> void
+Pilandok.Planning.WorkflowPatch.DerivedFromArtifacts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.WorkflowPatch.DerivedFromArtifacts.init -> void
+Pilandok.Planning.WorkflowPatch.Equals(Pilandok.Planning.WorkflowPatch? other) -> bool
+Pilandok.Planning.WorkflowPatch.Rationale.get -> string!
+Pilandok.Planning.WorkflowPatch.Rationale.init -> void
+Pilandok.Planning.WorkflowPatch.RemoveStepIds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pilandok.Planning.WorkflowPatch.RemoveStepIds.init -> void
+Pilandok.Planning.WorkflowPatch.ReplaceBindings.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningNodeBinding!>!
+Pilandok.Planning.WorkflowPatch.ReplaceBindings.init -> void
+Pilandok.Planning.WorkflowPatch.ReplaceSteps.get -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningStep!>!
+Pilandok.Planning.WorkflowPatch.ReplaceSteps.init -> void
+Pilandok.Planning.WorkflowPatch.WorkflowPatch() -> void
+Pilandok.Planning.WorkflowPatchApplier
+static Pilandok.Planning.ArtifactEnvelope<TPayload>.operator !=(Pilandok.Planning.ArtifactEnvelope<TPayload>? left, Pilandok.Planning.ArtifactEnvelope<TPayload>? right) -> bool
+static Pilandok.Planning.ArtifactEnvelope<TPayload>.operator ==(Pilandok.Planning.ArtifactEnvelope<TPayload>? left, Pilandok.Planning.ArtifactEnvelope<TPayload>? right) -> bool
+static Pilandok.Planning.ArtifactReference.operator !=(Pilandok.Planning.ArtifactReference? left, Pilandok.Planning.ArtifactReference? right) -> bool
+static Pilandok.Planning.ArtifactReference.operator ==(Pilandok.Planning.ArtifactReference? left, Pilandok.Planning.ArtifactReference? right) -> bool
+static Pilandok.Planning.ArtifactWriteRequest<TPayload>.operator !=(Pilandok.Planning.ArtifactWriteRequest<TPayload>? left, Pilandok.Planning.ArtifactWriteRequest<TPayload>? right) -> bool
+static Pilandok.Planning.ArtifactWriteRequest<TPayload>.operator ==(Pilandok.Planning.ArtifactWriteRequest<TPayload>? left, Pilandok.Planning.ArtifactWriteRequest<TPayload>? right) -> bool
+static Pilandok.Planning.AuthoredRevision.operator !=(Pilandok.Planning.AuthoredRevision? left, Pilandok.Planning.AuthoredRevision? right) -> bool
+static Pilandok.Planning.AuthoredRevision.operator ==(Pilandok.Planning.AuthoredRevision? left, Pilandok.Planning.AuthoredRevision? right) -> bool
+static Pilandok.Planning.CanonicalJsonContentHash.Compute(System.Text.Json.JsonElement value) -> string!
+static Pilandok.Planning.CanonicalJsonContentHash.ComputeEnvelopeContent(System.Text.Json.JsonElement envelope) -> string!
+static Pilandok.Planning.FragmentArtifact.operator !=(Pilandok.Planning.FragmentArtifact? left, Pilandok.Planning.FragmentArtifact? right) -> bool
+static Pilandok.Planning.FragmentArtifact.operator ==(Pilandok.Planning.FragmentArtifact? left, Pilandok.Planning.FragmentArtifact? right) -> bool
+static Pilandok.Planning.PatchPreservationValidator.Validate(Penghou.Fuwen.WorkflowPlan! prior, Penghou.Fuwen.WorkflowPlan! candidate, Pilandok.Planning.WorkflowPatch! patch) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Pilandok.Planning.PlannedStage.operator !=(Pilandok.Planning.PlannedStage? left, Pilandok.Planning.PlannedStage? right) -> bool
+static Pilandok.Planning.PlannedStage.operator ==(Pilandok.Planning.PlannedStage? left, Pilandok.Planning.PlannedStage? right) -> bool
+static Pilandok.Planning.PlanningArtifactImpact.operator !=(Pilandok.Planning.PlanningArtifactImpact? left, Pilandok.Planning.PlanningArtifactImpact? right) -> bool
+static Pilandok.Planning.PlanningArtifactImpact.operator ==(Pilandok.Planning.PlanningArtifactImpact? left, Pilandok.Planning.PlanningArtifactImpact? right) -> bool
+static Pilandok.Planning.PlanningArtifactKey.operator !=(Pilandok.Planning.PlanningArtifactKey? left, Pilandok.Planning.PlanningArtifactKey? right) -> bool
+static Pilandok.Planning.PlanningArtifactKey.operator ==(Pilandok.Planning.PlanningArtifactKey? left, Pilandok.Planning.PlanningArtifactKey? right) -> bool
+static Pilandok.Planning.PlanningArtifactRecord.operator !=(Pilandok.Planning.PlanningArtifactRecord? left, Pilandok.Planning.PlanningArtifactRecord? right) -> bool
+static Pilandok.Planning.PlanningArtifactRecord.operator ==(Pilandok.Planning.PlanningArtifactRecord? left, Pilandok.Planning.PlanningArtifactRecord? right) -> bool
+static Pilandok.Planning.PlanningArtifactVersion.operator !=(Pilandok.Planning.PlanningArtifactVersion? left, Pilandok.Planning.PlanningArtifactVersion? right) -> bool
+static Pilandok.Planning.PlanningArtifactVersion.operator ==(Pilandok.Planning.PlanningArtifactVersion? left, Pilandok.Planning.PlanningArtifactVersion? right) -> bool
+static Pilandok.Planning.PlanningBinding.operator !=(Pilandok.Planning.PlanningBinding? left, Pilandok.Planning.PlanningBinding? right) -> bool
+static Pilandok.Planning.PlanningBinding.operator ==(Pilandok.Planning.PlanningBinding? left, Pilandok.Planning.PlanningBinding? right) -> bool
+static Pilandok.Planning.PlanningBindings.operator !=(Pilandok.Planning.PlanningBindings? left, Pilandok.Planning.PlanningBindings? right) -> bool
+static Pilandok.Planning.PlanningBindings.operator ==(Pilandok.Planning.PlanningBindings? left, Pilandok.Planning.PlanningBindings? right) -> bool
+static Pilandok.Planning.PlanningCheckpoint.operator !=(Pilandok.Planning.PlanningCheckpoint? left, Pilandok.Planning.PlanningCheckpoint? right) -> bool
+static Pilandok.Planning.PlanningCheckpoint.operator ==(Pilandok.Planning.PlanningCheckpoint? left, Pilandok.Planning.PlanningCheckpoint? right) -> bool
+static Pilandok.Planning.PlanningDecision.operator !=(Pilandok.Planning.PlanningDecision? left, Pilandok.Planning.PlanningDecision? right) -> bool
+static Pilandok.Planning.PlanningDecision.operator ==(Pilandok.Planning.PlanningDecision? left, Pilandok.Planning.PlanningDecision? right) -> bool
+static Pilandok.Planning.PlanningDecisionContext.operator !=(Pilandok.Planning.PlanningDecisionContext? left, Pilandok.Planning.PlanningDecisionContext? right) -> bool
+static Pilandok.Planning.PlanningDecisionContext.operator ==(Pilandok.Planning.PlanningDecisionContext? left, Pilandok.Planning.PlanningDecisionContext? right) -> bool
+static Pilandok.Planning.PlanningDecisionResult.operator !=(Pilandok.Planning.PlanningDecisionResult? left, Pilandok.Planning.PlanningDecisionResult? right) -> bool
+static Pilandok.Planning.PlanningDecisionResult.operator ==(Pilandok.Planning.PlanningDecisionResult? left, Pilandok.Planning.PlanningDecisionResult? right) -> bool
+static Pilandok.Planning.PlanningDesign.operator !=(Pilandok.Planning.PlanningDesign? left, Pilandok.Planning.PlanningDesign? right) -> bool
+static Pilandok.Planning.PlanningDesign.operator ==(Pilandok.Planning.PlanningDesign? left, Pilandok.Planning.PlanningDesign? right) -> bool
+static Pilandok.Planning.PlanningDesignIdentity.Compute(Pilandok.Planning.PlanningDesign! design) -> string!
+static Pilandok.Planning.PlanningGraph.operator !=(Pilandok.Planning.PlanningGraph? left, Pilandok.Planning.PlanningGraph? right) -> bool
+static Pilandok.Planning.PlanningGraph.operator ==(Pilandok.Planning.PlanningGraph? left, Pilandok.Planning.PlanningGraph? right) -> bool
+static Pilandok.Planning.PlanningGraphAssemblyResult.operator !=(Pilandok.Planning.PlanningGraphAssemblyResult? left, Pilandok.Planning.PlanningGraphAssemblyResult? right) -> bool
+static Pilandok.Planning.PlanningGraphAssemblyResult.operator ==(Pilandok.Planning.PlanningGraphAssemblyResult? left, Pilandok.Planning.PlanningGraphAssemblyResult? right) -> bool
+static Pilandok.Planning.PlanningGraphFragment.operator !=(Pilandok.Planning.PlanningGraphFragment? left, Pilandok.Planning.PlanningGraphFragment? right) -> bool
+static Pilandok.Planning.PlanningGraphFragment.operator ==(Pilandok.Planning.PlanningGraphFragment? left, Pilandok.Planning.PlanningGraphFragment? right) -> bool
+static Pilandok.Planning.PlanningGraphFragmentAssembler.Assemble(string! workflowName, string! inputType, string! outputType, System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlanningGraphFragmentInput!>! inputs, System.Collections.Generic.IReadOnlyDictionary<string!, Pilandok.Planning.IPlanningGraphFragmentBuilder!>! builders) -> Pilandok.Planning.PlanningGraphAssemblyResult!
+static Pilandok.Planning.PlanningGraphFragmentInput.operator !=(Pilandok.Planning.PlanningGraphFragmentInput? left, Pilandok.Planning.PlanningGraphFragmentInput? right) -> bool
+static Pilandok.Planning.PlanningGraphFragmentInput.operator ==(Pilandok.Planning.PlanningGraphFragmentInput? left, Pilandok.Planning.PlanningGraphFragmentInput? right) -> bool
+static Pilandok.Planning.PlanningGraphSummary.Reference(Penghou.Fuwen.DescriptorReference! descriptor) -> string!
+static Pilandok.Planning.PlanningGraphSummary.Render(Pilandok.Planning.PlanningDesign! design) -> string!
+static Pilandok.Planning.PlanningLoopBudget.operator !=(Pilandok.Planning.PlanningLoopBudget? left, Pilandok.Planning.PlanningLoopBudget? right) -> bool
+static Pilandok.Planning.PlanningLoopBudget.operator ==(Pilandok.Planning.PlanningLoopBudget? left, Pilandok.Planning.PlanningLoopBudget? right) -> bool
+static Pilandok.Planning.PlanningLoopOutcome.operator !=(Pilandok.Planning.PlanningLoopOutcome? left, Pilandok.Planning.PlanningLoopOutcome? right) -> bool
+static Pilandok.Planning.PlanningLoopOutcome.operator ==(Pilandok.Planning.PlanningLoopOutcome? left, Pilandok.Planning.PlanningLoopOutcome? right) -> bool
+static Pilandok.Planning.PlanningLoopPolicy.Default.get -> Pilandok.Planning.PlanningLoopPolicy!
+static Pilandok.Planning.PlanningLoopPolicy.operator !=(Pilandok.Planning.PlanningLoopPolicy? left, Pilandok.Planning.PlanningLoopPolicy? right) -> bool
+static Pilandok.Planning.PlanningLoopPolicy.operator ==(Pilandok.Planning.PlanningLoopPolicy? left, Pilandok.Planning.PlanningLoopPolicy? right) -> bool
+static Pilandok.Planning.PlanningNodeBinding.operator !=(Pilandok.Planning.PlanningNodeBinding? left, Pilandok.Planning.PlanningNodeBinding? right) -> bool
+static Pilandok.Planning.PlanningNodeBinding.operator ==(Pilandok.Planning.PlanningNodeBinding? left, Pilandok.Planning.PlanningNodeBinding? right) -> bool
+static Pilandok.Planning.PlanningStageCatalogue.Create(System.Collections.Generic.IEnumerable<Pilandok.Planning.PlanningStageDefinition!>! definitions) -> Pilandok.Planning.PlanningStageCatalogue!
+static Pilandok.Planning.PlanningStageCatalogue.operator !=(Pilandok.Planning.PlanningStageCatalogue? left, Pilandok.Planning.PlanningStageCatalogue? right) -> bool
+static Pilandok.Planning.PlanningStageCatalogue.operator ==(Pilandok.Planning.PlanningStageCatalogue? left, Pilandok.Planning.PlanningStageCatalogue? right) -> bool
+static Pilandok.Planning.PlanningStageCatalogueSummary.Render(Pilandok.Planning.PlanningStageCatalogue! catalogue) -> string!
+static Pilandok.Planning.PlanningStageDefinition.operator !=(Pilandok.Planning.PlanningStageDefinition? left, Pilandok.Planning.PlanningStageDefinition? right) -> bool
+static Pilandok.Planning.PlanningStageDefinition.operator ==(Pilandok.Planning.PlanningStageDefinition? left, Pilandok.Planning.PlanningStageDefinition? right) -> bool
+static Pilandok.Planning.PlanningStagePlan.operator !=(Pilandok.Planning.PlanningStagePlan? left, Pilandok.Planning.PlanningStagePlan? right) -> bool
+static Pilandok.Planning.PlanningStagePlan.operator ==(Pilandok.Planning.PlanningStagePlan? left, Pilandok.Planning.PlanningStagePlan? right) -> bool
+static Pilandok.Planning.PlanningStagePlanProvenance.operator !=(Pilandok.Planning.PlanningStagePlanProvenance? left, Pilandok.Planning.PlanningStagePlanProvenance? right) -> bool
+static Pilandok.Planning.PlanningStagePlanProvenance.operator ==(Pilandok.Planning.PlanningStagePlanProvenance? left, Pilandok.Planning.PlanningStagePlanProvenance? right) -> bool
+static Pilandok.Planning.PlanningStageRunResult.operator !=(Pilandok.Planning.PlanningStageRunResult? left, Pilandok.Planning.PlanningStageRunResult? right) -> bool
+static Pilandok.Planning.PlanningStageRunResult.operator ==(Pilandok.Planning.PlanningStageRunResult? left, Pilandok.Planning.PlanningStageRunResult? right) -> bool
+static Pilandok.Planning.PlanningStageValidator.Order(System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlannedStage!>! stages) -> System.Collections.Generic.IReadOnlyList<Pilandok.Planning.PlannedStage!>!
+static Pilandok.Planning.PlanningStageValidator.Validate(Pilandok.Planning.PlanningStagePlan! plan, Pilandok.Planning.PlanningStageCatalogue! catalogue, System.Collections.Generic.IReadOnlySet<string!>! knownRevisions) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Pilandok.Planning.PlanningStep.operator !=(Pilandok.Planning.PlanningStep? left, Pilandok.Planning.PlanningStep? right) -> bool
+static Pilandok.Planning.PlanningStep.operator ==(Pilandok.Planning.PlanningStep? left, Pilandok.Planning.PlanningStep? right) -> bool
+static Pilandok.Planning.ProposedRevision.operator !=(Pilandok.Planning.ProposedRevision? left, Pilandok.Planning.ProposedRevision? right) -> bool
+static Pilandok.Planning.ProposedRevision.operator ==(Pilandok.Planning.ProposedRevision? left, Pilandok.Planning.ProposedRevision? right) -> bool
+static Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.operator !=(Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>? left, Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>? right) -> bool
+static Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>.operator ==(Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>? left, Pilandok.Planning.PublishPlanningArtifactRequest<TPayload>? right) -> bool
+static Pilandok.Planning.RevisionExecutionResult.operator !=(Pilandok.Planning.RevisionExecutionResult? left, Pilandok.Planning.RevisionExecutionResult? right) -> bool
+static Pilandok.Planning.RevisionExecutionResult.operator ==(Pilandok.Planning.RevisionExecutionResult? left, Pilandok.Planning.RevisionExecutionResult? right) -> bool
+static Pilandok.Planning.StageExecutionInput.operator !=(Pilandok.Planning.StageExecutionInput? left, Pilandok.Planning.StageExecutionInput? right) -> bool
+static Pilandok.Planning.StageExecutionInput.operator ==(Pilandok.Planning.StageExecutionInput? left, Pilandok.Planning.StageExecutionInput? right) -> bool
+static Pilandok.Planning.StageExecutionResult.operator !=(Pilandok.Planning.StageExecutionResult? left, Pilandok.Planning.StageExecutionResult? right) -> bool
+static Pilandok.Planning.StageExecutionResult.operator ==(Pilandok.Planning.StageExecutionResult? left, Pilandok.Planning.StageExecutionResult? right) -> bool
+static Pilandok.Planning.StepDependencyEdit.operator !=(Pilandok.Planning.StepDependencyEdit? left, Pilandok.Planning.StepDependencyEdit? right) -> bool
+static Pilandok.Planning.StepDependencyEdit.operator ==(Pilandok.Planning.StepDependencyEdit? left, Pilandok.Planning.StepDependencyEdit? right) -> bool
+static Pilandok.Planning.WorkflowExecutionSnapshot.operator !=(Pilandok.Planning.WorkflowExecutionSnapshot? left, Pilandok.Planning.WorkflowExecutionSnapshot? right) -> bool
+static Pilandok.Planning.WorkflowExecutionSnapshot.operator ==(Pilandok.Planning.WorkflowExecutionSnapshot? left, Pilandok.Planning.WorkflowExecutionSnapshot? right) -> bool
+static Pilandok.Planning.WorkflowPatch.operator !=(Pilandok.Planning.WorkflowPatch? left, Pilandok.Planning.WorkflowPatch? right) -> bool
+static Pilandok.Planning.WorkflowPatch.operator ==(Pilandok.Planning.WorkflowPatch? left, Pilandok.Planning.WorkflowPatch? right) -> bool
+static Pilandok.Planning.WorkflowPatchApplier.Apply(Pilandok.Planning.PlanningDesign! current, Pilandok.Planning.WorkflowPatch! patch) -> Pilandok.Planning.PlanningDesign!

@@ -1,0 +1,27 @@
+{
+    "stryker-config":  {
+                           "project":  "Pilandok.Execution.Authorization.csproj",
+                           "target-framework":  "net10.0",
+                           "configuration":  "Release",
+                           "mutate":  [
+                                          "**/*.cs"
+                                      ],
+                           "mutation-level":  "Standard",
+                           "concurrency":  4,
+                           "reporters":  [
+                                             "Json",
+                                             "Html",
+                                             "Markdown",
+                                             "Progress"
+                                         ],
+                           "coverage-analysis":  "off",
+                           "disable-bail":  true,
+                           "thresholds":  {
+                                              "high":  90,
+                                              "low":  85,
+                                              "break":  85
+                                          },
+                           "solution":  "Pilandok.slnx",
+                           "test-runner":  "mtp"
+                       }
+}

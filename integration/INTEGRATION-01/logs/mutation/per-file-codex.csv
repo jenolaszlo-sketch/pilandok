@@ -1,0 +1,10 @@
+﻿"File","Total","Killed","Survived","Timeout","NoCoverage","CompileError","Ignored"
+"g5\pilandok\src\Penghou.Qingniao.Codex\CodexEnvironmentPolicy.cs","50","10","34","0","0","0","6"
+"g5\pilandok\src\Penghou.Qingniao.Codex\CodexExecAdapter.cs","602","212","170","27","0","101","92"
+"g5\pilandok\src\Penghou.Qingniao.Codex\CodexExecOptions.cs","68","35","18",,"0","0","14"
+"g5\pilandok\src\Penghou.Qingniao.Codex\CodexJsonlEvent.cs","77","44","9","0","0","23",
+"g5\pilandok\src\Penghou.Qingniao.Codex\CodexProcess.cs","145","82","25","3","0","7","28"
+"g5\pilandok\src\Penghou.Qingniao.Codex\ExecutableAdmission.cs","127","35","30","0","0","42","20"
+"g5\pilandok\src\Penghou.Qingniao.Codex\WorkspaceAdmission.cs","109","26","27","0","0","41","15"
+"g5\pilandok\src\Penghou.Qingniao.Codex\WorkspaceIdentity.cs","44","7","19","0","0","13","5"
+"g5\pilandok\src\Penghou.Qingniao.Codex\WorkspacePathResolution.cs","131","48","39",,"0","16","27"

@@ -1,0 +1,26 @@
+{
+    "run_id":  48610218222,
+    "name":  "CI",
+    "status":  "completed",
+    "conclusion":  "success",
+    "head_branch":  "commission/pilandok-release-01",
+    "head_sha":  "771227e442052921ec1d3fb7503a31efa978a906",
+    "html_url":  "https://github.com/jenolaszlo-sketch/pilandok/actions/runs/48610218222",
+    "created_at":  "2026-12-10T17:56:30Z",
+    "jobs":  [
+                 {
+                     "name":  "build-test-pack (ubuntu-latest)",
+                     "runner":  "GitHub Actions 1000007630",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "html_url":  "https://github.com/jenolaszlo-sketch/pilandok/actions/runs/48610218222/job/149380215368"
+                 },
+                 {
+                     "name":  "build-test-pack (windows-latest)",
+                     "runner":  "GitHub Actions 1000007631",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "html_url":  "https://github.com/jenolaszlo-sketch/pilandok/actions/runs/48610218222/job/149380216054"
+                 }
+             ]
+}

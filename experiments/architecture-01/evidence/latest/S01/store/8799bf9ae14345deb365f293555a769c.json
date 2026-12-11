@@ -1,0 +1,95 @@
+{
+  "ExecutionId": "8799bf9ae14345deb365f293555a769c",
+  "IdempotencyKey": "key-happy",
+  "PlanId": "plan-0001",
+  "PlanRevision": "sha256:plan/v1:87f5e1acf183ea833f875796f89edee1ed62321f43fc59e4caa5ad0b634354eb",
+  "DefinitionCatalogueVersion": "sha256:planning-stages/v1:5bd53f141fb69897f21ce3fc98a8770fe6cf3c74b11ec4dac0afc7165586699f",
+  "State": "Completed",
+  "Revision": 13,
+  "WorkItems": [
+    {
+      "WorkItemId": "analysis/intake",
+      "StageId": "analyze",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "8799bf9ae14345deb365f293555a769c:analysis/intake:1:4948bada149c41ebbcccc19bd4fa0d0b",
+      "RuntimeHandle": "adapter-a|analysis/intake|8799bf9ae14345deb365f293555a769c:analysis/intake:1:4948bada149c41ebbcccc19bd4fa0d0b",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:8799bf9ae14345deb365f293555a769c:analysis/intake:1:4948bada149c41ebbcccc19bd4fa0d0b",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "code/core",
+      "StageId": "implement",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "8799bf9ae14345deb365f293555a769c:code/core:1:4cd15e318d564d9a882648fb4142c55d",
+      "RuntimeHandle": "adapter-a|code/core|8799bf9ae14345deb365f293555a769c:code/core:1:4cd15e318d564d9a882648fb4142c55d",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:8799bf9ae14345deb365f293555a769c:code/core:1:4cd15e318d564d9a882648fb4142c55d",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "StageId": "verify",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "8799bf9ae14345deb365f293555a769c:evidence/verify:1:ef39a37038184965ba0c6d6baa258b1e",
+      "RuntimeHandle": "adapter-a|evidence/verify|8799bf9ae14345deb365f293555a769c:evidence/verify:1:ef39a37038184965ba0c6d6baa258b1e",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:8799bf9ae14345deb365f293555a769c:evidence/verify:1:ef39a37038184965ba0c6d6baa258b1e",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    }
+  ],
+  "Authorizations": [],
+  "Approvals": [],
+  "Observations": [
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "8799bf9ae14345deb365f293555a769c:analysis/intake:1:4948bada149c41ebbcccc19bd4fa0d0b",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:8799bf9ae14345deb365f293555a769c:analysis/intake:1:4948bada149c41ebbcccc19bd4fa0d0b",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:48.5090256+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "8799bf9ae14345deb365f293555a769c:code/core:1:4cd15e318d564d9a882648fb4142c55d",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:8799bf9ae14345deb365f293555a769c:code/core:1:4cd15e318d564d9a882648fb4142c55d",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:48.5423402+00:00"
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "AttemptId": "8799bf9ae14345deb365f293555a769c:evidence/verify:1:ef39a37038184965ba0c6d6baa258b1e",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:8799bf9ae14345deb365f293555a769c:evidence/verify:1:ef39a37038184965ba0c6d6baa258b1e",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:48.5762507+00:00"
+    }
+  ],
+  "CreatedAt": "2026-12-08T06:24:48.4147463+00:00",
+  "UpdatedAt": "2026-12-08T06:24:48.5852131+00:00",
+  "CancelRequestKey": null,
+  "TerminalReason": null,
+  "RecoveryNote": null
+}

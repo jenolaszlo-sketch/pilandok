@@ -1,0 +1,4 @@
+﻿"File","Total","Killed","Survived","Timeout","NoCoverage","CompileError","Ignored"
+"g5\pilandok\src\Penghou.Qingniao.Hufu\HufuDelegationAuthorityPreflight.cs","48","13","19","0","0","10","6"
+"g5\pilandok\src\Penghou.Qingniao.Hufu\HufuExecutionAttachment.cs","68","32","15","0","0","6","15"
+"g5\pilandok\src\Penghou.Qingniao.Hufu\HufuProviderStartAuthorizer.cs","46","18","16","0","0","10","2"

@@ -1,0 +1,95 @@
+{
+  "ExecutionId": "849b5ba82366406ab415db0d6e5bbd16",
+  "IdempotencyKey": "key-crash-b",
+  "PlanId": "plan-0001",
+  "PlanRevision": "sha256:plan/v1:87f5e1acf183ea833f875796f89edee1ed62321f43fc59e4caa5ad0b634354eb",
+  "DefinitionCatalogueVersion": "sha256:planning-stages/v1:5bd53f141fb69897f21ce3fc98a8770fe6cf3c74b11ec4dac0afc7165586699f",
+  "State": "Completed",
+  "Revision": 14,
+  "WorkItems": [
+    {
+      "WorkItemId": "analysis/intake",
+      "StageId": "analyze",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "849b5ba82366406ab415db0d6e5bbd16:analysis/intake:1:07752bba186045de8a044fc64a0d99c2",
+      "RuntimeHandle": null,
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "authoritative runtime record: completed",
+      "LastObservationHash": "sha256:evidence/v1:runtime-reconcile",
+      "SideEffectMayHaveOccurred": false,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "code/core",
+      "StageId": "implement",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "849b5ba82366406ab415db0d6e5bbd16:code/core:1:054792c37eab4866a3bbf82b270bb52d",
+      "RuntimeHandle": "adapter-a|code/core|849b5ba82366406ab415db0d6e5bbd16:code/core:1:054792c37eab4866a3bbf82b270bb52d",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:849b5ba82366406ab415db0d6e5bbd16:code/core:1:054792c37eab4866a3bbf82b270bb52d",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "StageId": "verify",
+      "RequiredCapability": "stage.deterministic",
+      "InputArtifacts": [],
+      "State": "Completed",
+      "AttemptId": "849b5ba82366406ab415db0d6e5bbd16:evidence/verify:1:61e3b4a8208640bbbd8c6e0ef97f0606",
+      "RuntimeHandle": "adapter-a|evidence/verify|849b5ba82366406ab415db0d6e5bbd16:evidence/verify:1:61e3b4a8208640bbbd8c6e0ef97f0606",
+      "Attempt": 1,
+      "FailureReason": null,
+      "LastObservationSummary": "external operation completed",
+      "LastObservationHash": "sha256:evidence/v1:849b5ba82366406ab415db0d6e5bbd16:evidence/verify:1:61e3b4a8208640bbbd8c6e0ef97f0606",
+      "SideEffectMayHaveOccurred": true,
+      "Completed": true
+    }
+  ],
+  "Authorizations": [],
+  "Approvals": [],
+  "Observations": [
+    {
+      "WorkItemId": "analysis/intake",
+      "AttemptId": "849b5ba82366406ab415db0d6e5bbd16:analysis/intake:1:07752bba186045de8a044fc64a0d99c2",
+      "Outcome": "Succeeded",
+      "Summary": "authoritative runtime record: completed",
+      "EvidenceHash": "sha256:evidence/v1:runtime-reconcile",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.5317072+00:00"
+    },
+    {
+      "WorkItemId": "code/core",
+      "AttemptId": "849b5ba82366406ab415db0d6e5bbd16:code/core:1:054792c37eab4866a3bbf82b270bb52d",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:849b5ba82366406ab415db0d6e5bbd16:code/core:1:054792c37eab4866a3bbf82b270bb52d",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.5621374+00:00"
+    },
+    {
+      "WorkItemId": "evidence/verify",
+      "AttemptId": "849b5ba82366406ab415db0d6e5bbd16:evidence/verify:1:61e3b4a8208640bbbd8c6e0ef97f0606",
+      "Outcome": "Succeeded",
+      "Summary": "external operation completed",
+      "EvidenceHash": "sha256:evidence/v1:849b5ba82366406ab415db0d6e5bbd16:evidence/verify:1:61e3b4a8208640bbbd8c6e0ef97f0606",
+      "Refused": false,
+      "RefusalReason": null,
+      "ObservedAt": "2026-12-08T06:24:49.5968298+00:00"
+    }
+  ],
+  "CreatedAt": "2026-12-08T06:24:49.4846368+00:00",
+  "UpdatedAt": "2026-12-08T06:24:49.604193+00:00",
+  "CancelRequestKey": null,
+  "TerminalReason": "Coordinator restarted while an external attempt may have started; outcome is indeterminate.",
+  "RecoveryNote": "Do not re-dispatch. Reconcile with the external runtime before retrying."
+}
