@@ -3,7 +3,7 @@
 | Gate | Phase | Criterion | Status 2026-12-11 |
 |---|---|---|---|
 | G-PUB-01 | A | Admission complete: predecessor refs/CI/PRs/tags/releases/workflows re-verified, integrity 357/0, release inventory + availability probes recorded, recoverable start state sealed | **PASS** (D-PUB101–D-PUB105) |
-| G-PUB-02 | B | PR #5 merged into main as smallest correct integration (merge commit, no force); tree identity `git diff main 50c0300` empty; PRs #1–#4 closed superseded (branches kept); main-tree verification receipts | pending |
+| G-PUB-02 | B | PR #5 merged into main as merge commit 4970c39 (tree 62f12c97 == 50c0300, diff empty, no rewrite); PRs #1-#4 closed superseded (branches kept); main-tree verification + hosted CI 48784268337 success | **PASS** (D-PUB106-D-PUB110) |
 | G-PUB-03 | C | Discoverability: README (13 sections + Mermaid), package catalogue, doc coverage matrix, repo metadata change record, package metadata verification | pending |
 | G-PUB-04 | D | Examples: scenario inventory, executable examples area using package refs only (no new production functionality), traceability matrix, build/run receipts, DX report | pending |
 | G-PUB-05 | E | **Mandatory pre-publication gate**: availability re-check, dependency closure + vulnerability audit, frozen source identity, clean pack → immutable manifest (SHA-256+SHA-512), full qualification vs baseline, hosted CI, pre-pub authorization checklist incl. **credential availability** | pending |
