@@ -8,17 +8,19 @@
   matching config, then hashes every report under StrykerOutput into the log.
 #>
 param(
-    [Parameter(Mandatory = $true)][ValidateSet('smoke','security-codex','security-authorization','project-execution','project-execution-abstractions','project-planning','full')]
+    [Parameter(Mandatory = $true)][ValidateSet('smoke','security-codex','security-authorization','project-execution','project-execution-abstractions','project-planning','project-planning-ai','project-planning-durable','full')]
     [string]$Mode,
-    [string]$Since
+    [string]$Since,
+    [string]$Commission = 'IDENTITY-01'
 )
 $ErrorActionPreference = 'Stop'
+$scriptStart = [DateTimeOffset]::UtcNow
 $repo = Split-Path -Parent $PSScriptRoot
 $scratch = if ($env:PILANDOK_MUTATION_TMP) { $env:PILANDOK_MUTATION_TMP } else { Join-Path ([IO.Path]::GetTempPath()) 'pilandok-mutation-tmp' }
 New-Item -ItemType Directory -Force -Path $scratch | Out-Null
 $env:TEMP = $scratch; $env:TMP = $scratch
 Set-Location $repo
-$logDir = Join-Path $repo 'release/IDENTITY-01/logs/mutation'
+$logDir = Join-Path $repo "release/$Commission/logs/mutation"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir ("stryker-" + $Mode + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
 "mode=$Mode since=$Since started=$(Get-Date -Format o)" | Tee-Object -FilePath $log
@@ -30,6 +32,8 @@ $config = switch ($Mode) {
     'project-execution' { 'mutation/stryker.project-execution.json' }
     'project-execution-abstractions' { 'mutation/stryker.project-execution-abstractions.json' }
     'project-planning' { 'mutation/stryker.project-planning.json' }
+    'project-planning-ai' { 'mutation/stryker.project-planning-ai.json' }
+    'project-planning-durable' { 'mutation/stryker.project-planning-durable.json' }
     'full' { 'mutation/stryker.full.json' }
 }
 $args = @('dotnet-stryker', '-s', 'Pilandok.slnx', '-f', $config)
@@ -45,4 +49,33 @@ if (Test-Path $out) {
     Get-ChildItem $dest -Recurse -File | Sort-Object FullName | ForEach-Object {
         "{0} {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash, $_.FullName.Substring($dest.Length + 1)
     } | Tee-Object -FilePath $log -Append
+    # Machine-readable execution fingerprint (PILANDOK-TEST-QUALITY-01):
+    # commit + tool + SDK + OS binding for every retained report.
+    $reports = @()
+    foreach ($f in (Get-ChildItem $dest -Filter '*.json' -Recurse -File | Where-Object { $_.Name -match '^mutation-report.*\.json$' })) {
+        $component = if ($f.Name -match '^mutation-report-(.+)\.json$') { $matches[1] } else { $Mode }
+        $reports += [PSCustomObject]@{
+            file = ('reports-' + $Mode + '/' + $f.Name)
+            component = $component
+            sha256 = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
+        }
+    }
+    $tools = @()
+    foreach ($t in (Get-Content (Join-Path $repo '.config/dotnet-tools.json') | ConvertFrom-Json).tools.PSObject.Properties) {
+        $tools += ($t.Name + ' ' + $t.Value.version)
+    }
+    $sdk = (dotnet --version 2>&1 | Select-Object -First 1)
+    $manifest = [PSCustomObject]@{
+        commission = $Commission
+        mode = $Mode
+        commit = (git rev-parse HEAD)
+        commitTimeUtc = [DateTimeOffset]::UtcNow.ToString('o')
+        startedUtc = $scriptStart.ToString('o')
+        tools = $tools
+        sdk = $sdk
+        os = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+        config = "mutation/$((Split-Path -Leaf $config))"
+        reports = $reports
+    }
+    $manifest | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $logDir 'manifest.json')
 }

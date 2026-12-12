@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "2",
+  "files": {
+    "src/Pilandok.Execution/ContractFixture.cs": {
+      "language": "csharp",
+      "source": "public sealed class ContractFixture { public bool Allow(int x) { return x > 0; } }",
+      "mutants": [
+        {
+          "id": "1",
+          "mutator": "comparison",
+          "status": "Killed",
+          "line": 1,
+          "column": 1,
+          "description": "comparison mutation",
+          "replacement": "x < 0"
+        },
+        {
+          "id": "2",
+          "mutator": "boolean",
+          "status": "Killed",
+          "line": 1,
+          "column": 1,
+          "description": "boolean mutation",
+          "replacement": "false"
+        },
+        {
+          "id": "3",
+          "mutator": "boolean",
+          "status": "Survived",
+          "line": 1,
+          "column": 1,
+          "description": "boolean mutation",
+          "replacement": "true"
+        },
+        {
+          "id": "4",
+          "mutator": "statement",
+          "status": "Timeout",
+          "line": 1,
+          "column": 1,
+          "description": "statement mutation",
+          "replacement": ";"
+        }
+      ]
+    },
+    "src/Pilandok.Execution/GuardFixture.cs": {
+      "language": "csharp",
+      "source": "public sealed class GuardFixture { public void Guard(string s) { if (string.IsNullOrWhiteSpace(s)) throw new ArgumentNullException(nameof(s)); } }",
+      "mutants": [
+        {
+          "id": "1",
+          "mutator": "boolean",
+          "status": "Killed",
+          "line": 1,
+          "column": 1,
+          "description": "boolean mutation",
+          "replacement": "true"
+        },
+        {
+          "id": "2",
+          "mutator": "boolean",
+          "status": "Killed",
+          "line": 1,
+          "column": 1,
+          "description": "boolean mutation",
+          "replacement": "false"
+        }
+      ]
+    }
+  }
+}

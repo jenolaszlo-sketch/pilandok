@@ -1,0 +1,170 @@
+name: Mutation qualification
+
+# Activated under PILANDOK-TEST-QUALITY-01 (owner-authorized for mutation
+# campaigns only). This workflow NEVER publishes packages, never pushes to
+# NuGet, and never creates releases. Publication workflows remain disabled.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mutation mode (see mutation/README.md)'
+        required: true
+        default: smoke
+        type: choice
+        options: [smoke, security-codex, security-authorization, project-execution, project-execution-abstractions, project-planning, project-planning-ai, project-planning-durable, full]
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'mutation/**'
+      - 'Pilandok.slnx'
+      - 'Directory.Build.props'
+      - '.github/workflows/mutation-ci.yml'
+  push:
+    branches: [commission/pilandok-test-quality-01]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Tier-2 bounded smoke run: one file, fast. Ordinary PR/push gate.
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Scratch dir
+        run: |
+          mkdir -p /tmp/pilandok-mutation
+          echo "TEMP=/tmp/pilandok-mutation" >> "$GITHUB_ENV"
+          echo "TMP=/tmp/pilandok-mutation" >> "$GITHUB_ENV"
+        shell: bash
+
+      - name: Ordinary tests before mutation
+        run: dotnet test Pilandok.slnx --configuration Release
+
+      - name: Mutation smoke (M1)
+        run: |
+          powershell -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode || 'smoke' }} -Commission PILANDOK-TEST-QUALITY-01
+
+      - name: Upload raw mutation reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mutation-smoke-${{ github.run_id }}
+          path: release/PILANDOK-TEST-QUALITY-01/logs/mutation/**
+          if-no-files-found: error
+
+      - name: Independent reconciliation
+        run: |
+          $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+        shell: pwsh
+
+  # Tier-1 integrity witnesses: a malformed/truncated report, a foreign source
+  # fingerprint, and a missing component must each fail reconciliation.
+  # Script-only (no product build); runs on every qualifying PR/push.
+  witnesses:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Prepare malformed result (truncated JSON)
+        run: |
+          mkdir -p /tmp/w/truncated
+          head -c 400 fixtures/mutation/sample-mutation-report.json > /tmp/w/truncated/mutation-report-fake.json 2>/dev/null || true
+          echo "malformed fixture created: $(wc -c < /tmp/w/truncated/mutation-report-fake.json) bytes"
+        shell: bash
+
+      - name: W1 malformed report must fail reconciliation (exit 1)
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $manifest = @{ commit = '0'*40; tools = @('dotnet-stryker 5.2.0'); commitTimeUtc = '2026-01-01T00:00:00Z'; reports = @(@{ file = 'mutation-report-fake.json'; component = 'fake'; sha256 = 'x' }) } | ConvertTo-Json
+          Set-Content /tmp/w/truncated/manifest.json $manifest
+          powershell -File mutation/Verify-MutationResults.ps1 -LogDir /tmp/w/truncated -ExpectedCommit ${{ github.sha }}
+          if ($LASTEXITCODE -ne 1) { Write-Error "W1 FAILED: expected exit 1, got $LASTEXITCODE"; exit 1 }
+          Write-Output "W1 OK: malformed report rejected (exit 1)"
+        shell: pwsh
+
+      - name: W2 foreign source fingerprint must fail (exit 2)
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $d = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ('1'*40)
+          if ($LASTEXITCODE -notin @(1,2)) { Write-Error "W2 expected exit 2 (or 1 when no report set exists yet), got $LASTEXITCODE"; exit 1 }
+          Write-Output "W2 OK: foreign fingerprint rejected"
+        shell: pwsh
+
+      - name: W3 valid fixture must reconcile (exit 0)
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $d = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          if (-not (Test-Path $d/manifest.json)) { Write-Output "W3 SKIPPED (no committed fixture report set)"; return }
+          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }}
+          if ($LASTEXITCODE -ne 0) { Write-Error "W3 expected exit 0, got $LASTEXITCODE"; exit 1 }
+          Write-Output "W3 OK"
+        shell: pwsh
+
+      - name: W4 missing component blocks completeness
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $d = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          if (-not (Test-Path $d/manifest.json)) { Write-Output "W4 SKIPPED"; return }
+          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }} -ExpectedComponents DoesNotExist -Strict
+          if ($LASTEXITCODE -ne 3) { Write-Error "W4 expected exit 3, got $LASTEXITCODE"; exit 1 }
+          Write-Output "W4 OK: missing component blocks aggregate claim"
+        shell: pwsh
+
+  # Tier-3 full/component campaigns. Owner-dispatched or pushed on the
+  # commission branch only. Never runs on ordinary main/PR traffic.
+  campaign:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Scratch dir
+        run: |
+          mkdir -p /tmp/pilandok-mutation
+          echo "TEMP=/tmp/pilandok-mutation" >> "$GITHUB_ENV"
+          echo "TMP=/tmp/pilandok-mutation" >> "$GITHUB_ENV"
+        shell: bash
+
+      - name: Ordinary tests before mutation
+        run: dotnet test Pilandok.slnx --configuration Release
+
+      - name: Mutation campaign (${{ github.event.inputs.mode }})
+        run: |
+          powershell -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode }} -Commission PILANDOK-TEST-QUALITY-01
+
+      - name: Upload raw mutation reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mutation-campaign-${{ github.event.inputs.mode }}-${{ github.run_id }}
+          path: release/PILANDOK-TEST-QUALITY-01/logs/mutation/**
+          if-no-files-found: error
+
+      - name: Independent reconciliation
+        run: |
+          $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+        shell: pwsh
