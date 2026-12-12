@@ -1,0 +1,27 @@
+/root/nuget-pub-wsl-cache/microsoft.build.tasks.git/10.0.401/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/root/consumers-pub/net100'. [/root/consumers-pub/net100/Consumer.csproj]
+/root/nuget-pub-wsl-cache/microsoft.sourcelink.common/10.0.401/build/Microsoft.SourceLink.Common.targets(56,5): warning : Source control information is not available - the generated source link is empty. [/root/consumers-pub/net100/Consumer.csproj]
+PASS version-Pilandok.Execution.Abstractions
+PASS version-Pilandok.Execution
+PASS version-Pilandok.Execution.Codex
+PASS version-Pilandok.Execution.Authorization
+PASS version-Pilandok.Planning
+PASS version-Pilandok.Planning.Durable
+PASS version-Pilandok.Planning.AI
+PASS planning-type-usable
+PASS durable-assembly-loads
+PASS ai-assembly-loads
+PASS executable-identity-bound
+PASS workspace-identity-bound
+PASS turn-succeeds
+PASS prompt-not-in-argv
+PASS stdin-sentinel-present
+PASS prompt-over-stdin
+PASS environment-is-allowlist
+PASS canary-excluded
+PASS platform-path-present
+PASS malformed-json-is-malformed
+PASS wrong-type-is-malformed
+PASS attachment-encoding-version-v2
+PASS attachment-resolves-with-binding
+PASS attachment-refused-for-other-delegation
+consumer-failures=0
