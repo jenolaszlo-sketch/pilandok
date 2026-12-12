@@ -83,13 +83,13 @@ jobs:
         run: |
           version="${{ steps.release.outputs.version }}"
           expected=(
-            "pilandok.execution.abstractions.$version.nupkg"
-            "pilandok.execution.$version.nupkg"
-            "pilandok.execution.codex.$version.nupkg"
-            "pilandok.execution.authorization.$version.nupkg"
-            "pilandok.planning.$version.nupkg"
-            "pilandok.planning.ai.$version.nupkg"
-            "pilandok.planning.durable.$version.nupkg"
+            "Pilandok.Execution.Abstractions.$version.nupkg"
+            "Pilandok.Execution.$version.nupkg"
+            "Pilandok.Execution.Codex.$version.nupkg"
+            "Pilandok.Execution.Authorization.$version.nupkg"
+            "Pilandok.Planning.$version.nupkg"
+            "Pilandok.Planning.AI.$version.nupkg"
+            "Pilandok.Planning.Durable.$version.nupkg"
           )
           for f in "${expected[@]}"; do
             if [ ! -f "./artifacts/$f" ]; then echo "MISSING artifact $f"; exit 1; fi
