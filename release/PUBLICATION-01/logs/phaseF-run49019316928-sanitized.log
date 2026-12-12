@@ -1,0 +1,239 @@
+publish	Set up job	n++2026-12-12T19:58:05.2909263Z Current runner version: '2.338.2'
+publish	Set up job	2026-12-12T19:58:05.2936470Z ##[group]Runner Image Provisioner
+publish	Set up job	2026-12-12T19:58:05.2937454Z Hosted Compute Agent
+publish	Set up job	2026-12-12T19:58:05.2938121Z Version: 20261111.635
+publish	Set up job	2026-12-12T19:58:05.2938750Z Commit: ***REDACTED***
+publish	Set up job	2026-12-12T19:58:05.2939757Z Build Date: 2026-11-11T01:49:01Z
+publish	Set up job	2026-12-12T19:58:05.2940499Z Worker ID: {a578d5ff-58c3-498f-86a6-7106a09310a5}
+publish	Set up job	2026-12-12T19:58:05.2941267Z Region: eastus
+publish	Set up job	2026-12-12T19:58:05.2941820Z Cloud: Azure
+publish	Set up job	2026-12-12T19:58:05.2942423Z ##[endgroup]
+publish	Set up job	2026-12-12T19:58:05.2943918Z ##[group]Operating System
+publish	Set up job	2026-12-12T19:58:05.2944609Z Ubuntu
+publish	Set up job	2026-12-12T19:58:05.2945674Z 26.04.1
+publish	Set up job	2026-12-12T19:58:05.2946202Z LTS
+publish	Set up job	2026-12-12T19:58:05.2946792Z ##[endgroup]
+publish	Set up job	2026-12-12T19:58:05.2947361Z ##[group]Runner Image
+publish	Set up job	2026-12-12T19:58:05.2948011Z Image: ubuntu-26.04
+publish	Set up job	2026-12-12T19:58:05.2948659Z Version: 20261129.15.1
+publish	Set up job	2026-12-12T19:58:05.2950217Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+publish	Set up job	2026-12-12T19:58:05.2952269Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+publish	Set up job	2026-12-12T19:58:05.2953436Z ##[endgroup]
+publish	Set up job	2026-12-12T19:58:05.2954552Z ##[group]GITHUB_TOKEN ***REDACTED***
+publish	Set up job	2026-12-12T19:58:05.2956874Z Contents: read
+publish	Set up job	2026-12-12T19:58:05.2957511Z Metadata: read
+publish	Set up job	2026-12-12T19:58:05.2958178Z ##[endgroup]
+publish	Set up job	2026-12-12T19:58:05.2960832Z Secret ***REDACTED***
+publish	Set up job	2026-12-12T19:58:05.2961950Z Cache mode: write
+publish	Set up job	2026-12-12T19:58:05.2963117Z Prepare workflow directory
+publish	Set up job	2026-12-12T19:58:05.3308505Z Prepare all required actions
+publish	Set up job	2026-12-12T19:58:05.3381602Z Getting action download info
+publish	Set up job	2026-12-12T19:58:05.6007227Z Download action repository 'actions/checkout@v6' (SHA:***REDACTED***)
+publish	Set up job	2026-12-12T19:58:05.7146483Z Download action repository 'actions/setup-dotnet@v5' (SHA:***REDACTED***)
+publish	Set up job	2026-12-12T19:58:05.8733341Z Download action repository 'NuGet/login@v1' (SHA:***REDACTED***)
+publish	Set up job	2026-12-12T19:58:06.0978614Z Complete job name: publish
+publish	Checkout	n++2026-12-12T19:58:06.2031567Z ##[group]Run actions/checkout@v6
+publish	Checkout	2026-12-12T19:58:06.2032491Z with:
+publish	Checkout	2026-12-12T19:58:06.2033077Z   repository: ***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T19:58:06.2037319Z   token ***REDACTED***
+publish	Checkout	2026-12-12T19:58:06.2037772Z   ssh-strict: true
+publish	Checkout	2026-12-12T19:58:06.2038217Z   ssh-user: git
+publish	Checkout	2026-12-12T19:58:06.2038673Z   persist-credentials: true
+publish	Checkout	2026-12-12T19:58:06.2039387Z   clean: true
+publish	Checkout	2026-12-12T19:58:06.2039851Z   sparse-checkout-cone-mode: true
+publish	Checkout	2026-12-12T19:58:06.2040379Z   fetch-depth: 1
+publish	Checkout	2026-12-12T19:58:06.2040819Z   fetch-tags: false
+publish	Checkout	2026-12-12T19:58:06.2041269Z   show-progress: true
+publish	Checkout	2026-12-12T19:58:06.2041736Z   lfs: false
+publish	Checkout	2026-12-12T19:58:06.2042155Z   submodules: false
+publish	Checkout	2026-12-12T19:58:06.2042609Z   set-safe-directory: true
+publish	Checkout	2026-12-12T19:58:06.2043124Z   allow-unsafe-pr-checkout: false
+publish	Checkout	2026-12-12T19:58:06.2043956Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:06.5079520Z Syncing repository: ***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T19:58:06.5081636Z ##[group]Getting Git version info
+publish	Checkout	2026-12-12T19:58:06.5082684Z Working directory is '/home/runner/work/pilandok/pilandok'
+publish	Checkout	2026-12-12T19:58:06.5084249Z [command]/usr/bin/git version
+publish	Checkout	2026-12-12T19:58:06.5115925Z git version 2.56.1
+publish	Checkout	2026-12-12T19:58:06.5143762Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:06.5160460Z Temporarily overriding HOME='/home/runner/work/_temp/8ee2d13e-af0a-492e-a41a-0dfc873486c0' before making global git config changes
+publish	Checkout	2026-12-12T19:58:06.5163103Z Adding repository directory to the temporary git global config as a safe directory
+publish	Checkout	2026-12-12T19:58:06.5166406Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pilandok/pilandok
+publish	Checkout	2026-12-12T19:58:06.5242811Z Deleting the contents of '/home/runner/work/pilandok/pilandok'
+publish	Checkout	2026-12-12T19:58:06.5250412Z ##[group]Determining repository object format
+publish	Checkout	2026-12-12T19:58:06.5260507Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:06.5261375Z ##[group]Initializing the repository
+publish	Checkout	2026-12-12T19:58:06.5262192Z [command]/usr/bin/git init /home/runner/work/pilandok/pilandok
+publish	Checkout	2026-12-12T19:58:06.5375078Z hint: Using 'master' as the name for the initial branch. This default branch name
+publish	Checkout	2026-12-12T19:58:06.5376620Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+publish	Checkout	2026-12-12T19:58:06.5377679Z hint: to use in all of your new repositories, which will suppress this warning,
+publish	Checkout	2026-12-12T19:58:06.5378567Z hint: call:
+publish	Checkout	2026-12-12T19:58:06.5379806Z hint:
+publish	Checkout	2026-12-12T19:58:06.5380689Z hint: 	git config --global init.defaultBranch <name>
+publish	Checkout	2026-12-12T19:58:06.5381495Z hint:
+publish	Checkout	2026-12-12T19:58:06.5382230Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+publish	Checkout	2026-12-12T19:58:06.5383250Z hint: 'development'. The just-created branch can be renamed via this command:
+publish	Checkout	2026-12-12T19:58:06.5384597Z hint:
+publish	Checkout	2026-12-12T19:58:06.5385772Z hint: 	git branch -m <name>
+publish	Checkout	2026-12-12T19:58:06.5386914Z hint:
+publish	Checkout	2026-12-12T19:58:06.5388523Z hint: Disable this message with "git config set advice.defaultBranchName false"
+publish	Checkout	2026-12-12T19:58:06.5390683Z Initialized empty Git repository in /home/runner/work/pilandok/pilandok/.git/
+publish	Checkout	2026-12-12T19:58:06.5405010Z [command]/usr/bin/git remote add origin https://github.com/***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T19:58:06.5467454Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:06.5468318Z ##[group]Disabling automatic garbage collection
+publish	Checkout	2026-12-12T19:58:06.5473136Z [command]/usr/bin/git config --local gc.auto 0
+publish	Checkout	2026-12-12T19:58:06.5540593Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:06.5542191Z ##[group]Setting up auth
+publish	Checkout	2026-12-12T19:58:06.5543140Z Removing SSH command configuration
+publish	Checkout	2026-12-12T19:58:06.5544455Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish	Checkout	2026-12-12T19:58:06.5564920Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish	Checkout	2026-12-12T19:58:06.6118440Z Removing HTTP extra header
+publish	Checkout	2026-12-12T19:58:06.6125681Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish	Checkout	2026-12-12T19:58:06.6161330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish	Checkout	2026-12-12T19:58:06.6440292Z Removing includeIf entries pointing to credentials config files
+publish	Checkout	2026-12-12T19:58:06.6447096Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish	Checkout	2026-12-12T19:58:06.6484732Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish	Checkout	2026-12-12T19:58:06.6777381Z [command]/usr/bin/git config --file /home/runner/work/_temp/***REDACTED***.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+publish	Checkout	2026-12-12T19:58:06.6820479Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pilandok/pilandok/.git.path /home/runner/work/_temp/***REDACTED***.config
+publish	Checkout	2026-12-12T19:58:06.6855189Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path /home/runner/work/_temp/***REDACTED***.config
+publish	Checkout	2026-12-12T19:58:06.6900745Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/***REDACTED***.config
+publish	Checkout	2026-12-12T19:58:06.6934976Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/***REDACTED***.config
+publish	Checkout	2026-12-12T19:58:06.6965033Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:06.6966426Z ##[group]Fetching the repository
+publish	Checkout	2026-12-12T19:58:06.6975736Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/tags/v0.1.0-preview.7:refs/tags/v0.1.0-preview.7
+publish	Checkout	2026-12-12T19:58:07.1401340Z From https://github.com/***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T19:58:07.1403135Z  * [new tag]         v0.1.0-preview.7 -> v0.1.0-preview.7
+publish	Checkout	2026-12-12T19:58:07.1411826Z [command]/usr/bin/git tag --list v0.1.0-preview.7
+publish	Checkout	2026-12-12T19:58:07.1443026Z v0.1.0-preview.7
+publish	Checkout	2026-12-12T19:58:07.1452900Z [command]/usr/bin/git rev-parse refs/tags/v0.1.0-preview.7^{commit}
+publish	Checkout	2026-12-12T19:58:07.1479601Z ***REDACTED***
+publish	Checkout	2026-12-12T19:58:07.1485341Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:07.1486996Z ##[group]Determining the checkout info
+publish	Checkout	2026-12-12T19:58:07.1488369Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:07.1492188Z [command]/usr/bin/git sparse-checkout disable
+publish	Checkout	2026-12-12T19:58:07.1549556Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+publish	Checkout	2026-12-12T19:58:07.1580838Z ##[group]Checking out the ref
+publish	Checkout	2026-12-12T19:58:07.1584546Z [command]/usr/bin/git checkout --progress --force refs/tags/v0.1.0-preview.7
+publish	Checkout	2026-12-12T19:58:07.2747256Z Note: switching to 'refs/tags/v0.1.0-preview.7'.
+publish	Checkout	2026-12-12T19:58:07.2748695Z 
+publish	Checkout	2026-12-12T19:58:07.2750079Z You are in 'detached HEAD' state. You can look around, make experimental
+publish	Checkout	2026-12-12T19:58:07.2752018Z changes and commit them, and you can discard any commits you make in this
+publish	Checkout	2026-12-12T19:58:07.2753793Z state without impacting any branches by switching back to a branch.
+publish	Checkout	2026-12-12T19:58:07.2754686Z 
+publish	Checkout	2026-12-12T19:58:07.2755542Z If you want to create a new branch to retain commits you create, you may
+publish	Checkout	2026-12-12T19:58:07.2757331Z do so (now or later) by using -c with the switch command. Example:
+publish	Checkout	2026-12-12T19:58:07.2758299Z 
+publish	Checkout	2026-12-12T19:58:07.2758970Z   git switch -c <new-branch-name>
+publish	Checkout	2026-12-12T19:58:07.2759906Z 
+publish	Checkout	2026-12-12T19:58:07.2760566Z Or undo this operation with:
+publish	Checkout	2026-12-12T19:58:07.2761217Z 
+publish	Checkout	2026-12-12T19:58:07.2761807Z   git switch -
+publish	Checkout	2026-12-12T19:58:07.2762321Z 
+publish	Checkout	2026-12-12T19:58:07.2763329Z Turn off this advice by setting config variable advice.detachedHead to false
+publish	Checkout	2026-12-12T19:58:07.2764540Z 
+publish	Checkout	2026-12-12T19:58:07.2767169Z HEAD is now at 716ddd3 Fix integrity-step expected filenames to emitted PascalCase (Linux case-sensitive check); owner-authorized minimal fix for the single retry dispatch (D-PUB131); no other change
+publish	Checkout	2026-12-12T19:58:07.2773572Z ##[endgroup]
+publish	Checkout	2026-12-12T19:58:07.2828548Z [command]/usr/bin/git log -1 --format=%H
+publish	Checkout	2026-12-12T19:58:07.2857493Z ***REDACTED***
+publish	Setup .NET	n++2026-12-12T19:58:07.3338424Z ##[group]Run actions/setup-dotnet@v5
+publish	Setup .NET	2026-12-12T19:58:07.3340195Z with:
+publish	Setup .NET	2026-12-12T19:58:07.3341161Z   dotnet-version: 8.0.x
+publish	Setup .NET	10.0.x
+publish	Setup .NET	
+publish	Setup .NET	2026-12-12T19:58:07.3342379Z   cache: false
+publish	Setup .NET	2026-12-12T19:58:07.3343341Z ##[endgroup]
+publish	Setup .NET	2026-12-12T19:58:07.4907995Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+publish	Setup .NET	2026-12-12T19:58:07.7511649Z dotnet-install: Attempting to download using aka.ms link https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T19:58:07.9267126Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz size is 36689690 bytes.
+publish	Setup .NET	2026-12-12T19:58:07.9269893Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T19:58:08.3840762Z dotnet-install: Downloaded file size is 36689690 bytes.
+publish	Setup .NET	2026-12-12T19:58:08.3842439Z dotnet-install: The remote and local file sizes are equal.
+publish	Setup .NET	2026-12-12T19:58:08.4148251Z dotnet-install: Installed version is 10.0.16
+publish	Setup .NET	2026-12-12T19:58:08.4247435Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+publish	Setup .NET	2026-12-12T19:58:08.4249278Z dotnet-install: Note that the script does not resolve dependencies during installation.
+publish	Setup .NET	2026-12-12T19:58:08.4251056Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+publish	Setup .NET	2026-12-12T19:58:08.4252491Z dotnet-install: Installation finished successfully.
+publish	Setup .NET	2026-12-12T19:58:08.4277677Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --channel 8.0
+publish	Setup .NET	2026-12-12T19:58:08.6437573Z dotnet-install: .NET Core SDK with version '8.0.428' is already installed.
+publish	Setup .NET	2026-12-12T19:58:08.6458549Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+publish	Setup .NET	2026-12-12T19:58:08.8620160Z dotnet-install: .NET Core Runtime with version '10.0.16' is already installed.
+publish	Setup .NET	2026-12-12T19:58:08.8630989Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --channel 10.0
+publish	Setup .NET	2026-12-12T19:58:09.0846155Z dotnet-install: Attempting to download using aka.ms link https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T19:58:10.0070330Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz size is 243163691 bytes.
+publish	Setup .NET	2026-12-12T19:58:10.0077520Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T19:58:13.1275635Z dotnet-install: Downloaded file size is 243163691 bytes.
+publish	Setup .NET	2026-12-12T19:58:13.1276325Z dotnet-install: The remote and local file sizes are equal.
+publish	Setup .NET	2026-12-12T19:58:13.3804012Z dotnet-install: Installed version is 10.0.405
+publish	Setup .NET	2026-12-12T19:58:13.3904610Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+publish	Setup .NET	2026-12-12T19:58:13.3906671Z dotnet-install: Note that the script does not resolve dependencies during installation.
+publish	Setup .NET	2026-12-12T19:58:13.3908596Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+publish	Setup .NET	2026-12-12T19:58:13.3910900Z dotnet-install: Installation finished successfully.
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	n++2026-12-12T19:58:13.4185868Z ##[group]Run version=$(dotnet msbuild src/Pilandok.Execution/Pilandok.Execution.csproj -getProperty:Version -nologo)
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4186891Z ^[[36;1mversion=$(dotnet msbuild src/Pilandok.Execution/Pilandok.Execution.csproj -getProperty:Version -nologo)^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4187511Z ^[[36;1mif [ "$GITHUB_REF_TYPE" = "tag" ]; then^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4187830Z ^[[36;1m  version="${GITHUB_REF_NAME#v}"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4188132Z ^[[36;1mfi^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4188417Z ^[[36;1mversion=$(echo "$version" | tr '[:upper:]' '[:lower:]')^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4188835Z ^[[36;1mecho "version=$version" >> "$GITHUB_OUTPUT"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4189442Z ^[[36;1mmissing=0^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4189661Z ^[[36;1mfor id in \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4189911Z ^[[36;1m  pilandok.execution.abstractions \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4190224Z ^[[36;1m  pilandok.execution \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4190493Z ^[[36;1m  pilandok.execution.codex \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4190798Z ^[[36;1m  pilandok.execution.authorization \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4191160Z ^[[36;1m  pilandok.planning \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4191419Z ^[[36;1m  pilandok.planning.ai \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4191693Z ^[[36;1m  pilandok.planning.durable; do^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4192276Z ^[[36;1m  code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://api.nuget.org/v3-flatcontainer/$id/$version/$id.nuspec")^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4192864Z ^[[36;1m  echo "$id @ $version -> HTTP $code"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4193183Z ^[[36;1m  if [ "$code" != "200" ]; then missing=1; fi^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4193468Z ^[[36;1mdone^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4193707Z ^[[36;1mecho "missing=$missing" >> "$GITHUB_OUTPUT"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4194201Z ^[[36;1mif [ "$missing" = "0" ]; then echo "Version $version is already fully published; nothing to do."; fi^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4234896Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4235274Z env:
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4235493Z   DOTNET_ROOT: /usr/share/dotnet
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:13.4235988Z ##[endgroup]
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:18.8626986Z pilandok.execution.abstractions @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:18.9154845Z pilandok.execution @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:18.9658541Z pilandok.execution.codex @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:19.0192407Z pilandok.execution.authorization @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:19.0768364Z pilandok.planning @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:19.1269543Z pilandok.planning.ai @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:19.1730755Z pilandok.planning.durable @ 0.1.0-preview.7 -> HTTP 200
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T19:58:19.1732023Z Version 0.1.0-preview.7 is already fully published; nothing to do.
+publish	Post Setup .NET	n++2026-12-12T19:58:19.1905267Z Post job cleanup.
+publish	Post Checkout	n++2026-12-12T19:58:19.3416218Z Post job cleanup.
+publish	Post Checkout	2026-12-12T19:58:19.4345000Z [command]/usr/bin/git version
+publish	Post Checkout	2026-12-12T19:58:19.4390571Z git version 2.56.1
+publish	Post Checkout	2026-12-12T19:58:19.4435337Z Temporarily overriding HOME='/home/runner/work/_temp/24e6e3ec-8eed-402b-abac-985ab17068ba' before making global git config changes
+publish	Post Checkout	2026-12-12T19:58:19.4442200Z Adding repository directory to the temporary git global config as a safe directory
+publish	Post Checkout	2026-12-12T19:58:19.4443501Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pilandok/pilandok
+publish	Post Checkout	2026-12-12T19:58:19.4481822Z Removing SSH command configuration
+publish	Post Checkout	2026-12-12T19:58:19.4489823Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish	Post Checkout	2026-12-12T19:58:19.4534140Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish	Post Checkout	2026-12-12T19:58:19.4885572Z Removing HTTP extra header
+publish	Post Checkout	2026-12-12T19:58:19.4888532Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish	Post Checkout	2026-12-12T19:58:19.4945322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish	Post Checkout	2026-12-12T19:58:19.5276823Z Removing includeIf entries pointing to credentials config files
+publish	Post Checkout	2026-12-12T19:58:19.5286494Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish	Post Checkout	2026-12-12T19:58:19.5316090Z includeif.gitdir:/home/runner/work/pilandok/pilandok/.git.path
+publish	Post Checkout	2026-12-12T19:58:19.5317162Z includeif.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T19:58:19.5318132Z includeif.gitdir:/github/workspace/.git.path
+publish	Post Checkout	2026-12-12T19:58:19.5319263Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T19:58:19.5329519Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pilandok/pilandok/.git.path
+publish	Post Checkout	2026-12-12T19:58:19.5355101Z /home/runner/work/_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5367285Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pilandok/pilandok/.git.path /home/runner/work/_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5407250Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T19:58:19.5432736Z /home/runner/work/_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5443848Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path /home/runner/work/_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5478655Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+publish	Post Checkout	2026-12-12T19:58:19.5502840Z /github/runner_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5512430Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5546800Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T19:58:19.5572743Z /github/runner_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5581358Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/***REDACTED***.config
+publish	Post Checkout	2026-12-12T19:58:19.5615911Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish	Post Checkout	2026-12-12T19:58:19.5905990Z Removing credentials config '/home/runner/work/_temp/***REDACTED***.config'
+publish	Complete job	n++2026-12-12T19:58:19.6097178Z Cleaning up orphan processes
+publish	Complete job	2026-12-12T19:58:19.6568413Z Terminate orphan process: pid (3066) (MSBuild)
+

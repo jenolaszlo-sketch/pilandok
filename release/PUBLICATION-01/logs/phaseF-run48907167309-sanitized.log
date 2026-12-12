@@ -1,0 +1,328 @@
+publish	Set up job	n++2026-12-12T00:37:58.5998649Z Current runner version: '2.338.2'
+publish	Set up job	2026-12-12T00:37:58.6024901Z ##[group]Runner Image Provisioner
+publish	Set up job	2026-12-12T00:37:58.6025762Z Hosted Compute Agent
+publish	Set up job	2026-12-12T00:37:58.6026419Z Version: 20261111.635
+publish	Set up job	2026-12-12T00:37:58.6026999Z Commit: ***REDACTED-40***
+publish	Set up job	2026-12-12T00:37:58.6027692Z Build Date: 2026-11-11T01:49:01Z
+publish	Set up job	2026-12-12T00:37:58.6028329Z Worker ID: {6f557fc6-29b2-42c5-b67a-411c13c527e3}
+publish	Set up job	2026-12-12T00:37:58.6029247Z Region: westus
+publish	Set up job	2026-12-12T00:37:58.6029983Z Cloud: Azure
+publish	Set up job	2026-12-12T00:37:58.6030502Z ##[endgroup]
+publish	Set up job	2026-12-12T00:37:58.6032061Z ##[group]Operating System
+publish	Set up job	2026-12-12T00:37:58.6032670Z Ubuntu
+publish	Set up job	2026-12-12T00:37:58.6033159Z 26.04.1
+publish	Set up job	2026-12-12T00:37:58.6033681Z LTS
+publish	Set up job	2026-12-12T00:37:58.6034152Z ##[endgroup]
+publish	Set up job	2026-12-12T00:37:58.6034698Z ##[group]Runner Image
+publish	Set up job	2026-12-12T00:37:58.6035277Z Image: ubuntu-26.04
+publish	Set up job	2026-12-12T00:37:58.6035801Z Version: 20261129.15.1
+publish	Set up job	2026-12-12T00:37:58.6037203Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+publish	Set up job	2026-12-12T00:37:58.6038838Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+publish	Set up job	2026-12-12T00:37:58.6039969Z ##[endgroup]
+publish	Set up job	2026-12-12T00:37:58.6041055Z ##[group]GITHUB_TOKEN ***REDACTED***
+publish	Set up job	2026-12-12T00:37:58.6043091Z Contents: read
+publish	Set up job	2026-12-12T00:37:58.6043665Z Metadata: read
+publish	Set up job	2026-12-12T00:37:58.6044235Z ##[endgroup]
+publish	Set up job	2026-12-12T00:37:58.6046759Z Secret source: Actions
+publish	Set up job	2026-12-12T00:37:58.6047743Z Cache mode: write
+publish	Set up job	2026-12-12T00:37:58.6048554Z Prepare workflow directory
+publish	Set up job	2026-12-12T00:37:58.6399591Z Prepare all required actions
+publish	Set up job	2026-12-12T00:37:58.6471818Z Getting action download info
+publish	Set up job	2026-12-12T00:37:59.0998439Z Download action repository 'actions/checkout@v6' (SHA:***REDACTED-40***)
+publish	Set up job	2026-12-12T00:37:59.2616130Z Download action repository 'actions/setup-dotnet@v5' (SHA:***REDACTED-40***)
+publish	Set up job	2026-12-12T00:37:59.5909206Z Download action repository 'NuGet/login@v1' (SHA:***REDACTED-40***)
+publish	Set up job	2026-12-12T00:38:00.0205074Z Complete job name: publish
+publish	Checkout	n++2026-12-12T00:38:00.1221732Z ##[group]Run actions/checkout@v6
+publish	Checkout	2026-12-12T00:38:00.1223245Z with:
+publish	Checkout	2026-12-12T00:38:00.1223974Z   repository: ***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T00:38:00.1228192Z   token ***REDACTED***
+publish	Checkout	2026-12-12T00:38:00.1228676Z   ssh-strict: true
+publish	Checkout	2026-12-12T00:38:00.1229507Z   ssh-user: git
+publish	Checkout	2026-12-12T00:38:00.1230028Z   persist-credentials: true
+publish	Checkout	2026-12-12T00:38:00.1230583Z   clean: true
+publish	Checkout	2026-12-12T00:38:00.1231099Z   sparse-checkout-cone-mode: true
+publish	Checkout	2026-12-12T00:38:00.1231690Z   fetch-depth: 1
+publish	Checkout	2026-12-12T00:38:00.1232181Z   fetch-tags: false
+publish	Checkout	2026-12-12T00:38:00.1232677Z   show-progress: true
+publish	Checkout	2026-12-12T00:38:00.1233179Z   lfs: false
+publish	Checkout	2026-12-12T00:38:00.1233653Z   submodules: false
+publish	Checkout	2026-12-12T00:38:00.1234192Z   set-safe-directory: true
+publish	Checkout	2026-12-12T00:38:00.1234773Z   allow-unsafe-pr-checkout: false
+publish	Checkout	2026-12-12T00:38:00.1235718Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:00.4192652Z Syncing repository: ***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T00:38:00.4195035Z ##[group]Getting Git version info
+publish	Checkout	2026-12-12T00:38:00.4196015Z Working directory is '/home/runner/work/pilandok/pilandok'
+publish	Checkout	2026-12-12T00:38:00.4197315Z [command]/usr/bin/git version
+publish	Checkout	2026-12-12T00:38:00.4200328Z git version 2.56.1
+publish	Checkout	2026-12-12T00:38:00.4241918Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:00.4251435Z Temporarily overriding HOME='/home/runner/work/_temp/4f125662-b692-4e9c-9b28-41da233e75c9' before making global git config changes
+publish	Checkout	2026-12-12T00:38:00.4254615Z Adding repository directory to the temporary git global config as a safe directory
+publish	Checkout	2026-12-12T00:38:00.4257016Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pilandok/pilandok
+publish	Checkout	2026-12-12T00:38:00.4320666Z Deleting the contents of '/home/runner/work/pilandok/pilandok'
+publish	Checkout	2026-12-12T00:38:00.4340763Z ##[group]Determining repository object format
+publish	Checkout	2026-12-12T00:38:00.4342762Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:00.4344252Z ##[group]Initializing the repository
+publish	Checkout	2026-12-12T00:38:00.4345371Z [command]/usr/bin/git init /home/runner/work/pilandok/pilandok
+publish	Checkout	2026-12-12T00:38:00.4446345Z hint: Using 'master' as the name for the initial branch. This default branch name
+publish	Checkout	2026-12-12T00:38:00.4447506Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+publish	Checkout	2026-12-12T00:38:00.4448399Z hint: to use in all of your new repositories, which will suppress this warning,
+publish	Checkout	2026-12-12T00:38:00.4449368Z hint: call:
+publish	Checkout	2026-12-12T00:38:00.4449777Z hint:
+publish	Checkout	2026-12-12T00:38:00.4450294Z hint: 	git config --global init.defaultBranch <name>
+publish	Checkout	2026-12-12T00:38:00.4450893Z hint:
+publish	Checkout	2026-12-12T00:38:00.4451435Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+publish	Checkout	2026-12-12T00:38:00.4452292Z hint: 'development'. The just-created branch can be renamed via this command:
+publish	Checkout	2026-12-12T00:38:00.4453021Z hint:
+publish	Checkout	2026-12-12T00:38:00.4453418Z hint: 	git branch -m <name>
+publish	Checkout	2026-12-12T00:38:00.4453863Z hint:
+publish	Checkout	2026-12-12T00:38:00.4454450Z hint: Disable this message with "git config set advice.defaultBranchName false"
+publish	Checkout	2026-12-12T00:38:00.4461681Z Initialized empty Git repository in /home/runner/work/pilandok/pilandok/.git/
+publish	Checkout	2026-12-12T00:38:00.4475332Z [command]/usr/bin/git remote add origin https://github.com/***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T00:38:00.4542283Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:00.4543825Z ##[group]Disabling automatic garbage collection
+publish	Checkout	2026-12-12T00:38:00.4550139Z [command]/usr/bin/git config --local gc.auto 0
+publish	Checkout	2026-12-12T00:38:00.4579615Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:00.4581282Z ##[group]Setting up auth
+publish	Checkout	2026-12-12T00:38:00.4582209Z Removing SSH command configuration
+publish	Checkout	2026-12-12T00:38:00.4590703Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish	Checkout	2026-12-12T00:38:00.4629314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish	Checkout	2026-12-12T00:38:00.5080063Z Removing HTTP extra header
+publish	Checkout	2026-12-12T00:38:00.5089077Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish	Checkout	2026-12-12T00:38:00.5142417Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish	Checkout	2026-12-12T00:38:00.5391968Z Removing includeIf entries pointing to credentials config files
+publish	Checkout	2026-12-12T00:38:00.5398870Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish	Checkout	2026-12-12T00:38:00.5433616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish	Checkout	2026-12-12T00:38:00.5688036Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+publish	Checkout	2026-12-12T00:38:00.5735818Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pilandok/pilandok/.git.path /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Checkout	2026-12-12T00:38:00.5775519Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Checkout	2026-12-12T00:38:00.5846789Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Checkout	2026-12-12T00:38:00.5880727Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Checkout	2026-12-12T00:38:00.5909509Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:00.5910936Z ##[group]Fetching the repository
+publish	Checkout	2026-12-12T00:38:00.5920250Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +***REDACTED-40***:refs/remotes/origin/commission/pilandok-publication-01-publish
+publish	Checkout	2026-12-12T00:38:01.1396371Z From https://github.com/***laszlo-sketch/pilandok
+publish	Checkout	2026-12-12T00:38:01.1400243Z  * [new ref]         ***REDACTED-40*** -> origin/commission/pilandok-publication-01-publish
+publish	Checkout	2026-12-12T00:38:01.1408759Z [command]/usr/bin/git branch --list --remote origin/commission/pilandok-publication-01-publish
+publish	Checkout	2026-12-12T00:38:01.1432415Z   origin/commission/pilandok-publication-01-publish
+publish	Checkout	2026-12-12T00:38:01.1443353Z [command]/usr/bin/git rev-parse refs/remotes/origin/commission/pilandok-publication-01-publish
+publish	Checkout	2026-12-12T00:38:01.1464748Z ***REDACTED-40***
+publish	Checkout	2026-12-12T00:38:01.1470469Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:01.1472648Z ##[group]Determining the checkout info
+publish	Checkout	2026-12-12T00:38:01.1475048Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:01.1476536Z [command]/usr/bin/git sparse-checkout disable
+publish	Checkout	2026-12-12T00:38:01.1534630Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+publish	Checkout	2026-12-12T00:38:01.1564774Z ##[group]Checking out the ref
+publish	Checkout	2026-12-12T00:38:01.1571165Z [command]/usr/bin/git checkout --progress --force -B commission/pilandok-publication-01-publish refs/remotes/origin/commission/pilandok-publication-01-publish
+publish	Checkout	2026-12-12T00:38:01.2584088Z Switched to a new branch 'commission/pilandok-publication-01-publish'
+publish	Checkout	2026-12-12T00:38:01.2588715Z branch 'commission/pilandok-publication-01-publish' set up to track 'origin/commission/pilandok-publication-01-publish'.
+publish	Checkout	2026-12-12T00:38:01.2602575Z ##[endgroup]
+publish	Checkout	2026-12-12T00:38:01.2658652Z [command]/usr/bin/git log -1 --format=%H
+publish	Checkout	2026-12-12T00:38:01.2686220Z ***REDACTED-40***
+publish	Setup .NET	n++2026-12-12T00:38:01.3012535Z ##[group]Run actions/setup-dotnet@v5
+publish	Setup .NET	2026-12-12T00:38:01.3013623Z with:
+publish	Setup .NET	2026-12-12T00:38:01.3014354Z   dotnet-version: 8.0.x
+publish	Setup .NET	10.0.x
+publish	Setup .NET	
+publish	Setup .NET	2026-12-12T00:38:01.3015291Z   cache: false
+publish	Setup .NET	2026-12-12T00:38:01.3016019Z ##[endgroup]
+publish	Setup .NET	2026-12-12T00:38:01.4453902Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+publish	Setup .NET	2026-12-12T00:38:01.6563759Z dotnet-install: Attempting to download using aka.ms link https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T00:38:01.9589052Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz size is 36689690 bytes.
+publish	Setup .NET	2026-12-12T00:38:01.9594030Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T00:38:02.4350994Z dotnet-install: Downloaded file size is 36689690 bytes.
+publish	Setup .NET	2026-12-12T00:38:02.4354989Z dotnet-install: The remote and local file sizes are equal.
+publish	Setup .NET	2026-12-12T00:38:02.4543473Z dotnet-install: Installed version is 10.0.16
+publish	Setup .NET	2026-12-12T00:38:02.4632428Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+publish	Setup .NET	2026-12-12T00:38:02.4638446Z dotnet-install: Note that the script does not resolve dependencies during installation.
+publish	Setup .NET	2026-12-12T00:38:02.4645165Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+publish	Setup .NET	2026-12-12T00:38:02.4650997Z dotnet-install: Installation finished successfully.
+publish	Setup .NET	2026-12-12T00:38:02.4661430Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --channel 8.0
+publish	Setup .NET	2026-12-12T00:38:02.6842109Z dotnet-install: .NET Core SDK with version '8.0.428' is already installed.
+publish	Setup .NET	2026-12-12T00:38:02.6860027Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+publish	Setup .NET	2026-12-12T00:38:02.9359735Z dotnet-install: .NET Core Runtime with version '10.0.16' is already installed.
+publish	Setup .NET	2026-12-12T00:38:02.9370443Z [command]/home/runner/work/_actions/actions/setup-dotnet/v5/externals/install-dotnet.sh --skip-non-versioned-files --channel 10.0
+publish	Setup .NET	2026-12-12T00:38:03.0753409Z dotnet-install: Attempting to download using aka.ms link https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T00:38:04.2858704Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz size is 243163691 bytes.
+publish	Setup .NET	2026-12-12T00:38:04.2863898Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+publish	Setup .NET	2026-12-12T00:38:07.3133188Z dotnet-install: Downloaded file size is 243163691 bytes.
+publish	Setup .NET	2026-12-12T00:38:07.3151088Z dotnet-install: The remote and local file sizes are equal.
+publish	Setup .NET	2026-12-12T00:38:07.4513850Z dotnet-install: Installed version is 10.0.405
+publish	Setup .NET	2026-12-12T00:38:07.4602609Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+publish	Setup .NET	2026-12-12T00:38:07.4604140Z dotnet-install: Note that the script does not resolve dependencies during installation.
+publish	Setup .NET	2026-12-12T00:38:07.4605763Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+publish	Setup .NET	2026-12-12T00:38:07.4607101Z dotnet-install: Installation finished successfully.
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	n++2026-12-12T00:38:07.4762580Z ##[group]Run version=$(dotnet msbuild src/Pilandok.Execution/Pilandok.Execution.csproj -getProperty:Version -nologo)
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4763667Z ^[[36;1mversion=$(dotnet msbuild src/Pilandok.Execution/Pilandok.Execution.csproj -getProperty:Version -nologo)^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4764336Z ^[[36;1mif [ "$GITHUB_REF_TYPE" = "tag" ]; then^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4764707Z ^[[36;1m  version="${GITHUB_REF_NAME#v}"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4765020Z ^[[36;1mfi^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4765350Z ^[[36;1mversion=$(echo "$version" | tr '[:upper:]' '[:lower:]')^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4765802Z ^[[36;1mecho "version=$version" >> "$GITHUB_OUTPUT"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4766151Z ^[[36;1mmissing=0^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4766392Z ^[[36;1mfor id in \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4766712Z ^[[36;1m  pilandok.execution.abstractions \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4767066Z ^[[36;1m  pilandok.execution \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4767390Z ^[[36;1m  pilandok.execution.codex \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4767747Z ^[[36;1m  pilandok.execution.authorization \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4768155Z ^[[36;1m  pilandok.planning \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4768452Z ^[[36;1m  pilandok.planning.ai \^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4768831Z ^[[36;1m  pilandok.planning.durable; do^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4769879Z ^[[36;1m  code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://api.nuget.org/v3-flatcontainer/$id/$version/$id.nuspec")^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4770547Z ^[[36;1m  echo "$id @ $version -> HTTP $code"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4770947Z ^[[36;1m  if [ "$code" != "200" ]; then missing=1; fi^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4771290Z ^[[36;1mdone^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4771568Z ^[[36;1mecho "missing=$missing" >> "$GITHUB_OUTPUT"^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4772145Z ^[[36;1mif [ "$missing" = "0" ]; then echo "Version $version is already fully published; nothing to do."; fi^[[0m
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4801214Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4801604Z env:
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4801824Z   DOTNET_ROOT: /usr/share/dotnet
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:07.4802074Z ##[endgroup]
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:17.9466878Z pilandok.execution.abstractions @ 0.1.0-preview.7 -> HTTP 404
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:18.0403276Z pilandok.execution @ 0.1.0-preview.7 -> HTTP 404
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:18.1322213Z pilandok.execution.codex @ 0.1.0-preview.7 -> HTTP 404
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:18.2240531Z pilandok.execution.authorization @ 0.1.0-preview.7 -> HTTP 404
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:18.3169671Z pilandok.planning @ 0.1.0-preview.7 -> HTTP 404
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:18.4118598Z pilandok.planning.ai @ 0.1.0-preview.7 -> HTTP 404
+publish	Resolve version and check feed (all 7 Pilandok.* IDs)	2026-12-12T00:38:18.5259463Z pilandok.planning.durable @ 0.1.0-preview.7 -> HTTP 404
+publish	Pack (dependency order)	n++2026-12-12T00:38:18.5364514Z ##[group]Run mkdir -p ./artifacts
+publish	Pack (dependency order)	2026-12-12T00:38:18.5364876Z ^[[36;1mmkdir -p ./artifacts^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5365341Z ^[[36;1m# Dependency order: abstractions first, then dependents.^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5365697Z ^[[36;1mfor csproj in \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5366111Z ^[[36;1m  src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5366621Z ^[[36;1m  src/Pilandok.Execution/Pilandok.Execution.csproj \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5367069Z ^[[36;1m  src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5367629Z ^[[36;1m  src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5368149Z ^[[36;1m  src/Pilandok.Planning/Pilandok.Planning.csproj \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5368550Z ^[[36;1m  src/Pilandok.Planning.AI/Pilandok.Planning.AI.csproj \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5369204Z ^[[36;1m  src/Pilandok.Planning.Durable/Pilandok.Planning.Durable.csproj; do^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5369614Z ^[[36;1m  dotnet pack "$csproj" \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5369969Z ^[[36;1m    --configuration Release \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5370261Z ^[[36;1m    --output ./artifacts \^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5370572Z ^[[36;1m    --property:PackageVersion="0.1.0-preview.7"^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5370884Z ^[[36;1mdone^[[0m
+publish	Pack (dependency order)	2026-12-12T00:38:18.5390404Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+publish	Pack (dependency order)	2026-12-12T00:38:18.5390751Z env:
+publish	Pack (dependency order)	2026-12-12T00:38:18.5390966Z   DOTNET_ROOT: /usr/share/dotnet
+publish	Pack (dependency order)	2026-12-12T00:38:18.5391210Z ##[endgroup]
+publish	Pack (dependency order)	2026-12-12T00:38:19.4237307Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:21.5439836Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj (in 744 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:29.4244651Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net8.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:29.4250416Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net10.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:30.1439770Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.Abstractions.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:30.1450722Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.Abstractions.0.1.0-preview.7.snupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:31.3738266Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:31.6098075Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/Pilandok.Execution.csproj (in 54 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:31.6099671Z   1 of 2 projects are up-to-date for restore.
+publish	Pack (dependency order)	2026-12-12T00:38:32.1703353Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net8.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:32.7477873Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net10.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:34.6500671Z   Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Release/net8.0/Pilandok.Execution.dll
+publish	Pack (dependency order)	2026-12-12T00:38:34.9690540Z   Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Release/net10.0/Pilandok.Execution.dll
+publish	Pack (dependency order)	2026-12-12T00:38:35.0907618Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:35.0909583Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.0.1.0-preview.7.snupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:36.8070381Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:37.2040845Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj (in 157 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:37.2069996Z   1 of 2 projects are up-to-date for restore.
+publish	Pack (dependency order)	2026-12-12T00:38:37.4414834Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net10.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:37.4805012Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net8.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:38.4424342Z   Pilandok.Execution.Codex -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/bin/Release/net10.0/Pilandok.Execution.Codex.dll
+publish	Pack (dependency order)	2026-12-12T00:38:38.4804066Z   Pilandok.Execution.Codex -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/bin/Release/net8.0/Pilandok.Execution.Codex.dll
+publish	Pack (dependency order)	2026-12-12T00:38:38.5200969Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.Codex.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:38.5203140Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.Codex.0.1.0-preview.7.snupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:39.6662655Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:40.3060855Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj (in 327 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:40.3086827Z   2 of 3 projects are up-to-date for restore.
+publish	Pack (dependency order)	2026-12-12T00:38:40.9824435Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net8.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:41.3040701Z   Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Release/net8.0/Pilandok.Execution.dll
+publish	Pack (dependency order)	2026-12-12T00:38:41.3818792Z   Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Release/net10.0/Pilandok.Execution.Abstractions.dll
+publish	Pack (dependency order)	2026-12-12T00:38:41.6241308Z   Pilandok.Execution.Authorization -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/bin/Release/net8.0/Pilandok.Execution.Authorization.dll
+publish	Pack (dependency order)	2026-12-12T00:38:41.7440380Z   Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Release/net10.0/Pilandok.Execution.dll
+publish	Pack (dependency order)	2026-12-12T00:38:42.0220787Z   Pilandok.Execution.Authorization -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/bin/Release/net10.0/Pilandok.Execution.Authorization.dll
+publish	Pack (dependency order)	2026-12-12T00:38:42.3826695Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.Authorization.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:42.3850847Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Execution.Authorization.0.1.0-preview.7.snupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:44.6642368Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:45.2990563Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/Pilandok.Planning.csproj (in 459 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:47.4590643Z   Pilandok.Planning -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/bin/Release/net10.0/Pilandok.Planning.dll
+publish	Pack (dependency order)	2026-12-12T00:38:47.5771138Z   Pilandok.Planning -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/bin/Release/net8.0/Pilandok.Planning.dll
+publish	Pack (dependency order)	2026-12-12T00:38:47.6155748Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Planning.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:47.6160452Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Planning.0.1.0-preview.7.snupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:48.5400580Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:49.5650812Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.AI/Pilandok.Planning.AI.csproj (in 901 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:49.5652249Z   1 of 2 projects are up-to-date for restore.
+publish	Pack (dependency order)	2026-12-12T00:38:49.7270696Z   Pilandok.Planning -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/bin/Release/net10.0/Pilandok.Planning.dll
+publish	Pack (dependency order)	2026-12-12T00:38:49.7670861Z   Pilandok.Planning -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/bin/Release/net8.0/Pilandok.Planning.dll
+publish	Pack (dependency order)	2026-12-12T00:38:50.3670714Z   Pilandok.Planning.AI -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.AI/bin/Release/net10.0/Pilandok.Planning.AI.dll
+publish	Pack (dependency order)	2026-12-12T00:38:50.4463595Z   Pilandok.Planning.AI -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.AI/bin/Release/net8.0/Pilandok.Planning.AI.dll
+publish	Pack (dependency order)	2026-12-12T00:38:50.4871920Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Planning.AI.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:50.4882362Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Planning.AI.0.1.0-preview.7.snupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:51.5367513Z   Determining projects to restore...
+publish	Pack (dependency order)	2026-12-12T00:38:52.0226550Z   Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.Durable/Pilandok.Planning.Durable.csproj (in 359 ms).
+publish	Pack (dependency order)	2026-12-12T00:38:52.0227990Z   1 of 2 projects are up-to-date for restore.
+publish	Pack (dependency order)	2026-12-12T00:38:52.1720997Z   Pilandok.Planning -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/bin/Release/net8.0/Pilandok.Planning.dll
+publish	Pack (dependency order)	2026-12-12T00:38:52.2505507Z   Pilandok.Planning -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/bin/Release/net10.0/Pilandok.Planning.dll
+publish	Pack (dependency order)	2026-12-12T00:38:52.5710514Z   Pilandok.Planning.Durable -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.Durable/bin/Release/net8.0/Pilandok.Planning.Durable.dll
+publish	Pack (dependency order)	2026-12-12T00:38:52.5712430Z   Pilandok.Planning.Durable -> /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.Durable/bin/Release/net10.0/Pilandok.Planning.Durable.dll
+publish	Pack (dependency order)	2026-12-12T00:38:52.6005535Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Planning.Durable.0.1.0-preview.7.nupkg'.
+publish	Pack (dependency order)	2026-12-12T00:38:52.6007190Z   Successfully created package '/home/runner/work/pilandok/pilandok/artifacts/Pilandok.Planning.Durable.0.1.0-preview.7.snupkg'.
+publish	Verify artifact integrity (names, count, hashes)	n++2026-12-12T00:38:53.1041563Z ##[group]Run version="0.1.0-preview.7"
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1042159Z ^[[36;1mversion="0.1.0-preview.7"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1042578Z ^[[36;1mexpected=(^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1043033Z ^[[36;1m  "pilandok.execution.abstractions.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1043668Z ^[[36;1m  "pilandok.execution.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1044211Z ^[[36;1m  "pilandok.execution.codex.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1044817Z ^[[36;1m  "pilandok.execution.authorization.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1045413Z ^[[36;1m  "pilandok.planning.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1045958Z ^[[36;1m  "pilandok.planning.ai.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1046549Z ^[[36;1m  "pilandok.planning.durable.$version.nupkg"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1047090Z ^[[36;1m)^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1047402Z ^[[36;1mfor f in "${expected[@]}"; do^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1048039Z ^[[36;1m  if [ ! -f "./artifacts/$f" ]; then echo "MISSING artifact $f"; exit 1; fi^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1048640Z ^[[36;1mdone^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1054849Z ^[[36;1mcount=$(find ./artifacts -maxdepth 1 -name '*.nupkg' | wc -l)^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1055690Z ^[[36;1mif [ "$count" != "7" ]; then echo "expected 7 nupkg, found $count"; exit 1; fi^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1056615Z ^[[36;1msha256sum ./artifacts/*.nupkg ./artifacts/*.snupkg | tee ./artifacts/SHA256SUMS.txt^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1057371Z ^[[36;1mecho "artifact integrity verified: 7 nupkg (+ snupkg) hashed"^[[0m
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1088876Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1089614Z env:
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1089959Z   DOTNET_ROOT: /usr/share/dotnet
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1090346Z ##[endgroup]
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1165211Z MISSING artifact pilandok.execution.abstractions.0.1.0-preview.7.nupkg
+publish	Verify artifact integrity (names, count, hashes)	2026-12-12T00:38:53.1185565Z ##[error]Process completed with exit code 1.
+publish	Post Checkout	n++2026-12-12T00:38:53.1547064Z Post job cleanup.
+publish	Post Checkout	2026-12-12T00:38:53.2979882Z [command]/usr/bin/git version
+publish	Post Checkout	2026-12-12T00:38:53.3050182Z git version 2.56.1
+publish	Post Checkout	2026-12-12T00:38:53.3270809Z Temporarily overriding HOME='/home/runner/work/_temp/c5126491-7c52-46e7-a881-a4282febc566' before making global git config changes
+publish	Post Checkout	2026-12-12T00:38:53.3300367Z Adding repository directory to the temporary git global config as a safe directory
+publish	Post Checkout	2026-12-12T00:38:53.3310364Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pilandok/pilandok
+publish	Post Checkout	2026-12-12T00:38:53.3438046Z Removing SSH command configuration
+publish	Post Checkout	2026-12-12T00:38:53.3444541Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish	Post Checkout	2026-12-12T00:38:53.3591695Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish	Post Checkout	2026-12-12T00:38:53.4395781Z Removing HTTP extra header
+publish	Post Checkout	2026-12-12T00:38:53.4397014Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish	Post Checkout	2026-12-12T00:38:53.4621842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish	Post Checkout	2026-12-12T00:38:53.5270064Z Removing includeIf entries pointing to credentials config files
+publish	Post Checkout	2026-12-12T00:38:53.5300385Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish	Post Checkout	2026-12-12T00:38:53.5321396Z includeif.gitdir:/home/runner/work/pilandok/pilandok/.git.path
+publish	Post Checkout	2026-12-12T00:38:53.5341283Z includeif.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T00:38:53.5359829Z includeif.gitdir:/github/workspace/.git.path
+publish	Post Checkout	2026-12-12T00:38:53.5390024Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T00:38:53.5450310Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pilandok/pilandok/.git.path
+publish	Post Checkout	2026-12-12T00:38:53.5480163Z /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.5540841Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pilandok/pilandok/.git.path /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.5630495Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T00:38:53.5680267Z /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.5750844Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pilandok/pilandok/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.5851628Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+publish	Post Checkout	2026-12-12T00:38:53.5890256Z /github/runner_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.5961800Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.6032594Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+publish	Post Checkout	2026-12-12T00:38:53.6080147Z /github/runner_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.6101636Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config
+publish	Post Checkout	2026-12-12T00:38:53.6167455Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish	Post Checkout	2026-12-12T00:38:53.6616184Z Removing credentials config '/home/runner/work/_temp/git-credentials-b67434a7-a5e2-4386-9e40-5ecbc43cbd85.config'
+publish	Complete job	n++2026-12-12T00:38:53.6786712Z Cleaning up orphan processes
+publish	Complete job	2026-12-12T00:38:53.7561396Z Terminate orphan process: pid (3045) (MSBuild)
+publish	Complete job	2026-12-12T00:38:53.7906796Z Terminate orphan process: pid (3135) (MSBuild)
+publish	Complete job	2026-12-12T00:38:53.8283161Z Terminate orphan process: pid (3167) (VBCSCompiler)
+publish	Complete job	2026-12-12T00:38:53.8464585Z Terminate orphan process: pid (3245) (MSBuild)
+publish	Complete job	2026-12-12T00:38:53.8650482Z Terminate orphan process: pid (3352) (MSBuild)
+
