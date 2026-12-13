@@ -145,6 +145,38 @@ jobs:
           exit 0
         shell: pwsh
 
+  # Tier-1 self-check: a witness that cannot fail is not evidence. Injects one
+  # deliberate defect per control, requires the targeted test to fail, and
+  # restores every file (hash-verified). Authorization component only, so the
+  # job stays short enough to run on every qualifying push/PR.
+  negative-controls:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Negative controls (NC-01..NC-14)
+        run: |
+          $ErrorActionPreference = 'Continue'
+          pwsh -File mutation/Invoke-NegativeControls.ps1 -Framework net10.0 -OutDir "$env:RUNNER_TEMP/negative-controls"
+          if ($LASTEXITCODE -ne 0) { Write-Error ("negative controls failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
+          exit 0
+        shell: pwsh
+
+      - name: Upload negative-control evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: negative-controls-${{ github.sha }}
+          path: ${{ runner.temp }}/negative-controls
+          if-no-files-found: warn
+
   # Tier-3 full/component campaigns. Owner-dispatched or pushed on the
   # commission branch only. Never runs on ordinary main/PR traffic.
   campaign:

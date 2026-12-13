@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Pilandok.Execution.Abstractions -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Abstractions\bin\Debug\net10.0\Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution\bin\Debug\net10.0\Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Authorization\bin\Debug\net10.0\Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\bin\Debug\net10.0\Pilandok.Execution.Authorization.Tests.dll
+Test run for D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\bin\Debug\net10.0\Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 112 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)

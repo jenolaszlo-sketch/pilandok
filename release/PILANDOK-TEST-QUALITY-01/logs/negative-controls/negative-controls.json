@@ -1,0 +1,156 @@
+[
+  {
+    "id": "NC-01",
+    "test": "TQ_A3",
+    "file": "src/Pilandok.Execution.Authorization/HufuProviderStartAuthorizer.cs",
+    "defect": "Cancellation check removed from AuthorizeAsync",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 168 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "4ab608aaf2fe0ecbebc335b1de800c35feb584296eaeacb4264180e9e7e23dd6"
+  },
+  {
+    "id": "NC-02",
+    "test": "TQ_R2",
+    "file": "src/Pilandok.Execution.Authorization/HufuProviderStartAuthorizer.cs",
+    "defect": "Binding-failure reason token replaced by the generic unavailable token",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 164 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "4ab608aaf2fe0ecbebc335b1de800c35feb584296eaeacb4264180e9e7e23dd6"
+  },
+  {
+    "id": "NC-03",
+    "test": "TQ_R4",
+    "file": "src/Pilandok.Execution.Authorization/HufuProviderStartAuthorizer.cs",
+    "defect": "Authority-failure reason token replaced by the generic unavailable token",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 163 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "4ab608aaf2fe0ecbebc335b1de800c35feb584296eaeacb4264180e9e7e23dd6"
+  },
+  {
+    "id": "NC-04",
+    "test": "TQ_R3",
+    "file": "src/Pilandok.Execution.Authorization/HufuProviderStartAuthorizer.cs",
+    "defect": "Request-invalid reason token replaced by the generic deny token",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 162 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "4ab608aaf2fe0ecbebc335b1de800c35feb584296eaeacb4264180e9e7e23dd6"
+  },
+  {
+    "id": "NC-05",
+    "test": "TQ_R1",
+    "file": "src/Pilandok.Execution.Authorization/HufuDelegationAuthorityPreflight.cs",
+    "defect": "Action mapping made case-insensitive (Enum.TryParse ignoreCase: true)",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 191 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "f802b89ac14a6516678e45c18ce78f4218c5e0eab8eb9f2454522dae1cdf672e"
+  },
+  {
+    "id": "NC-06",
+    "test": "TQ_R12",
+    "file": "src/Pilandok.Execution.Authorization/HufuProviderStartAuthorizer.cs",
+    "defect": "Blank tenant identity silently substituted instead of refused",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 174 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "4ab608aaf2fe0ecbebc335b1de800c35feb584296eaeacb4264180e9e7e23dd6"
+  },
+  {
+    "id": "NC-07",
+    "test": "TQ_A13",
+    "file": "src/Pilandok.Execution.Authorization/HufuExecutionAttachment.cs",
+    "defect": "TryResolve context-validity check inverted, so an invalid context resolves as valid",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 172 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "a3ff83279791548b44dec9fdd9606ae5a801454bd4d9b0dfc68cb5391d802e72"
+  },
+  {
+    "id": "NC-08",
+    "test": "TQ_R8",
+    "file": "src/Pilandok.Execution.Authorization/HufuExecutionAttachment.cs",
+    "defect": "Delegation/generation binding comparison removed from Decode",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 164 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "a3ff83279791548b44dec9fdd9606ae5a801454bd4d9b0dfc68cb5391d802e72"
+  },
+  {
+    "id": "NC-09",
+    "test": "TQ_A14",
+    "file": "src/Pilandok.Execution.Authorization/HufuExecutionAttachment.cs",
+    "defect": "Empty context-field guard removed from Field",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 165 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "a3ff83279791548b44dec9fdd9606ae5a801454bd4d9b0dfc68cb5391d802e72"
+  },
+  {
+    "id": "NC-10",
+    "test": "TQ_R5",
+    "file": "src/Pilandok.Execution.Authorization/HufuDelegationAuthorityPreflight.cs",
+    "defect": "Malformed-command diagnostic no longer names the cause with its stable token",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 171 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "f802b89ac14a6516678e45c18ce78f4218c5e0eab8eb9f2454522dae1cdf672e"
+  },
+  {
+    "id": "NC-11",
+    "test": "TQ_A6",
+    "file": "src/Pilandok.Execution.Authorization/HufuDelegationAuthorityPreflight.cs",
+    "defect": "Null-context guard removed from PreflightAsync",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 182 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "f802b89ac14a6516678e45c18ce78f4218c5e0eab8eb9f2454522dae1cdf672e"
+  },
+  {
+    "id": "NC-12",
+    "test": "TQ_R3",
+    "file": "src/Pilandok.Execution.Authorization/HufuProviderStartAuthorizer.cs",
+    "defect": "Provider canonicalization removed, so a non-canonical provider is authorized",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 167 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "4ab608aaf2fe0ecbebc335b1de800c35feb584296eaeacb4264180e9e7e23dd6"
+  },
+  {
+    "id": "NC-13",
+    "test": "TQ_R9",
+    "file": "src/Pilandok.Execution.Authorization/HufuExecutionAttachment.cs",
+    "defect": "Binding guard removed from Binding()",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 164 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "a3ff83279791548b44dec9fdd9606ae5a801454bd4d9b0dfc68cb5391d802e72"
+  },
+  {
+    "id": "NC-14",
+    "test": "TQ_R7",
+    "file": "src/Pilandok.Execution.Authorization/HufuExecutionAttachment.cs",
+    "defect": "Encoding-version and arity check weakened to a no-op",
+    "mutated": true,
+    "detected": true,
+    "exitCode": 1,
+    "note": "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 175 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)",
+    "sha256": "a3ff83279791548b44dec9fdd9606ae5a801454bd4d9b0dfc68cb5391d802e72"
+  }
+]

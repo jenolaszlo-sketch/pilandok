@@ -1,0 +1,24 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Pilandok.Execution.Abstractions -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Abstractions\bin\Debug\net10.0\Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution\bin\Debug\net10.0\Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Authorization\bin\Debug\net10.0\Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\bin\Debug\net10.0\Pilandok.Execution.Authorization.Tests.dll
+Test run for D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\bin\Debug\net10.0\Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.71]     Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R5_A_malformed_derivation_command_is_denied_with_its_cause [FAIL]
+  Failed Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R5_A_malformed_derivation_command_is_denied_with_its_cause [161 ms]
+  Error Message:
+   Expected decision.Reason "The derivation command is invalid: A bounded parent grant identity is required. (Parameter 'parentGrantId')" to contain "The derivation command is malformed".
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)
+   at Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R5_A_malformed_derivation_command_is_denied_with_its_cause() in D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\TqRemediationWitnessTests.cs:line 123
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 171 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)

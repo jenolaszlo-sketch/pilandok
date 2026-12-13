@@ -1,0 +1,25 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Pilandok.Execution.Abstractions -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Abstractions\bin\Debug\net10.0\Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution\bin\Debug\net10.0\Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Authorization\bin\Debug\net10.0\Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\bin\Debug\net10.0\Pilandok.Execution.Authorization.Tests.dll
+Test run for D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\bin\Debug\net10.0\Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.75]     Pilandok.Execution.Authorization.Tests.TqContractWitnessTests.TQ_A3_Already_cancelled_token_refuses_before_any_binding_resolution [FAIL]
+  Failed Pilandok.Execution.Authorization.Tests.TqContractWitnessTests.TQ_A3_Already_cancelled_token_refuses_before_any_binding_resolution [158 ms]
+  Error Message:
+   Expected a <System.OperationCanceledException> to be thrown, but no exception was thrown.
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message)
+   at FluentAssertions.Specialized.DelegateAssertionsBase`2.ThrowInternal[TException](Exception exception, String because, Object[] becauseArgs)
+   at FluentAssertions.Specialized.AsyncFunctionAssertions`2.ThrowAsync[TException](String because, Object[] becauseArgs)
+   at Pilandok.Execution.Authorization.Tests.TqContractWitnessTests.TQ_A3_Already_cancelled_token_refuses_before_any_binding_resolution() in D:\temp\pilandok-pub01-clone\tests\Pilandok.Execution.Authorization.Tests\TqContractWitnessTests.cs:line 84
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 168 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)
