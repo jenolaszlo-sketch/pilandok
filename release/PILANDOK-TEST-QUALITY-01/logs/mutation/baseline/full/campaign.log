@@ -1,0 +1,87 @@
+mode=full since= started=2026-12-13T00:46:11.5668492+00:00
+Tool 'dotnet-stryker' (version '5.2.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+
+[38;5;11m   _____ _              _               _   _ ______ _______  [0m
+[38;5;11m  / ____| |            | |             | \ | |  ____|__   __| [0m
+[38;5;11m | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    [0m
+[38;5;11m  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    [0m
+[38;5;11m  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    [0m
+[38;5;11m |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    [0m
+[38;5;11m                   __/ |                                      [0m
+[38;5;11m                  |___/                                       [0m
+
+
+Version: [38;5;2m5.2.0[0m
+
+[00:46:15 WRN] Using a concurrency of 4 which is more than recommended 2 for normal system operation. This might have an impact on performance.
+[00:46:15 INF] Stryker will use a max of 4 parallel testsessions.
+[00:46:15 INF] Analysis starting.
+[00:46:15 INF] Using solution configuration/platform 'Release|Any CPU'.
+[00:46:15 INF] Identifying projects to mutate in Pilandok.slnx. This can take a while.
+[00:46:28 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj to mutate.
+[00:46:28 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.AI/Pilandok.Planning.AI.csproj to mutate.
+[00:46:29 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj to mutate.
+[00:46:29 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj to mutate.
+[00:46:29 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/Pilandok.Execution.csproj to mutate.
+[00:46:29 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.Durable/Pilandok.Planning.Durable.csproj to mutate.
+[00:46:29 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/Pilandok.Planning.csproj to mutate.
+[00:46:29 INF] Analysis complete.
+[00:46:29 INF] Building solution Pilandok.slnx.
+[00:46:29 INF] Building project Pilandok.slnx using dotnet build Pilandok.slnx -c Release --property:Platform="Any CPU" (directory /home/runner/work/pilandok/pilandok.)
+[00:46:46 WRN] The Microsoft Test Platform testrunner is currently in preview. Results should be verified since this feature is still being tested.
+[00:46:48 INF] Number of tests found: 29 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj. Initial test run started.
+[00:46:48 INF] Number of tests found: 163 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/Pilandok.Execution.Codex.csproj. Initial test run started.
+[00:46:48 INF] Number of tests found: 183 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.AI/Pilandok.Planning.AI.csproj. Initial test run started.
+[00:46:49 INF] Number of tests found: 189 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Planning.Durable/Pilandok.Planning.Durable.csproj. Initial test run started.
+[00:46:51 INF] Number of tests found: 656 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj. Initial test run started.
+[00:46:52 INF] Number of tests found: 656 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/Pilandok.Execution.csproj. Initial test run started.
+[00:46:57 INF] Number of tests found: 711 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/Pilandok.Planning.csproj. Initial test run started.
+[00:47:25 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/WorkspaceAdmission.cs resulted in a compile error (at 176:24) with id: CS0170, message: Use of possibly unassigned field 'Workspace' (Source code: resolved.Workspace)
+[00:47:25 INF] Safe Mode! Stryker will remove all mutations in VerifyBeforeLaunch and mark them as 'compile error'.
+[00:47:25 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/WorkspaceAdmission.cs resulted in a compile error (at 176:70) with id: CS0170, message: Use of possibly unassigned field 'Root' (Source code: resolved.Root)
+[00:47:25 INF] Safe Mode! Stryker will remove all mutations in VerifyBeforeLaunch and mark them as 'compile error'.
+[00:47:25 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/WorkspaceAdmission.cs resulted in a compile error (at 192:24) with id: CS0170, message: Use of possibly unassigned field 'Workspace' (Source code: stored.Workspace)
+[00:47:25 INF] Safe Mode! Stryker will remove all mutations in VerifyBeforeLaunch and mark them as 'compile error'.
+[00:47:25 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/WorkspaceAdmission.cs resulted in a compile error (at 192:68) with id: CS0170, message: Use of possibly unassigned field 'Root' (Source code: stored.Root)
+[00:47:25 INF] Safe Mode! Stryker will remove all mutations in VerifyBeforeLaunch and mark them as 'compile error'.
+[00:47:31 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/ExecutableAdmission.cs resulted in a compile error (at 344:26) with id: CS0165, message: Use of unassigned local variable 'full' (Source code: full)
+[00:47:31 INF] Safe Mode! Stryker will remove all mutations in ResolveExecutable and mark them as 'compile error'.
+[00:47:35 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Planning/PlanningLoop.cs resulted in a compile error (at 451:36) with id: CS0165, message: Use of unassigned local variable 'live' (Source code: live)
+[00:47:35 INF] Safe Mode! Stryker will remove all mutations in SupersededPins and mark them as 'compile error'.
+[00:47:36 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/CodexExecAdapter.cs resulted in a compile error (at 211:12) with id: CS0165, message: Use of unassigned local variable 'bound' (Source code: bound)
+[00:47:36 INF] Safe Mode! Stryker will remove all mutations in StartAsync and mark them as 'compile error'.
+[00:47:36 WRN] An unidentified mutation in /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Codex/CodexExecAdapter.cs resulted in a compile error (at 1304:17) with id: CS0165, message: Use of unassigned local variable 'tracked' (Source code: tracked)
+[00:47:36 INF] Safe Mode! Stryker will remove all mutations in EvictCompleted and mark them as 'compile error'.
+[00:47:47 INF] 9385 mutants created
+[00:47:48 INF] 598   mutants got status CompileError. Reason: Mutant caused compile errors
+[00:47:48 INF] 8787  mutants got status Ignored.      Reason: Removed by mutate filter
+[00:47:48 INF] 9385  total mutants are skipped for the above mentioned reasons
+[00:47:48 INF] 0     total mutants will be tested
+[00:47:48 WRN] It looks like all mutants with tests were ignored. Try a re-run with less ignoring!
+[00:47:48 WRN] It looks like all mutants resulted in compile errors. Mutants sure are strange!
+
+Killed:   [38;5;13m0[0m
+Survived: [38;5;13m0[0m
+Timeout:  [38;5;13m0[0m
+Errors:  [38;5;13m0[0m
+
+[38;5;2mYour json report has been generated at:[0m
+[38;5;2mfile:///home/runner/work/pilandok/pilandok/StrykerOutput/2026-12-13.00-46-15/rep[0m
+[38;5;2morts/mutation-report.json[0m
+
+[38;5;2mYour html report has been generated at:[0m
+[38;5;2mfile:///home/runner/work/pilandok/pilandok/StrykerOutput/2026-12-13.00-46-15/rep[0m
+[38;5;2morts/mutation-report.html[0m
+[38;5;2mYou can open it in your browser of choice.[0m
+
+[38;5;2mYour Markdown summary has been generated at:[0m
+[38;5;2mfile:///home/runner/work/pilandok/pilandok/StrykerOutput/2026-12-13.00-46-15/rep[0m
+[38;5;2morts/mutation-report.md[0m
+[00:47:49 INF] Time Elapsed 00:01:33.6220269
+[00:47:49 INF] Stryker was unable to calculate a mutation score
+exit=0
+933CF37668446E82098F32C1C9C410258413C54A7F52D06F1381F41F127A8D62 reports/mutation-report.html
+C42DFBD35DB814EB7B4814E814A396191ADD1101FAAC7D8FA5CC750975224209 reports/mutation-report.json
+BD9CC5C5F0DE1A1F6ECCED12B6C9B0A61E2DAF7A1FE3F1C09E0DD3C1B557CC5D reports/mutation-report.md

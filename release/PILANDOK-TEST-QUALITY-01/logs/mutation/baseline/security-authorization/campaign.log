@@ -1,0 +1,66 @@
+mode=security-authorization since= started=2026-12-13T00:45:38.7040858+00:00
+Tool 'dotnet-stryker' (version '5.2.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.
+
+[38;5;11m   _____ _              _               _   _ ______ _______  [0m
+[38;5;11m  / ____| |            | |             | \ | |  ____|__   __| [0m
+[38;5;11m | (___ | |_ _ __ _   _| | _____ _ __  |  \| | |__     | |    [0m
+[38;5;11m  \___ \| __| '__| | | | |/ / _ \ '__| | . ` |  __|    | |    [0m
+[38;5;11m  ____) | |_| |  | |_| |   <  __/ |    | |\  | |____   | |    [0m
+[38;5;11m |_____/ \__|_|   \__, |_|\_\___|_| (_)|_| \_|______|  |_|    [0m
+[38;5;11m                   __/ |                                      [0m
+[38;5;11m                  |___/                                       [0m
+
+
+Version: [38;5;2m5.2.0[0m
+
+[00:45:42 WRN] Using a concurrency of 4 which is more than recommended 2 for normal system operation. This might have an impact on performance.
+[00:45:42 INF] Stryker will use a max of 4 parallel testsessions.
+[00:45:42 INF] Analysis starting.
+[00:45:42 INF] Using solution configuration/platform 'Release|Any CPU'.
+[00:45:42 INF] Identifying projects to mutate in Pilandok.slnx. This can take a while.
+[00:45:54 INF] Could not find an assembly reference to a mutable assembly for project /home/runner/work/pilandok/pilandok/tests/Pilandok.Planning.Tests/Pilandok.Planning.Tests.csproj. Will look into project references.
+[00:45:54 INF] Could not find an assembly reference to a mutable assembly for project /home/runner/work/pilandok/pilandok/tests/Pilandok.Planning.Durable.Tests/Pilandok.Planning.Durable.Tests.csproj. Will look into project references.
+[00:45:54 INF] Could not find an assembly reference to a mutable assembly for project /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Tests/Pilandok.Execution.Tests.csproj. Will look into project references.
+[00:45:54 INF] Could not find an assembly reference to a mutable assembly for project /home/runner/work/pilandok/pilandok/tests/Pilandok.Planning.AI.Tests/Pilandok.Planning.AI.Tests.csproj. Will look into project references.
+[00:45:54 INF] Could not find an assembly reference to a mutable assembly for project /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Codex.Tests/Pilandok.Execution.Codex.Tests.csproj. Will look into project references.
+[00:45:54 INF] Found project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj to mutate.
+[00:45:54 INF] Analysis complete.
+[00:45:54 INF] Building solution Pilandok.slnx.
+[00:45:54 INF] Building project Pilandok.slnx using dotnet build Pilandok.slnx -c Release --property:Platform="Any CPU" (directory /home/runner/work/pilandok/pilandok.)
+[00:46:10 WRN] The Microsoft Test Platform testrunner is currently in preview. Results should be verified since this feature is still being tested.
+[00:46:12 INF] Number of tests found: 29 for project /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj. Initial test run started.
+[00:46:17 INF] 162 mutants created
+[00:46:17 INF] 26    mutants got status CompileError. Reason: Mutant caused compile errors
+[00:46:17 INF] 23    mutants got status Ignored.      Reason: Removed by block already covered filter
+[00:46:17 INF] 49    total mutants are skipped for the above mentioned reasons
+[00:46:17 INF] 113   total mutants will be tested
+
+Killed:   [38;5;13m 73[0m
+Survived: [38;5;13m 40[0m
+Timeout:  [38;5;13m  0[0m
+Errors:  [38;5;13m  0[0m
+
+[38;5;2mYour json report has been generated at:[0m
+[38;5;2mfile:///home/runner/work/pilandok/pilandok/StrykerOutput/2026-12-13.00-45-42/rep[0m
+[38;5;2morts/mutation-report.json[0m
+
+[38;5;2mYour html report has been generated at:[0m
+[38;5;2mfile:///home/runner/work/pilandok/pilandok/StrykerOutput/2026-12-13.00-45-42/rep[0m
+[38;5;2morts/mutation-report.html[0m
+[38;5;2mYou can open it in your browser of choice.[0m
+
+[38;5;2mYour Markdown summary has been generated at:[0m
+[38;5;2mfile:///home/runner/work/pilandok/pilandok/StrykerOutput/2026-12-13.00-45-42/rep[0m
+[38;5;2morts/mutation-report.md[0m
+[00:46:23 INF] Time Elapsed 00:00:40.9105617
+[00:46:23 INF] The final mutation score is 64.60 %
+[00:46:23 WRN] Final mutation score is below threshold break. Crashing...
+
+[38;5;9mThe mutation score is lower than the configured break threshold of 85 %.[0m
+ [38;5;9mLooks like you've got some work to do 😇[0m
+exit=2
+04DB1E167275B3A3FF89C38A9082B904C16DFB1AB198F5EF86A3BB77F5E579D4 reports/mutation-report.html
+A2EF8D648AC8797F0C62E97BDC076CCBFE59E5C5B15F2E6B16505DC3A141EE19 reports/mutation-report.json
+7EB68C37CF8DC75673A84A02FE4B4FFE63645ED7330445818A92339145EB82BB reports/mutation-report.md

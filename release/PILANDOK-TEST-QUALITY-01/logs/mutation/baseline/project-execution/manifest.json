@@ -1,0 +1,20 @@
+{
+  "commission": "PILANDOK-TEST-QUALITY-01",
+  "mode": "project-execution",
+  "commit": "f3feb8e7d8155649187c6dc4a1b8762883e69dfa",
+  "commitTimeUtc": "2026-12-13T01:08:20.1809601+00:00",
+  "startedUtc": "2026-12-13T00:45:26.9912901+00:00",
+  "tools": [
+    "dotnet-stryker 5.2.0"
+  ],
+  "sdk": "11.0.100",
+  "os": "Ubuntu 26.04.1 LTS",
+  "config": "mutation/stryker.project-execution.json",
+  "reports": [
+    {
+      "file": "reports-project-execution/reports/mutation-report.json",
+      "component": "project-execution",
+      "sha256": "6291EBA95E7BFC6AEBBC72C58179276B98E0CD898A8313E0EF26E7D040EDD374"
+    }
+  ]
+}
