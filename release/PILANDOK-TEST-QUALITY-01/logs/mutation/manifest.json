@@ -1,0 +1,20 @@
+{
+  "commission": "PILANDOK-TEST-QUALITY-01",
+  "mode": "smoke",
+  "commit": "c460126c3161510dbfb7e2d3a0695dde65b74888",
+  "commitTimeUtc": "2026-12-13T00:41:53.6004774+00:00",
+  "startedUtc": "2026-12-13T00:41:08.2251941+00:00",
+  "tools": [
+    "dotnet-stryker 5.2.0"
+  ],
+  "sdk": "11.0.100",
+  "os": "Ubuntu 26.04.1 LTS",
+  "config": "mutation/stryker.smoke.json",
+  "reports": [
+    {
+      "file": "reports-smoke/reports/mutation-report.json",
+      "component": "smoke",
+      "sha256": "419BFF9FE6592DD05E0F715E9A5A28D5A8E00FA8C934E790E06CAD29F91C3A8E"
+    }
+  ]
+}
