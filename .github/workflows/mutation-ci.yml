@@ -13,6 +13,12 @@ on:
         default: smoke
         type: choice
         options: [smoke, security-codex, security-authorization, project-execution, project-execution-abstractions, project-planning, project-planning-ai, project-planning-durable, full]
+      os:
+        description: 'Runner OS for campaign job'
+        required: false
+        default: ubuntu-latest
+        type: choice
+        options: [ubuntu-latest, windows-latest]
   pull_request:
     paths:
       - 'src/**'
@@ -28,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mutation-ci-${{ github.ref }}
+  group: mutation-ci-${{ github.ref }}-${{ github.event.inputs.mode || 'gate' }}
   cancel-in-progress: false
 
 jobs:
@@ -136,7 +142,7 @@ jobs:
   # commission branch only. Never runs on ordinary main/PR traffic.
   campaign:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.inputs.os || 'ubuntu-latest' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -146,12 +152,21 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Scratch dir
+      - name: Scratch dir (Linux)
+        if: runner.os == 'Linux'
         run: |
           mkdir -p /tmp/pilandok-mutation
           echo "TEMP=/tmp/pilandok-mutation" >> "$GITHUB_ENV"
           echo "TMP=/tmp/pilandok-mutation" >> "$GITHUB_ENV"
         shell: bash
+
+      - name: Scratch dir (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          New-Item -ItemType Directory -Force -Path "${{ runner.temp }}\pilandok-mutation" | Out-Null
+          "TEMP=${{ runner.temp }}\pilandok-mutation" >> $env:GITHUB_ENV
+          "TMP=${{ runner.temp }}\pilandok-mutation" >> $env:GITHUB_ENV
+        shell: pwsh
 
       - name: Ordinary tests before mutation
         run: dotnet test Pilandok.slnx --configuration Release
