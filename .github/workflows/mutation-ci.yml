@@ -264,6 +264,7 @@ jobs:
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 0) { Write-Error ("reconciliation failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0
+        shell: pwsh
 
       # A campaign that measures below the recorded baseline, or a population
       # that drifted, fails the run instead of quietly updating a number.
