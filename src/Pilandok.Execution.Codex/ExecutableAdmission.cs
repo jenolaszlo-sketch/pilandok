@@ -173,49 +173,46 @@ internal sealed class ExecutableAdmission
             throw new ExecutableRefusedException("executable-resolution-changed");
         }
 
-        if (!Path.IsPathRooted(resolved))
+        if (Path.IsPathRooted(resolved))
         {
-            // Bare name that was not resolvable through PATH at admission or
-            // at launch: the OS resolves it at spawn. Identity pinning is
-            // unavailable in this weak case (exposed via
-            // IsExecutableIdentityBound); hosts that require pinning supply
-            // an existing absolute path at admission.
-            return resolved;
-        }
-
-        if (File.Exists(resolved))
-        {
-            if (cliIdentity is null || cliHash is null)
+            // Absolute/rooted resolution: the executable pin is fully
+            // re-established. A bare name that stays unresolved is the weak
+            // case (no pin possible, exposed via IsExecutableIdentityBound)
+            // and falls through to the schema check below.
+            if (File.Exists(resolved))
             {
-                // The file appeared after admission (for example an attacker
-                // dropped it onto a PATH entry): refuse rather than spawn an
-                // unadmitted file.
-                throw new ExecutableRefusedException("executable-appeared");
-            }
+                if (cliIdentity is null || cliHash is null)
+                {
+                    // The file appeared after admission (for example an attacker
+                    // dropped it onto a PATH entry): refuse rather than spawn an
+                    // unadmitted file.
+                    throw new ExecutableRefusedException("executable-appeared");
+                }
 
-            var current = WorkspaceIdentity.TryGetFile(resolved);
-            if (!string.Equals(current, cliIdentity, StringComparison.Ordinal))
-            {
-                // Replaced, updated in place, or re-pointed through a link.
-                throw new ExecutableRefusedException("executable-identity-changed");
-            }
+                var current = WorkspaceIdentity.TryGetFile(resolved);
+                if (!string.Equals(current, cliIdentity, StringComparison.Ordinal))
+                {
+                    // Replaced, updated in place, or re-pointed through a link.
+                    throw new ExecutableRefusedException("executable-identity-changed");
+                }
 
-            var currentHash = HashFile(resolved);
-            if (currentHash is null)
-            {
-                throw new ExecutableRefusedException("executable-unreadable");
-            }
+                var currentHash = HashFile(resolved);
+                if (currentHash is null)
+                {
+                    throw new ExecutableRefusedException("executable-unreadable");
+                }
 
-            if (!string.Equals(currentHash, cliHash, StringComparison.OrdinalIgnoreCase))
-            {
-                // Same file object, rewritten content: identity alone would
-                // miss this; the content hash catches it.
-                throw new ExecutableRefusedException("executable-content-changed");
+                if (!string.Equals(currentHash, cliHash, StringComparison.OrdinalIgnoreCase))
+                {
+                    // Same file object, rewritten content: identity alone would
+                    // miss this; the content hash catches it.
+                    throw new ExecutableRefusedException("executable-content-changed");
+                }
             }
-        }
-        else if (cliIdentity is not null)
-        {
-            throw new ExecutableRefusedException("executable-missing");
+            else if (cliIdentity is not null)
+            {
+                throw new ExecutableRefusedException("executable-missing");
+            }
         }
 
         if (schemaPath is not null)
