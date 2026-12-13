@@ -56,7 +56,7 @@ jobs:
 
       - name: Mutation smoke (M1)
         run: |
-          powershell -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode || 'smoke' }} -Commission PILANDOK-TEST-QUALITY-01
+          pwsh -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode || 'smoke' }} -Commission PILANDOK-TEST-QUALITY-01
 
       - name: Upload raw mutation reports
         if: always()
@@ -91,9 +91,9 @@ jobs:
       - name: W1 malformed report must fail reconciliation (exit 1)
         run: |
           $ErrorActionPreference = 'Continue'
-          $manifest = @{ commit = '0'*40; tools = @('dotnet-stryker 5.2.0'); commitTimeUtc = '2026-01-01T00:00:00Z'; reports = @(@{ file = 'mutation-report-fake.json'; component = 'fake'; sha256 = 'x' }) } | ConvertTo-Json
+          $manifest = @{ commit = '${{ github.sha }}'; tools = @('dotnet-stryker 5.2.0'); commitTimeUtc = '2026-01-01T00:00:00Z'; reports = @(@{ file = 'mutation-report-fake.json'; component = 'fake' }) } | ConvertTo-Json
           Set-Content /tmp/w/truncated/manifest.json $manifest
-          powershell -File mutation/Verify-MutationResults.ps1 -LogDir /tmp/w/truncated -ExpectedCommit ${{ github.sha }}
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir /tmp/w/truncated -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 1) { Write-Error "W1 FAILED: expected exit 1, got $LASTEXITCODE"; exit 1 }
           Write-Output "W1 OK: malformed report rejected (exit 1)"
         shell: pwsh
@@ -102,7 +102,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Continue'
           $d = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
-          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ('1'*40)
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ('1'*40)
           if ($LASTEXITCODE -notin @(1,2)) { Write-Error "W2 expected exit 2 (or 1 when no report set exists yet), got $LASTEXITCODE"; exit 1 }
           Write-Output "W2 OK: foreign fingerprint rejected"
         shell: pwsh
@@ -153,7 +153,7 @@ jobs:
 
       - name: Mutation campaign (${{ github.event.inputs.mode }})
         run: |
-          powershell -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode }} -Commission PILANDOK-TEST-QUALITY-01
+          pwsh -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode }} -Commission PILANDOK-TEST-QUALITY-01
 
       - name: Upload raw mutation reports
         if: always()
