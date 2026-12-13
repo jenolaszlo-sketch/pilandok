@@ -55,7 +55,7 @@ if (Test-Path $out) {
     foreach ($f in (Get-ChildItem $dest -Filter '*.json' -Recurse -File | Where-Object { $_.Name -match '^mutation-report.*\.json$' })) {
         $component = if ($f.Name -match '^mutation-report-(.+)\.json$') { $matches[1] } else { $Mode }
         $reports += [PSCustomObject]@{
-            file = ('reports-' + $Mode + '/' + $f.Name)
+            file = $f.FullName.Substring($logDir.Length + 1).Replace('\', '/')
             component = $component
             sha256 = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
         }

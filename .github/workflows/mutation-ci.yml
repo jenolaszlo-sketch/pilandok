@@ -76,6 +76,7 @@ jobs:
         run: |
           $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          if ($LASTEXITCODE -ne 0) { Write-Error ("reconciliation failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0
         shell: pwsh
 
@@ -187,5 +188,6 @@ jobs:
         run: |
           $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          if ($LASTEXITCODE -ne 0) { Write-Error ("reconciliation failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0
         shell: pwsh
