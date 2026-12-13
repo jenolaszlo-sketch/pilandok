@@ -115,7 +115,7 @@ jobs:
           $ErrorActionPreference = 'Continue'
           $d = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
           if (-not (Test-Path $d/manifest.json)) { Write-Output "W3 SKIPPED (no committed fixture report set)"; return }
-          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }}
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 0) { Write-Error "W3 expected exit 0, got $LASTEXITCODE"; exit 1 }
           Write-Output "W3 OK"
           exit 0
@@ -126,7 +126,7 @@ jobs:
           $ErrorActionPreference = 'Continue'
           $d = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
           if (-not (Test-Path $d/manifest.json)) { Write-Output "W4 SKIPPED"; return }
-          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }} -ExpectedComponents DoesNotExist -Strict
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }} -ExpectedComponents DoesNotExist -Strict
           if ($LASTEXITCODE -ne 3) { Write-Error "W4 expected exit 3, got $LASTEXITCODE"; exit 1 }
           Write-Output "W4 OK: missing component blocks aggregate claim"
           exit 0
