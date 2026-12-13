@@ -1,0 +1,25 @@
+{
+  "commission": "PILANDOK-TEST-QUALITY-01",
+  "mode": "security-authorization",
+  "commit": "a564685f503ac4046782b89bac84b7950e551e1f",
+  "commitTimeUtc": "2026-12-13T01:25:03.5077725+00:00",
+  "startedUtc": "2026-12-13T01:24:27.1023023+00:00",
+  "tools": [
+    "dotnet-stryker 5.2.0"
+  ],
+  "sdk": "11.0.100",
+  "os": "Ubuntu 26.04.1 LTS",
+  "config": "mutation/stryker.security-authorization.json",
+  "reports": [
+    {
+      "file": "reports-security-authorization/reports/mutation-report.json",
+      "component": "security-authorization",
+      "sha256": "B53615A180361CEB7EF970C34C88E751F3DFB66F89046063906E3E4C0441048F"
+    },
+    {
+      "file": "reports-smoke/reports/mutation-report.json",
+      "component": "smoke",
+      "sha256": "419BFF9FE6592DD05E0F715E9A5A28D5A8E00FA8C934E790E06CAD29F91C3A8E"
+    }
+  ]
+}
