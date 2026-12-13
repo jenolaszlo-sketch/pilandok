@@ -82,14 +82,19 @@ jobs:
         shell: bash
         run: |
           version="${{ steps.release.outputs.version }}"
+          # File names on disk keep the PackageId casing (dotnet pack emits
+          # Pilandok.*.nupkg). On a case-sensitive Linux filesystem the
+          # previous lowercase expectations always failed here. The NuGet
+          # flat-container *URL* above must stay lowercase (verified against
+          # api.nuget.org: mixed-case IDs return HTTP 404).
           expected=(
-            "pilandok.execution.abstractions.$version.nupkg"
-            "pilandok.execution.$version.nupkg"
-            "pilandok.execution.codex.$version.nupkg"
-            "pilandok.execution.authorization.$version.nupkg"
-            "pilandok.planning.$version.nupkg"
-            "pilandok.planning.ai.$version.nupkg"
-            "pilandok.planning.durable.$version.nupkg"
+            "Pilandok.Execution.Abstractions.$version.nupkg"
+            "Pilandok.Execution.$version.nupkg"
+            "Pilandok.Execution.Codex.$version.nupkg"
+            "Pilandok.Execution.Authorization.$version.nupkg"
+            "Pilandok.Planning.$version.nupkg"
+            "Pilandok.Planning.AI.$version.nupkg"
+            "Pilandok.Planning.Durable.$version.nupkg"
           )
           for f in "${expected[@]}"; do
             if [ ! -f "./artifacts/$f" ]; then echo "MISSING artifact $f"; exit 1; fi

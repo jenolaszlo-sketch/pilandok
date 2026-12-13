@@ -1,0 +1,8 @@
+﻿Pilandok.Execution.Abstractions 0.1.0.0 publicTypes=116 probe=Pilandok.Execution.DelegationId
+Pilandok.Execution 0.1.0.0 publicTypes=66 probe=Pilandok.Execution.CandidateValidationRequest
+Pilandok.Execution.Codex 0.1.0.0 publicTypes=18 probe=Pilandok.Execution.Codex.CodexExecOptions
+Pilandok.Execution.Authorization 0.1.0.0 publicTypes=3 probe=Pilandok.Execution.Authorization.HufuExecutionAttachment
+Pilandok.Planning 0.1.0.0 publicTypes=66 probe=Pilandok.Planning.ArtifactEnvelope`1
+Pilandok.Planning.AI 0.1.0.0 publicTypes=29 probe=Pilandok.Planning.AI.CatalogueSummaryBuilder
+Pilandok.Planning.Durable 0.1.0.0 publicTypes=1 probe=Pilandok.Planning.Durable.ZhinuPlanningExecutionHost
+encoding=hufu-context-v2

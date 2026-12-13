@@ -1,0 +1,2 @@
+﻿Could not resolve reference 'Pilandok.Execution.Abstractions.dll' directly or transitively referenced by 'D:\temp\PILANDOK-TEST-QUALITY-01\nuget-preview7-extracted\Pilandok.Execution\lib\net10.0\Pilandok.Execution.dll' in any of the provided search directories.
+APICompat ran successfully without finding any breaking changes.

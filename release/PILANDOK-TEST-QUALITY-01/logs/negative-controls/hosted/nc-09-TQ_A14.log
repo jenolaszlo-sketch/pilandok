@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Debug/net10.0/Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Debug/net10.0/Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/bin/Debug/net10.0/Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll
+Test run for /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.55]     Pilandok.Execution.Authorization.Tests.TqContractWitnessTests.TQ_A14_Encode_rejects_an_empty_context_field [FAIL]
+  Failed Pilandok.Execution.Authorization.Tests.TqContractWitnessTests.TQ_A14_Encode_rejects_an_empty_context_field [71 ms]
+  Error Message:
+   Expected a <System.ArgumentException> to be thrown because an empty authority context field must never reach the encoded value, but no exception was thrown.
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message)
+   at FluentAssertions.Specialized.DelegateAssertionsBase`2.ThrowInternal[TException](Exception exception, String because, Object[] becauseArgs)
+   at FluentAssertions.Specialized.DelegateAssertions`2.Throw[TException](String because, Object[] becauseArgs)
+   at Pilandok.Execution.Authorization.Tests.TqContractWitnessTests.TQ_A14_Encode_rejects_an_empty_context_field() in /_/tests/Pilandok.Execution.Authorization.Tests/TqContractWitnessTests.cs:line 257
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 80 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)

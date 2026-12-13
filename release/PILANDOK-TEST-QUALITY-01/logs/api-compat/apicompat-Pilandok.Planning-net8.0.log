@@ -1,0 +1,3 @@
+﻿Could not resolve reference 'Penghou.Fuwen.dll' directly or transitively referenced by 'D:\temp\PILANDOK-TEST-QUALITY-01\nuget-preview7-extracted\Pilandok.Planning\lib\net8.0\Pilandok.Planning.dll' in any of the provided search directories.
+Could not resolve reference 'Penghou.Fuwen.dll' directly or transitively referenced by 'D:\temp\pilandok-pub01-clone\src\Pilandok.Planning\bin\Release\net8.0\Pilandok.Planning.dll' in any of the provided search directories.
+APICompat ran successfully without finding any breaking changes.

@@ -1,0 +1,24 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Debug/net10.0/Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Debug/net10.0/Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/bin/Debug/net10.0/Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll
+Test run for /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.70]     Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R1_Authority_action_names_are_case_sensitive [FAIL]
+  Failed Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R1_Authority_action_names_are_case_sensitive [64 ms]
+  Error Message:
+   Expected the enum to be DelegationAuthorityPreflightStatus.Deny {value: 1} because Hufu authority action names are canonical; a differently-cased name must not be accepted, but found DelegationAuthorityPreflightStatus.Permit {value: 0}.
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+   at Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R1_Authority_action_names_are_case_sensitive() in /_/tests/Pilandok.Execution.Authorization.Tests/TqRemediationWitnessTests.cs:line 53
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 107 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)

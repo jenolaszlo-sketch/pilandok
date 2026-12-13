@@ -1,0 +1,22 @@
+﻿== positive identity: project dirs + PackageId ==
+ok Pilandok.Execution.Abstractions (PackageId=Pilandok.Execution.Abstractions, packable)
+ok Pilandok.Execution (PackageId=Pilandok.Execution, packable)
+ok Pilandok.Execution.Codex (PackageId=Pilandok.Execution.Codex, packable)
+ok Pilandok.Execution.Authorization (PackageId=Pilandok.Execution.Authorization, packable)
+ok Pilandok.Planning (PackageId=Pilandok.Planning, packable)
+ok Pilandok.Planning.AI (PackageId=Pilandok.Planning.AI, packable)
+ok Pilandok.Planning.Durable (PackageId=Pilandok.Planning.Durable, packable)
+ok Pilandok.Execution.Tests (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Execution.Codex.Tests (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Execution.Authorization.Tests (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Planning.Tests (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Planning.AI.Tests (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Planning.Durable.Tests (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Execution.Sample (not packable; AssemblyName defaults to project file name)
+ok Pilandok.Planning.Sample (not packable; AssemblyName defaults to project file name)
+== negative identity: residual old-identity tokens in migrated scope ==
+scanned files: 292
+residual old-identity files: 0
+== path check: no old-identity directories anywhere in tracked scope ==
+old-identity directories: 0
+RESULT: PASS

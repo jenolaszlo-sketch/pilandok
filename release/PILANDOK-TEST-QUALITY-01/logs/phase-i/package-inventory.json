@@ -1,0 +1,128 @@
+﻿[
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Execution.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.dll,lib/net8.0/Pilandok.Execution.dll",
+        "entries":  9,
+        "sha256":  "AA7BD61AB00260448F9CD2B92257E0BF17D5DF5D4BD990B71FAB505D62E2417B"
+    },
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Execution.Abstractions.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.Abstractions.dll,lib/net8.0/Pilandok.Execution.Abstractions.dll",
+        "entries":  9,
+        "sha256":  "54E07F1E4FE6E2C6E4788BC1D0690977F7A3A2CB3D18981E45E1772DDD3F3177"
+    },
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Execution.Authorization.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.Authorization.dll,lib/net8.0/Pilandok.Execution.Authorization.dll",
+        "entries":  9,
+        "sha256":  "96DD6F1B32E8CF727EFB7D21B8ACC4F4214DD578A60E1AAEFF4D6380FABD5761"
+    },
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Execution.Codex.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.Codex.dll,lib/net8.0/Pilandok.Execution.Codex.dll",
+        "entries":  9,
+        "sha256":  "949DE519D084F7D3B02FD797B6719179421625AEDBC57E4DA80DFF5B5D3D1FAB"
+    },
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Planning.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Planning.dll,lib/net8.0/Pilandok.Planning.dll",
+        "entries":  9,
+        "sha256":  "672E08B90C95BC22C6BDD397EA8800ADCC850494110EA05C8C592042A91CCFD3"
+    },
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Planning.AI.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Planning.AI.dll,lib/net8.0/Pilandok.Planning.AI.dll",
+        "entries":  9,
+        "sha256":  "79E068B7E0857A739845C2142158FBE40D96E7B8675148E7C2AEC35BA15BC089"
+    },
+    {
+        "os":  "ubuntu-latest",
+        "package":  "Pilandok.Planning.Durable.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Planning.Durable.dll,lib/net8.0/Pilandok.Planning.Durable.dll",
+        "entries":  9,
+        "sha256":  "923FA67CDD143CF2F6F1DA9627E235B6A6023C875C79E6A70375F07FF3A0F56C"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Execution.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.dll,lib/net8.0/Pilandok.Execution.dll",
+        "entries":  9,
+        "sha256":  "91E95AE01C7B496FB2DE8B9489BCC8DFACD8AF7CC9AF6BB74C64332E6CB015A2"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Execution.Abstractions.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.Abstractions.dll,lib/net8.0/Pilandok.Execution.Abstractions.dll",
+        "entries":  9,
+        "sha256":  "802DF5809FE0FF7E7C944ABE7CDC238A37EE4D2636C5CB43E075329492F1CC42"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Execution.Authorization.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.Authorization.dll,lib/net8.0/Pilandok.Execution.Authorization.dll",
+        "entries":  9,
+        "sha256":  "C31A5BD9120F122934B67B1D1692DF44552F35BD1B95ED4FF9FD90BE2C40EAEE"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Execution.Codex.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Execution.Codex.dll,lib/net8.0/Pilandok.Execution.Codex.dll",
+        "entries":  9,
+        "sha256":  "019F28869999A89C8139759AC57D12035048AA344BF77F6BF995DD451559FC9E"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Planning.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Planning.dll,lib/net8.0/Pilandok.Planning.dll",
+        "entries":  9,
+        "sha256":  "FC6BACDDEF4CC5A32E4DEE92AC0D93F6A5DE56E379554763C722D6C4C4752DF6"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Planning.AI.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Planning.AI.dll,lib/net8.0/Pilandok.Planning.AI.dll",
+        "entries":  9,
+        "sha256":  "81AF7DC85990F8F0E0E5F965A4873ECEE51D71BC00A9D83390ADE243E8BB98F8"
+    },
+    {
+        "os":  "windows-latest",
+        "package":  "Pilandok.Planning.Durable.0.0.0-ci.49050895120.nupkg",
+        "license":  "Apache-2.0",
+        "readme":  "README.md",
+        "libs":  "lib/net10.0/Pilandok.Planning.Durable.dll,lib/net8.0/Pilandok.Planning.Durable.dll",
+        "entries":  9,
+        "sha256":  "1DF37B06B1D49A6CC54940F7987D1AA109DB6DB11174D42A5E74514B3989C9F9"
+    }
+]

@@ -1,0 +1,9 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+   D:\work\policy-store-g3-01\local-nuget
+   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+The given project `Pilandok.Planning.AI` has no vulnerable packages given the current sources.

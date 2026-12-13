@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/Pilandok.Execution.Authorization.csproj (in 960 ms).
+  Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/Pilandok.Execution.Abstractions.csproj (in 1.08 sec).
+  Restored /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/Pilandok.Execution.csproj (in 1.08 sec).
+  Restored /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/Pilandok.Execution.Authorization.Tests.csproj (in 1.38 sec).
+  Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Debug/net10.0/Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Debug/net10.0/Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/bin/Debug/net10.0/Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll
+Test run for /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 150 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)

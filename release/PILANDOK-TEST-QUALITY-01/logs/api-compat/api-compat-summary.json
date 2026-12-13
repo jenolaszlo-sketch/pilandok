@@ -1,0 +1,114 @@
+﻿[
+    {
+        "package":  "Pilandok.Execution.Abstractions",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "B638609B654A6F735CA11F4BA449B5BF67060EE0FF2AB4B3BC0D588547F8D88A",
+        "rightSha":  "B7BA57350D80A36B1C756A5B2B2075A8C605D27C2006EA5D24ACFBFC58BC6A80"
+    },
+    {
+        "package":  "Pilandok.Execution.Abstractions",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "91760E8D8357D1632C4D65EC4B442F4CAD4CAD70484827B97E921C6971533173",
+        "rightSha":  "FB62CBB8AB196CD8B06A5024FB50A94071422E4B8241979089ED8F403B966CB4"
+    },
+    {
+        "package":  "Pilandok.Execution",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "20CF05A679486B27867CFDCF1097780892B8A9C992D673DA8AD5BFFEFECA9BE6",
+        "rightSha":  "A25074A86D86B9917C734D822DBF12A4CB881D45418CEDC58B8FB279B98868CF"
+    },
+    {
+        "package":  "Pilandok.Execution",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "844F498374D21D13C2DA0BF920703C0803E79866E0EEBE40154A7A56C939FAAB",
+        "rightSha":  "9B1E0EF4E54E7B62A03042245A3A171C114B884341E530EF7774EB0994823C0E"
+    },
+    {
+        "package":  "Pilandok.Execution.Codex",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "AD6538E8E495164E8E2F5F3052C8DAC04B28A6CA919A81A8D07EEAB82A6DED18",
+        "rightSha":  "D14F05A4567A3C027A21D10DBFCABE68E3DEB97B663E20E9C41BAA72D80E8B46"
+    },
+    {
+        "package":  "Pilandok.Execution.Codex",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "95923486BB3D147A483FAC61DDBFA305EDB3EF1166D77955DD79CEAB08D37419",
+        "rightSha":  "35D8983E5D9C48348AE09F6AFBB752A4A0B9E46E6B351E94BA026687ABC3823B"
+    },
+    {
+        "package":  "Pilandok.Execution.Authorization",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "D6EB67A76E19FF528ECBF311AC6DBD17167395C9AAC7203550D4E329D6601EFF",
+        "rightSha":  "15023F93A514CF9E4E4192F6104066E7AD893E9C520A875704D66382ADF6FB01"
+    },
+    {
+        "package":  "Pilandok.Execution.Authorization",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "5B2763BA8CEE52ED890C60A555103D04FBCB8EB8674A90616A7BE2B8815720BF",
+        "rightSha":  "46EA896C5A62760798FFBDA8F6B0D30E80C3ED5126868BDC4DA71421474F3843"
+    },
+    {
+        "package":  "Pilandok.Planning",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "15F6CAD1B0956BFA3DFAFA7C8EFF8C5A94236F9D35D0DBDE3AAF65CFD8AF37D1",
+        "rightSha":  "A8AD3C8D8B24C792FC2B2CFE1D46B951237AB7F2177436BCAFA842022FCBE2D8"
+    },
+    {
+        "package":  "Pilandok.Planning",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "6B5240A47F21276437B62193851484E72FFF5F5E8E1C064D1689FF7F9C66E57C",
+        "rightSha":  "0B1C99E0E061E24212A52CBE488723C179EB6D1EE5CAC8D56026EE6C8869F365"
+    },
+    {
+        "package":  "Pilandok.Planning.AI",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "79E0B07F139423179994E66E0908267D993665AB6B876221B21F971F408B0362",
+        "rightSha":  "8F97397BDE87452B96D697FFDB78E776AE289ADE3C0875CBB9D4B56C124597E1"
+    },
+    {
+        "package":  "Pilandok.Planning.AI",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "1B6256DC6291BD5C12FBDEA130C1487E94672E4224A442CCF116B2AC031955B3",
+        "rightSha":  "B577BAB98A58F8147BD2E6902406DFF70C8C1FD9FD8ACB6B2C46CAE1558050C8"
+    },
+    {
+        "package":  "Pilandok.Planning.Durable",
+        "tfm":  "net8.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "0B7CDD1CE67A6B4A39820D752700FCD44C9479E9750AED7FAB54ECD8C2E1AA42",
+        "rightSha":  "C8C909A198DBC1CD0C8C2236ED9F2FEEA10D1BBB791EE1CCC1FE1AA8DBC9AE77"
+    },
+    {
+        "package":  "Pilandok.Planning.Durable",
+        "tfm":  "net10.0",
+        "exit":  0,
+        "findings":  0,
+        "leftSha":  "304945153D107B6D9EAD01E7B365841C2C4348528D5771E967212D6E1A522FDB",
+        "rightSha":  "0ED9F6977E48A0E76B677F7F6554FCA5F21C4996AF8D21860404C82835AF6F35"
+    }
+]

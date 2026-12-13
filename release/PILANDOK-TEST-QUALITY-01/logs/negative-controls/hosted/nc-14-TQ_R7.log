@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Pilandok.Execution.Abstractions -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Abstractions/bin/Debug/net10.0/Pilandok.Execution.Abstractions.dll
+  Pilandok.Execution -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution/bin/Debug/net10.0/Pilandok.Execution.dll
+  Pilandok.Execution.Authorization -> /home/runner/work/pilandok/pilandok/src/Pilandok.Execution.Authorization/bin/Debug/net10.0/Pilandok.Execution.Authorization.dll
+  Pilandok.Execution.Authorization.Tests -> /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll
+Test run for /home/runner/work/pilandok/pilandok/tests/Pilandok.Execution.Authorization.Tests/bin/Debug/net10.0/Pilandok.Execution.Authorization.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.78]     Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R7_Decode_refuses_an_unsupported_shape_with_its_reason [FAIL]
+  Failed Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R7_Decode_refuses_an_unsupported_shape_with_its_reason [81 ms]
+  Error Message:
+   Expected exception message to match the equivalent of "*not a supported Hufu authority context*", but "The execution attachment value is not a Hufu authority context." does not.
+
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.CollectingAssertionStrategy.ThrowIfAny(IDictionary`2 context)
+   at FluentAssertions.Execution.AssertionScope.Dispose()
+   at FluentAssertions.Specialized.ExceptionAssertions`1.ExceptionMessageAssertion.Execute(IEnumerable`1 messages, String expectation, String because, Object[] becauseArgs)
+   at FluentAssertions.Specialized.ExceptionAssertions`1.ExceptionMessageAssertion.Execute(IEnumerable`1 messages, String expectation, String because, Object[] becauseArgs)
+   at FluentAssertions.Specialized.ExceptionAssertions`1.WithMessage(String expectedWildcardPattern, String because, Object[] becauseArgs)
+   at Pilandok.Execution.Authorization.Tests.TqRemediationWitnessTests.TQ_R7_Decode_refuses_an_unsupported_shape_with_its_reason() in /_/tests/Pilandok.Execution.Authorization.Tests/TqRemediationWitnessTests.cs:line 143
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 91 ms - Pilandok.Execution.Authorization.Tests.dll (net10.0)

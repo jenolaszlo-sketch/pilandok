@@ -1,0 +1,5 @@
+﻿Could not resolve reference 'Pilandok.Execution.dll' directly or transitively referenced by 'D:\temp\PILANDOK-TEST-QUALITY-01\nuget-preview7-extracted\Pilandok.Execution.Authorization\lib\net8.0\Pilandok.Execution.Authorization.dll' in any of the provided search directories.
+Could not resolve reference 'Penghou.Hufu.dll' directly or transitively referenced by 'D:\temp\PILANDOK-TEST-QUALITY-01\nuget-preview7-extracted\Pilandok.Execution.Authorization\lib\net8.0\Pilandok.Execution.Authorization.dll' in any of the provided search directories.
+Could not resolve reference 'Pilandok.Execution.Abstractions.dll' directly or transitively referenced by 'D:\temp\PILANDOK-TEST-QUALITY-01\nuget-preview7-extracted\Pilandok.Execution.Authorization\lib\net8.0\Pilandok.Execution.Authorization.dll' in any of the provided search directories.
+Could not resolve reference 'Penghou.Hufu.dll' directly or transitively referenced by 'D:\temp\pilandok-pub01-clone\src\Pilandok.Execution.Authorization\bin\Release\net8.0\Pilandok.Execution.Authorization.dll' in any of the provided search directories.
+APICompat ran successfully without finding any breaking changes.
