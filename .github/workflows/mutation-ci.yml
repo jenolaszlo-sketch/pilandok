@@ -1,7 +1,8 @@
 name: Mutation qualification
 
 # Activated under PILANDOK-TEST-QUALITY-01 (owner-authorized for mutation
-# campaigns only). This workflow NEVER publishes packages, never pushes to
+# campaigns only) and continued under PILANDOK-TEST-QUALITY-REMEDIATION-01.
+# This workflow NEVER publishes packages, never pushes to
 # NuGet, and never creates releases. Publication workflows remain disabled.
 
 on:
@@ -28,7 +29,13 @@ on:
       - 'Directory.Build.props'
       - '.github/workflows/mutation-ci.yml'
   push:
-    branches: [commission/pilandok-test-quality-01]
+    branches: [commission/pilandok-test-quality-01, commission/pilandok-test-quality-remediation-01]
+
+env:
+  # Evidence tree of the active commission on this branch. The predecessor
+  # tree release/PILANDOK-TEST-QUALITY-01 is inherited unchanged and remains
+  # the W2/W3 fixture set for the verifier witnesses.
+  COMMISSION: PILANDOK-TEST-QUALITY-REMEDIATION-01
 
 permissions:
   contents: read
@@ -63,19 +70,27 @@ jobs:
 
       - name: Mutation smoke (M1)
         run: |
-          pwsh -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode || 'smoke' }} -Commission PILANDOK-TEST-QUALITY-01
+          pwsh -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode || 'smoke' }} -Commission ${{ env.COMMISSION }}
 
       - name: Upload raw mutation reports
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mutation-smoke-${{ github.run_id }}
-          path: release/PILANDOK-TEST-QUALITY-01/logs/mutation/**
+          path: release/${{ env.COMMISSION }}/logs/mutation/**
           if-no-files-found: error
+
+      - name: Upload engine scratch fallback
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mutation-smoke-scratch-${{ github.run_id }}
+          path: StrykerOutput/**
+          if-no-files-found: warn
 
       - name: Independent reconciliation
         run: |
-          $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          $dir = "release/${{ env.COMMISSION }}/logs/mutation"
           $mode = '${{ github.event.inputs.mode }}'
           if (-not $mode) { $mode = 'smoke' }
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }} -ExpectedComponents $mode -Strict
@@ -222,19 +237,30 @@ jobs:
 
       - name: Mutation campaign (${{ github.event.inputs.mode }})
         run: |
-          pwsh -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode }} -Commission PILANDOK-TEST-QUALITY-01
+          pwsh -File mutation/run-mutation.ps1 -Mode ${{ github.event.inputs.mode }} -Commission ${{ env.COMMISSION }}
 
       - name: Upload raw mutation reports
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mutation-campaign-${{ github.event.inputs.mode }}-${{ github.run_id }}
-          path: release/PILANDOK-TEST-QUALITY-01/logs/mutation/**
+          path: release/${{ env.COMMISSION }}/logs/mutation/**
           if-no-files-found: error
+
+      - name: Upload engine scratch fallback
+        # Safety net added under PILANDOK-TEST-QUALITY-REMEDIATION-01: even if
+        # the in-repo retention step ever fails, the raw StrykerOutput tree is
+        # preserved (run 49152301586 lost its per-mutant report this way).
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mutation-campaign-scratch-${{ github.run_id }}
+          path: StrykerOutput/**
+          if-no-files-found: warn
 
       - name: Independent reconciliation
         run: |
-          $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          $dir = "release/${{ env.COMMISSION }}/logs/mutation"
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 0) { Write-Error ("reconciliation failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0
@@ -244,7 +270,7 @@ jobs:
       - name: Quality baseline regression check
         run: |
           $ErrorActionPreference = 'Continue'
-          $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          $dir = "release/${{ env.COMMISSION }}/logs/mutation"
           pwsh -File mutation/Test-QualityBaseline.ps1 -CampaignRoot $dir
           if ($LASTEXITCODE -ne 0) { Write-Error ("quality baseline check failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0

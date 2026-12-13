@@ -44,6 +44,26 @@ $config = switch ($Mode) {
 }
 $args = @('dotnet-stryker', '-s', 'Pilandok.slnx', '-f', $config)
 if ($Since) { $args += "--since:$Since" }
+function Invoke-Engine {
+    # Runs the engine with Start-Process + file redirection instead of a
+    # pipeline. A `dotnet ... | Tee-Object` pipeline can hang forever on
+    # Windows when a grandchild process inherits the stdout handle after the
+    # engine exits (observed in PILANDOK-TEST-QUALITY-01 Windows run
+    # 49152301586: engine finished 19:57:23Z, runner step still in_progress
+    # at cancellation ~52 min later, Retention-Step never ran, per-mutant
+    # report lost). File redirection detaches the engine from any pipe, so
+    # $proc.ExitCode is available immediately after -Wait and retention always
+    # executes. Engine stderr is still captured (threshold-break "Crashing..."
+    # message included), and the exit code is still propagated at the end.
+    param([string[]]$EngineArgs)
+    $out = $log + '.engine.out'
+    if (Test-Path $out) { Remove-Item $out -Force }
+    $proc = Start-Process -FilePath 'dotnet' -ArgumentList $EngineArgs -NoNewWindow `
+        -RedirectStandardOutput $out -RedirectStandardError ($out + '.err') -Wait -PassThru
+    Get-Content $out -ErrorAction SilentlyContinue | Tee-Object -FilePath $log -Append
+    Get-Content ($out + '.err') -ErrorAction SilentlyContinue | Tee-Object -FilePath $log -Append
+    return $proc.ExitCode
+}
 function Retention-Step {
     param([string]$Which, [string]$DestName)
     $out = Join-Path $repo 'StrykerOutput'
@@ -67,16 +87,14 @@ if ($Mode -eq 'full') {
         $cconfig = 'mutation/' + $cm + '.json'
         if (-not (Test-Path (Join-Path $repo $cconfig))) { $cconfig = 'mutation/stryker.' + $cm + '.json' }
         "full-part=$cm started=$(Get-Date -Format o)" | Tee-Object -FilePath $log -Append
-        dotnet dotnet-stryker -s Pilandok.slnx -f $cconfig 2>&1 | Tee-Object -FilePath $log -Append
-        $partExit = $LASTEXITCODE
+        $partExit = Invoke-Engine -EngineArgs @('dotnet-stryker', '-s', 'Pilandok.slnx', '-f', $cconfig)
         "full-part=$cm exit=$partExit" | Tee-Object -FilePath $log -Append
         if ($partExit -ne 0) { $engineExit = $partExit }
         Retention-Step -Which $cm -DestName ("reports-" + $cm)
     }
     "exit=$engineExit" | Tee-Object -FilePath $log -Append
 } else {
-    dotnet @args 2>&1 | Tee-Object -FilePath $log -Append
-    $engineExit = $LASTEXITCODE
+    $engineExit = Invoke-Engine -EngineArgs $args
     "exit=$engineExit" | Tee-Object -FilePath $log -Append
     Retention-Step -Which $Mode -DestName ("reports-" + $Mode)
 }
