@@ -139,6 +139,13 @@ foreach ($report in $reports) {
     if ($mutantTotal -eq 0) {
         Exit-Reconcile 1 ('empty population in ' + $name + ' (mis-scoped mutate filter or engine failure) - an empty result cannot qualify as a successful campaign')
     }
+    $tested = 0
+    foreach ($executedStatus in @('Killed', 'Survived', 'Timeout', 'NoCoverage')) {
+        if ($counts.ContainsKey($executedStatus)) { $tested = $tested + $counts[$executedStatus] }
+    }
+    if ($tested -eq 0) {
+        Exit-Reconcile 1 ('no executed population in ' + $name + ' (mutants generated: ' + $mutantTotal + ', tested: 0 - mis-scoped campaign cannot qualify as evidence)')
+    }
 
     $component = [string]$report.component
     if (-not $component) { $component = 'unknown' }
