@@ -40,6 +40,7 @@ concurrency:
 jobs:
   # Tier-2 bounded smoke run: one file, fast. Ordinary PR/push gate.
   smoke:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -75,7 +76,9 @@ jobs:
       - name: Independent reconciliation
         run: |
           $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
-          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          $mode = '${{ github.event.inputs.mode }}'
+          if (-not $mode) { $mode = 'smoke' }
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }} -ExpectedComponents $mode -Strict
           if ($LASTEXITCODE -ne 0) { Write-Error ("reconciliation failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0
         shell: pwsh
@@ -84,6 +87,7 @@ jobs:
   # fingerprint, and a missing component must each fail reconciliation.
   # Script-only (no product build); runs on every qualifying PR/push.
   witnesses:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

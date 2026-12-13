@@ -10,10 +10,10 @@ Framework: `dotnet-stryker` 5.2.0, pinned in `.config/dotnet-tools.json`
 | M1 smoke | `stryker.smoke.json` | one file (`HufuExecutionAttachment.cs`) — toolchain validation |
 | M2 security | `stryker.security-codex.json`, `stryker.security-authorization.json` | all Codex / Authorization sources (F1–F7 trust boundaries) |
 | M3 project | `stryker.project-execution.json`, `stryker.project-execution-abstractions.json`, `stryker.project-planning.json`, `stryker.project-planning-ai.json`, `stryker.project-planning-durable.json` | runtime+Abstractions; Planning core, AI, Durable (AI/Durable added by PILANDOK-TEST-QUALITY-01) |
-| M4 full | `stryker.full.json` | all seven production projects (expensive; scheduled/release only) |
+| M4 full | all seven component configs, executed sequentially by the runner (`-Mode full`) | aggregate across every production component (expensive; scheduled/release only) |
 | M5 incremental | any config + `--since:<committish>` | changed files only; never report as full qualification |
 
-`-Mode full` uses solution-wide mutation (`mutate: src/**/*.cs`); `-Mode project-planning-ai` / `-Mode project-planning-durable` are per-project configs added by PILANDOK-TEST-QUALITY-01 (they previously had no mutation scope). Publish/report path is selectable with `-Commission <ID>` (default `IDENTITY-01`); the runner writes a machine-readable `manifest.json` (commit, tool/SDK/OS fingerprint, per-report SHA-256) for independent reconciliation.
+`-Mode project-planning-ai` / `-Mode project-planning-durable` are per-project configs added by PILANDOK-TEST-QUALITY-01 (they previously had no mutation scope). `-Mode full` executes the seven component configs sequentially and retains one report set per component (solution-wide mutate filtering produced an empty population under Stryker.NET 5.2.0; the verifier rejects empty populations). Publish/report path is selectable with `-Commission <ID>` (default `IDENTITY-01`); the runner writes a machine-readable `manifest.json` (commit, tool/SDK/OS fingerprint, per-report SHA-256) for independent reconciliation.
 
 ## Result reconciliation
 

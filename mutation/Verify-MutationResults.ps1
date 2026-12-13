@@ -136,6 +136,9 @@ foreach ($report in $reports) {
     if ($statusSum -ne $mutantTotal) {
         Exit-Reconcile 1 ('arithmetic mismatch in ' + $name + ': statuses sum ' + $statusSum + ' != ' + $mutantTotal)
     }
+    if ($mutantTotal -eq 0) {
+        Exit-Reconcile 1 ('empty population in ' + $name + ' (mis-scoped mutate filter or engine failure) - an empty result cannot qualify as a successful campaign')
+    }
 
     $component = [string]$report.component
     if (-not $component) { $component = 'unknown' }

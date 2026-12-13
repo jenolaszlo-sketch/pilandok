@@ -38,26 +38,52 @@ $config = switch ($Mode) {
 }
 $args = @('dotnet-stryker', '-s', 'Pilandok.slnx', '-f', $config)
 if ($Since) { $args += "--since:$Since" }
-dotnet @args 2>&1 | Tee-Object -FilePath $log -Append
-"exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
-# Retain and hash the newest report set
-$out = Join-Path $repo 'StrykerOutput'
-if (Test-Path $out) {
+function Retention-Step {
+    param([string]$Which, [string]$DestName)
+    $out = Join-Path $repo 'StrykerOutput'
+    if (-not (Test-Path $out)) { return }
     $latest = Get-ChildItem $out | Sort-Object Name -Descending | Select-Object -First 1
-    $dest = Join-Path $logDir ("reports-" + $Mode)
+    if (-not $latest) { return }
+    $dest = Join-Path $logDir $DestName
     Copy-Item $latest.FullName $dest -Recurse -Force
     Get-ChildItem $dest -Recurse -File | Sort-Object FullName | ForEach-Object {
         "{0} {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash, $_.FullName.Substring($dest.Length + 1)
     } | Tee-Object -FilePath $log -Append
-    # Machine-readable execution fingerprint (PILANDOK-TEST-QUALITY-01):
-    # commit + tool + SDK + OS binding for every retained report.
+}
+
+if ($Mode -eq 'full') {
+    # M4 full = the seven component configs executed sequentially, one retained
+    # report set each. (Solution-wide "mutate: src/**/*.cs" produced an EMPTY
+    # population under Stryker.NET 5.2.0 - infrastructure finding recorded in
+    # D-TQ07/D-TQ10; verifier now rejects empty populations.)
+    $componentModes = @('security-codex', 'security-authorization', 'project-execution', 'project-execution-abstractions', 'project-planning', 'project-planning-ai', 'project-planning-durable')
+    foreach ($cm in $componentModes) {
+        $cconfig = 'mutation/' + $cm + '.json'
+        if (-not (Test-Path (Join-Path $repo $cconfig))) { $cconfig = 'mutation/stryker.' + $cm + '.json' }
+        "full-part=$cm started=$(Get-Date -Format o)" | Tee-Object -FilePath $log -Append
+        dotnet dotnet-stryker -s Pilandok.slnx -f $cconfig 2>&1 | Tee-Object -FilePath $log -Append
+        "full-part=$cm exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
+        Retention-Step -Which $cm -DestName ("reports-" + $cm)
+    }
+    "exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
+} else {
+    dotnet @args 2>&1 | Tee-Object -FilePath $log -Append
+    "exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
+    Retention-Step -Which $Mode -DestName ("reports-" + $Mode)
+}
+# Machine-readable execution fingerprint (PILANDOK-TEST-QUALITY-01):
+# commit + tool + SDK + OS binding for every retained report (all reports-* dirs).
+if (Test-Path $logDir) {
     $reports = @()
-    foreach ($f in (Get-ChildItem $dest -Filter '*.json' -Recurse -File | Where-Object { $_.Name -match '^mutation-report.*\.json$' })) {
-        $component = if ($f.Name -match '^mutation-report-(.+)\.json$') { $matches[1] } else { $Mode }
-        $reports += [PSCustomObject]@{
-            file = $f.FullName.Substring($logDir.Length + 1).Replace('\', '/')
-            component = $component
-            sha256 = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
+    foreach ($d in (Get-ChildItem $logDir -Directory | Where-Object { $_.Name -like 'reports-*' })) {
+        $folderComponent = $d.Name -replace '^reports-', ''
+        foreach ($f in (Get-ChildItem $d.FullName -Filter '*.json' -Recurse -File | Where-Object { $_.Name -match '^mutation-report.*\.json$' })) {
+            $component = if ($f.Name -match '^mutation-report-(.+)\.json$') { $matches[1] } else { $folderComponent }
+            $reports += [PSCustomObject]@{
+                file = $f.FullName.Substring($logDir.Length + 1).Replace('\', '/')
+                component = $component
+                sha256 = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
+            }
         }
     }
     $tools = @()
