@@ -6,16 +6,16 @@
 .DESCRIPTION
   Recomputes outcome populations directly from the engine's JSON reports
   (schemaVersion 2: files[] -> mutants[]) and independently verifies:
-    * manifest integrity (commit/tool/SDK/OS fingerprint binding, report hashes)
-    * source binding (manifest commit must equal the expected commit)
+    * manifest integrity (commit/tool fingerprint binding, report hashes)
+    * source binding (manifest commit equals the expected commit)
     * JSON well-formedness (truncated/malformed reports are rejected)
-    * internal arithmetic (sum of per-mutant statuses == total mutants)
+    * internal arithmetic (sum of per-mutant statuses equals total)
     * verbatim native status preservation (unknown statuses stay visible)
     * component completeness (missing components block aggregate claims)
 
 .EXAMPLE
-  powershell -File mutation/Verify-MutationResults.ps1 -LogDir StrykerOutput/latest
-  powershell -File mutation/Verify-MutationResults.ps1 -LogDir X -ExpectedComponents Abstractions,Execution -Strict
+  pwsh -File mutation/Verify-MutationResults.ps1 -LogDir StrykerOutput/latest
+  pwsh -File mutation/Verify-MutationResults.ps1 -LogDir X -ExpectedComponents Abstractions,Execution -Strict
 
 .ExitCodes
   0 = reconciled; 1 = integrity/arithmetic/malformed failure;
@@ -29,108 +29,166 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$known = @('Killed', 'Survived', 'Timeout', 'NoCoverage', 'CompileError', 'Ignored', 'RuntimeError')
+$knownStatuses = @('Killed', 'Survived', 'Timeout', 'NoCoverage', 'CompileError', 'Ignored', 'RuntimeError')
 
-function Fail([int]$Code, [string]$Message) {
-    Write-Output ("RECONCILE-FAIL[{0}] {1}" -f $Code, $Message)
+function Exit-Reconcile([int]$Code, [string]$Message) {
+    $line = 'RECONCILE-FAIL[{0}] {1}' -f $Code, $Message
+    Write-Output $line
     exit $Code
 }
 
-if (-not (Test-Path -LiteralPath $LogDir -PathType Container)) { Fail 1 ("LogDir not found: " + $LogDir) }
+if (-not (Test-Path -LiteralPath $LogDir -PathType Container)) {
+    Exit-Reconcile 1 ('LogDir not found: ' + $LogDir)
+}
+
 $manifestPath = Join-Path $LogDir 'manifest.json'
-if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { Fail 1 'manifest.json missing (no execution fingerprint)' }
+if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) {
+    Exit-Reconcile 1 'manifest.json missing (no execution fingerprint)'
+}
 
 $manifest = $null
-try { $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json } catch { Fail 1 ('manifest.json malformed: ' + $_.Exception.Message) }
-foreach ($req in 'commit', 'tools', 'commitTimeUtc') {
-    if (-not $manifest.$req) { Fail 1 ('manifest missing required field: ' + $req) }
+try {
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+} catch {
+    Exit-Reconcile 1 'manifest.json malformed'
+}
+
+foreach ($field in @('commit', 'tools', 'commitTimeUtc')) {
+    if (-not $manifest.$field) {
+        Exit-Reconcile 1 ('manifest missing required field: ' + $field)
+    }
 }
 
 if (-not $ExpectedCommit) {
-    try { $ExpectedCommit = (git rev-parse HEAD) 2>$null } catch { $ExpectedCommit = $null }
+    try {
+        $ExpectedCommit = (git rev-parse HEAD) 2>$null
+    } catch {
+        $ExpectedCommit = $null
+    }
 }
-if ($ExpectedCommit -and $manifest.commit -ne $ExpectedCommit) {
-    Fail 2 ('manifest commit ' + $manifest.commit + ' != expected commit ' + $ExpectedCommit)
+if ($ExpectedCommit -and ($manifest.commit -ne $ExpectedCommit)) {
+    Exit-Reconcile 2 ('manifest commit ' + $manifest.commit + ' != expected commit ' + $ExpectedCommit)
 }
 
 $reports = @($manifest.reports)
-if ($reports.Count -eq 0) { Fail 1 'manifest lists no reports' }
+if ($reports.Count -eq 0) {
+    Exit-Reconcile 1 'manifest lists no reports'
+}
 
-$result = [ordered]@{}
-$result.generatedUtc = [DateTimeOffset]::UtcNow.ToString('o')
-$result.manifestCommit = $manifest.commit
-$result.expectedCommit = $ExpectedCommit
-$result.components = @{}
-$result.totals = @{ Killed = 0; Survived = 0 }
-$result.uncategorized = 0
-$result.unknownStatuses = @()
+$totalKilled = 0
+$totalSurvived = 0
+$components = @{}
+$unknownStatuses = @()
 
-foreach ($r in $reports) {
-    $name = $r.file
-    if (-not $name) { Fail 1 ('manifest report row without file: ' + ($r | ConvertTo-Json -Compress))) }
+foreach ($report in $reports) {
+    $name = [string]$report.file
+    if (-not $name) {
+        Exit-Reconcile 1 'manifest report row without file'
+    }
     $path = Join-Path $LogDir $name
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { Fail 1 ('report file missing: ' + $name) }
-    if ($r.sha256) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+        Exit-Reconcile 1 ('report file missing: ' + $name)
+    }
+    if ($report.sha256) {
         $actual = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
-        if ($actual -ine $r.sha256) { Fail 1 ('report hash mismatch: ' + $name) }
+        if ($actual -ine $report.sha256) {
+            Exit-Reconcile 1 ('report hash mismatch: ' + $name)
+        }
     }
     $raw = Get-Content -LiteralPath $path -Raw
     $doc = $null
-    try { $doc = $raw | ConvertFrom-Json } catch { Fail 1 ('report JSON malformed: ' + $name) }
-    if (-not $doc.files) { Fail 1 ('report has no files[] structure: ' + $name) }
-    if ($doc.schemaVersion -ne '2') { Fail 1 ('unsupported schemaVersion: ' + $name) }
+    try {
+        $doc = $raw | ConvertFrom-Json
+    } catch {
+        Exit-Reconcile 1 ('report JSON malformed: ' + $name)
+    }
+    if (-not $doc.files) {
+        Exit-Reconcile 1 ('report has no files[] structure: ' + $name)
+    }
+    if ([string]$doc.schemaVersion -ne '2') {
+        Exit-Reconcile 1 ('unsupported schemaVersion: ' + $name)
+    }
 
     $counts = @{}
-    $total = 0
-    foreach ($f in $doc.files.PSObject.Properties) {
-        if (-not $f.Value.mutants) { continue }
-        foreach ($m in $f.Value.mutants) {
-            if (-not $m.status) { Fail 1 ('mutant without status in ' + $name + ' id=' + $m.id) }
-            $s = [string]$m.status
-            $total++
-            if ($counts.ContainsKey($s)) { $counts[$s]++ } else { $counts[$s] = 1 }
-            if ($known -notcontains $s -and $result.unknownStatuses -notcontains $s) { $result.unknownStatuses += $s }
+    $mutantTotal = 0
+    foreach ($file in $doc.files.PSObject.Properties) {
+        if (-not $file.Value.mutants) { continue }
+        foreach ($m in $file.Value.mutants) {
+            if (-not $m.status) {
+                Exit-Reconcile 1 ('mutant without status in ' + $name + ' id=' + $m.id)
+            }
+            $status = [string]$m.status
+            $mutantTotal = $mutantTotal + 1
+            if ($counts.ContainsKey($status)) {
+                $counts[$status] = $counts[$status] + 1
+            } else {
+                $counts[$status] = 1
+            }
+            if (($knownStatuses -notcontains $status) -and ($unknownStatuses -notcontains $status)) {
+                $unknownStatuses += $status
+            }
         }
     }
-    $sum = 0
-    foreach ($k in $counts.Keys) { $sum += $counts[$k] }
-    if ($sum -ne $total) { Fail 1 ('arithmetic mismatch in ' + $name + ': statuses sum ' + $sum + ' != ' + $total) }
-
-    $component = if ($r.component) { [string]$r.component } else { 'unknown' }
-    $killed = 0; $survived = 0
-    if ($counts.ContainsKey('Killed')) { $killed = $counts['Killed']; $result.totals.Killed += $killed }
-    if ($counts.ContainsKey('Survived')) { $survived = $counts['Survived']; $result.totals.Survived += $survived }
-    $dkr = if (($killed + $survived) -gt 0) { [math]::Round(100.0 * $killed / ($killed + $survived), 2) } else { 0 }
-
-    $result.components[$component] = [ordered]@{
-        report = $name
-        total = $total
-        statuses = $counts
-        definitiveKillRatio = $dkr
+    $statusSum = 0
+    foreach ($key in $counts.Keys) {
+        $statusSum = $statusSum + $counts[$key]
     }
+    if ($statusSum -ne $mutantTotal) {
+        Exit-Reconcile 1 ('arithmetic mismatch in ' + $name + ': statuses sum ' + $statusSum + ' != ' + $mutantTotal)
+    }
+
+    $component = [string]$report.component
+    if (-not $component) { $component = 'unknown' }
+
+    $killed = 0
+    $survived = 0
+    if ($counts.ContainsKey('Killed')) { $killed = $counts['Killed']; $totalKilled = $totalKilled + $killed }
+    if ($counts.ContainsKey('Survived')) { $survived = $counts['Survived']; $totalSurvived = $totalSurvived + $survived }
+    $dkr = 0.0
+    if (($killed + $survived) -gt 0) { $dkr = [math]::Round(100.0 * $killed / ($killed + $survived), 2) }
+
+    $entry = @{}
+    $entry.report = $name
+    $entry.total = $mutantTotal
+    $entry.statuses = $counts
+    $entry.definitiveKillRatio = $dkr
+    $components[$component] = $entry
 }
 
-$denom = $result.totals.Killed + $result.totals.Survived
-$result.communityDefinitiveKillRatio = if ($denom -gt 0) { [math]::Round(100.0 * $result.totals.Killed / $denom, 2) } else { 0 }
+$denominator = $totalKilled + $totalSurvived
+$communityDkr = 0.0
+if ($denominator -gt 0) { $communityDkr = [math]::Round(100.0 * $totalKilled / $denominator, 2) }
 
 $missing = @()
 if ($ExpectedComponents) {
-    foreach ($c in $ExpectedComponents) {
-        if (-not $result.components.ContainsKey($c)) { $missing += $c }
+    foreach ($component in $ExpectedComponents) {
+        if (-not $components.ContainsKey($component)) { $missing += $component }
     }
 }
-$result.missingComponents = $missing
-$result.complete = ($missing.Count -eq 0)
 
-if ($result.unknownStatuses.Count -gt 0 -and $Strict) {
-    Fail 1 ('unknown native statuses present (must remain visible, Strict set): ' + ($result.unknownStatuses -join ','))
+if (($unknownStatuses.Count -gt 0) -and $Strict) {
+    Exit-Reconcile 1 ('unknown native statuses present (Strict): ' + ($unknownStatuses -join ','))
 }
 
-$outPath = Join-Path $LogDir 'reconciliation.json'
-$result | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $outPath
+$recon = @{}
+$recon.generatedUtc = [DateTimeOffset]::UtcNow.ToString('o')
+$recon.manifestCommit = [string]$manifest.commit
+$recon.expectedCommit = [string]$ExpectedCommit
+$recon.communityDefinitiveKillRatio = $communityDkr
+$recon.totals = @{ Killed = $totalKilled; Survived = $totalSurvived }
+$recon.unknownStatuses = $unknownStatuses
+$recon.missingComponents = $missing
+$recon.complete = ($missing.Count -eq 0)
+$recon.components = $components
+$recon | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $LogDir 'reconciliation.json')
 
-Write-Output ('components=' + $result.components.Count + ' killed=' + $result.totals.Killed + ' survived=' + $result.totals.Survived + ' DKR=' + $result.communityDefinitiveKillRatio + '% unknown=' + $result.unknownStatuses.Count + ' missing=' + $missing.Count)
-if ($Strict -and $missing.Count -gt 0) { Fail 3 ('incomplete component population: ' + ($missing -join ',')) }
-if ($missing.Count -gt 0) { Write-Output ('RECONCILE-INCOMPLETE (aggregate completeness claims blocked): ' + ($missing -join ',')) }
+$summary = 'components=' + $components.Count + ' killed=' + $totalKilled + ' survived=' + $totalSurvived + ' DKR=' + $communityDkr + '% unknown=' + $unknownStatuses.Count + ' missing=' + $missing.Count
+Write-Output $summary
+if ($Strict -and ($missing.Count -gt 0)) {
+    Exit-Reconcile 3 ('incomplete component population: ' + ($missing -join ','))
+}
+if ($missing.Count -gt 0) {
+    Write-Output ('RECONCILE-INCOMPLETE (aggregate completeness claims blocked): ' + ($missing -join ','))
+}
 Write-Output 'RECONCILE-OK'
 exit 0
