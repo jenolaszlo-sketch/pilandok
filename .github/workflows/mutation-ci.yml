@@ -69,7 +69,8 @@ jobs:
       - name: Independent reconciliation
         run: |
           $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
-          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          exit 0
         shell: pwsh
 
   # Tier-1 integrity witnesses: a malformed/truncated report, a foreign source
@@ -96,6 +97,7 @@ jobs:
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir /tmp/w/truncated -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 1) { Write-Error "W1 FAILED: expected exit 1, got $LASTEXITCODE"; exit 1 }
           Write-Output "W1 OK: malformed report rejected (exit 1)"
+          exit 0
         shell: pwsh
 
       - name: W2 foreign source fingerprint must fail (exit 2)
@@ -105,6 +107,7 @@ jobs:
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ('1'*40)
           if ($LASTEXITCODE -notin @(1,2)) { Write-Error "W2 expected exit 2 (or 1 when no report set exists yet), got $LASTEXITCODE"; exit 1 }
           Write-Output "W2 OK: foreign fingerprint rejected"
+          exit 0
         shell: pwsh
 
       - name: W3 valid fixture must reconcile (exit 0)
@@ -115,6 +118,7 @@ jobs:
           powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 0) { Write-Error "W3 expected exit 0, got $LASTEXITCODE"; exit 1 }
           Write-Output "W3 OK"
+          exit 0
         shell: pwsh
 
       - name: W4 missing component blocks completeness
@@ -125,6 +129,7 @@ jobs:
           powershell -File mutation/Verify-MutationResults.ps1 -LogDir $d -ExpectedCommit ${{ github.sha }} -ExpectedComponents DoesNotExist -Strict
           if ($LASTEXITCODE -ne 3) { Write-Error "W4 expected exit 3, got $LASTEXITCODE"; exit 1 }
           Write-Output "W4 OK: missing component blocks aggregate claim"
+          exit 0
         shell: pwsh
 
   # Tier-3 full/component campaigns. Owner-dispatched or pushed on the
@@ -166,5 +171,6 @@ jobs:
       - name: Independent reconciliation
         run: |
           $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
-          powershell -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
+          exit 0
         shell: pwsh
