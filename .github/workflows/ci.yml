@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,6 +33,13 @@ jobs:
           else
             mkdir -p /tmp/pilandok-ci
           fi
+        shell: bash
+
+      - name: Record toolchain
+        run: |
+          dotnet --version
+          dotnet --list-sdks
+          dotnet --list-runtimes
         shell: bash
 
       - name: Set temp environment variables (Windows)
