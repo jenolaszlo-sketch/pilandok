@@ -13,8 +13,14 @@ param(
     [string]$Since,
     [string]$Commission = 'IDENTITY-01'
 )
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
+# NOTE: 'Continue' is deliberate. With 'Stop', a native command that writes to
+# stderr (Stryker does this when the score falls below the configured break
+# threshold) aborts the script before the reports are retained, which is how
+# the first Windows campaign lost its report. The engine exit code is captured
+# explicitly and propagated at the end, so a failing campaign still fails CI.
 $scriptStart = [DateTimeOffset]::UtcNow
+$engineExit = 0
 $repo = Split-Path -Parent $PSScriptRoot
 $scratch = if ($env:PILANDOK_MUTATION_TMP) { $env:PILANDOK_MUTATION_TMP } else { Join-Path ([IO.Path]::GetTempPath()) 'pilandok-mutation-tmp' }
 New-Item -ItemType Directory -Force -Path $scratch | Out-Null
@@ -62,13 +68,16 @@ if ($Mode -eq 'full') {
         if (-not (Test-Path (Join-Path $repo $cconfig))) { $cconfig = 'mutation/stryker.' + $cm + '.json' }
         "full-part=$cm started=$(Get-Date -Format o)" | Tee-Object -FilePath $log -Append
         dotnet dotnet-stryker -s Pilandok.slnx -f $cconfig 2>&1 | Tee-Object -FilePath $log -Append
-        "full-part=$cm exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
+        $partExit = $LASTEXITCODE
+        "full-part=$cm exit=$partExit" | Tee-Object -FilePath $log -Append
+        if ($partExit -ne 0) { $engineExit = $partExit }
         Retention-Step -Which $cm -DestName ("reports-" + $cm)
     }
-    "exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
+    "exit=$engineExit" | Tee-Object -FilePath $log -Append
 } else {
     dotnet @args 2>&1 | Tee-Object -FilePath $log -Append
-    "exit=$LASTEXITCODE" | Tee-Object -FilePath $log -Append
+    $engineExit = $LASTEXITCODE
+    "exit=$engineExit" | Tee-Object -FilePath $log -Append
     Retention-Step -Which $Mode -DestName ("reports-" + $Mode)
 }
 # Machine-readable execution fingerprint (PILANDOK-TEST-QUALITY-01):
@@ -105,3 +114,5 @@ if (Test-Path $logDir) {
     }
     $manifest | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $logDir 'manifest.json')
 }
+"runner-exit=$engineExit" | Tee-Object -FilePath $log -Append
+exit $engineExit

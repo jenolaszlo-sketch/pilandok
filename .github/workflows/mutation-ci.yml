@@ -145,6 +145,16 @@ jobs:
           exit 0
         shell: pwsh
 
+      # The recorded baseline is only enforceable if its arithmetic is real.
+      - name: W5 quality baseline must validate
+        run: |
+          $ErrorActionPreference = 'Continue'
+          pwsh -File mutation/Test-QualityBaseline.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Error "W5 FAILED: baseline invalid (exit $LASTEXITCODE)"; exit 1 }
+          Write-Output "W5 OK: baseline counts, DKR, framework scores and statuses are consistent"
+          exit 0
+        shell: pwsh
+
   # Tier-1 self-check: a witness that cannot fail is not evidence. Injects one
   # deliberate defect per control, requires the targeted test to fail, and
   # restores every file (hash-verified). Authorization component only, so the
@@ -227,5 +237,15 @@ jobs:
           $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
           if ($LASTEXITCODE -ne 0) { Write-Error ("reconciliation failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
+          exit 0
+
+      # A campaign that measures below the recorded baseline, or a population
+      # that drifted, fails the run instead of quietly updating a number.
+      - name: Quality baseline regression check
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $dir = 'release/PILANDOK-TEST-QUALITY-01/logs/mutation'
+          pwsh -File mutation/Test-QualityBaseline.ps1 -CampaignRoot $dir
+          if ($LASTEXITCODE -ne 0) { Write-Error ("quality baseline check failed with exit " + $LASTEXITCODE); exit $LASTEXITCODE }
           exit 0
         shell: pwsh
