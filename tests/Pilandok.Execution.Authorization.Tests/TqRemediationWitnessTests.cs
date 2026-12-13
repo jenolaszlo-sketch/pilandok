@@ -105,6 +105,25 @@ public sealed class TqRemediationWitnessTests
         outcome.ReasonCode.Should().Be("qingniao.start-authority-unavailable");
     }
 
+    // ---- preflight diagnostics: the refusal names what was wrong ----
+
+    [Fact]
+    public async Task TQ_R5_A_malformed_derivation_command_is_denied_with_its_cause()
+    {
+        var store = new FakeDerivationStore();
+
+        // A control character in the parent grant label passes the preflight
+        // context's bounds but is not a bounded Hufu token: the command is
+        // malformed and the start must be denied with the cause, never sent to
+        // the store.
+        var decision = await Preflight(store).PreflightAsync(
+            CreateContext(parentGrantId: "grant\u0001parent"), TestContext.Current.CancellationToken);
+
+        decision.Status.Should().Be(DelegationAuthorityPreflightStatus.Deny);
+        decision.Reason.Should().Contain("The derivation command is malformed");
+        store.Calls.Should().Be(0);
+    }
+
     // ---- attachment decode/encode diagnostics ----
 
     [Fact]

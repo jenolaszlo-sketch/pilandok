@@ -254,7 +254,8 @@ public sealed class TqContractWitnessTests
 
         var act = () => HufuExecutionAttachment.Encode(delegation, generation, emptyFieldContext);
 
-        act.Should().Throw<ArgumentException>("an empty authority context field must never reach the encoded value");
+        act.Should().Throw<ArgumentException>("an empty authority context field must never reach the encoded value")
+            .WithMessage("*authority context field*");
     }
 
     private static (string Delegation, string Generation) Binding() =>
