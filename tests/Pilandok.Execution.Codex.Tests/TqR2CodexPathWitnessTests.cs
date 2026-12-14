@@ -213,25 +213,28 @@ public sealed class TqR2CodexPathWitnessTests
     }
 
     [Fact]
-    public void TQR_PHYS03_Dangling_link_still_reports_its_target()
+    public void TQR_PHYS03_Dangling_link_reports_target_and_is_refused_end_to_end()
     {
         var root = NewDir();
         try
         {
+            var outside = Path.Combine(Path.GetTempPath(), "tqr-path-outside-" + Guid.NewGuid().ToString("N"));
             var link = Path.Combine(root, "dangling");
             try
             {
-                File.CreateSymbolicLink(link, Path.Combine(root, "never-created"));
+                File.CreateSymbolicLink(link, outside);
             }
             catch (Exception exception) when (exception is UnauthorizedAccessException or IOException or PlatformNotSupportedException)
             {
                 return; // link creation privileged on this host; covered on Linux CI
             }
 
-            PhysicalWorkspaceFileSystem.Instance.GetLinkTarget(link).Should().NotBeNull(
-                "a dangling link must still report its target so escapes are refused before execution");
-            PhysicalWorkspaceFileSystem.Instance.GetFinalTarget(link).Should().BeNull(
-                "the final target of a dangling link does not exist");
+            var fs = PhysicalWorkspaceFileSystem.Instance;
+            fs.GetLinkTarget(link).Should().Be(outside,
+                "a dangling link must still report its exact target so escapes are refused before execution");
+            var act = () => WorkspacePathResolution.ResolveAndValidate(link, root, fs);
+            act.Should().Throw<ArgumentException>(
+                "a dangling link resolving outside the approved root must be refused");
         }
         finally { TryDelete(root); }
     }
@@ -295,23 +298,26 @@ public sealed class TqR2CodexPathWitnessTests
         var root = NewDir();
         try
         {
-            var outside = Path.Combine(root, "outside");
+            // The escape target is a SIBLING of the root, genuinely outside it.
+            var outside = Path.Combine(Path.GetTempPath(), "tqr-path-outside-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(outside);
             var work = Path.Combine(root, "work");
             var link = Path.Combine(root, "linked");
             try
             {
                 Directory.CreateDirectory(work);
-                File.CreateSymbolicLink(link, outside);
+                Directory.CreateSymbolicLink(link, outside);
             }
             catch (Exception exception) when (exception is UnauthorizedAccessException or IOException or PlatformNotSupportedException)
             {
+                TryDelete(outside);
                 return;
             }
 
             var act = () => new CodexExecOptions("p", link, root);
             act.Should().Throw<ArgumentException>(
                 "a workspace that is a link resolving outside the approved root must be refused at admission");
+            TryDelete(outside);
         }
         finally { TryDelete(root); }
     }
