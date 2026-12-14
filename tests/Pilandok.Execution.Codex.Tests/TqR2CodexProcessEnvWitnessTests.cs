@@ -234,7 +234,7 @@ public sealed class TqR2CodexProcessEnvWitnessTests
         var lines = await DrainAsync(process, ct);
         var exit = await process.WaitForExitAsync(ct);
 
-        lines.Should().OnlyContain(line => string.IsNullOrWhiteSpace(line),
+        string.Join("\n", lines).Should().BeNullOrWhiteSpace(
             "EOF on stdin makes the echo process exit immediately; no prompt is echoed");
         exit.Should().Be(0);
     }
