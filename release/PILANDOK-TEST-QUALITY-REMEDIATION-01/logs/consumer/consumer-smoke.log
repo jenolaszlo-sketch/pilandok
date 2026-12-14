@@ -1,0 +1,11 @@
+PACK dotnet pack Pilandok.slnx -c Release -> local feed (7 packages at 0.1.0-preview.7)
+  Pilandok.Execution.0.1.0-preview.7.nupkg  215137 bytes
+  Pilandok.Execution.Abstractions.0.1.0-preview.7.nupkg  198414 bytes
+  Pilandok.Execution.Authorization.0.1.0-preview.7.nupkg  30185 bytes
+  Pilandok.Execution.Codex.0.1.0-preview.7.nupkg  118351 bytes
+  Pilandok.Planning.0.1.0-preview.7.nupkg  183206 bytes
+  Pilandok.Planning.AI.0.1.0-preview.7.nupkg  96972 bytes
+  Pilandok.Planning.Durable.0.1.0-preview.7.nupkg  39860 bytes
+CONSUMER BUILD dotnet build ConsumerSmoke.csproj -c Release : 0 errors
+CONSUMER RUN dotnet run : exit 0
+  smoke ok: identity=00000000-0000-0000-0000-000000000001 options=True policy=10
