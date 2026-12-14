@@ -1,0 +1,27 @@
+{
+  "unknownStatuses": [],
+  "components": {
+    "project-planning-durable": {
+      "definitiveKillRatio": 42.54,
+      "statuses": {
+        "Killed": 57,
+        "Survived": 77,
+        "Timeout": 2,
+        "Ignored": 27,
+        "CompileError": 7
+      },
+      "report": "reports-project-planning-durable/reports/mutation-report.json",
+      "total": 170
+    }
+  },
+  "missingComponents": [],
+  "communityDefinitiveKillRatio": 42.54,
+  "totals": {
+    "Killed": 57,
+    "Survived": 77
+  },
+  "generatedUtc": "2026-12-14T01:22:52.4473214+00:00",
+  "manifestCommit": "0182141769ffd32e74eb76131b52fe1b77c7b9c3",
+  "complete": true,
+  "expectedCommit": "0182141769ffd32e74eb76131b52fe1b77c7b9c3"
+}

@@ -67,6 +67,55 @@ public sealed class TqR2DurableWitnessTests : IDisposable
         }
         """;
 
+    private static string V3AddDsl() => $$"""
+        workflow implementation(input: string) -> string {
+          activity implement_a = activity "{{ActivityRef("1", 'a')}}" (task: input;) -> string;
+          activity implement_b = activity "{{ActivityRef("1", 'a')}}" (task: implement_a;) -> string;
+          activity implement_c = activity "{{ActivityRef("1", 'a')}}" (task: implement_b;) -> string;
+          activity implement_d = activity "{{ActivityRef("1", 'a')}}" (task: implement_c;) -> string;
+          return implement_d;
+        }
+        """;
+
+    private static WorkflowPatch AddDPatch() => new()
+    {
+        BaseDesignFingerprint = "tqr-base",
+        DerivedFromArtifacts = [],
+        Rationale = "Add persistence implementation.",
+        AddSteps =
+        [
+            new PlanningStep
+            {
+                Id = "implement_d",
+                Title = "Implement persistence",
+                DependsOn = ["implement_c"],
+                RequiredArtifacts = [],
+                AcceptanceCriteria = [],
+            },
+        ],
+        ReplaceSteps = [],
+        RemoveStepIds = [],
+        AddBindings =
+        [
+            new PlanningNodeBinding
+            {
+                StepId = "implement_d",
+                Binding = new PlanningBinding
+                {
+                    Role = "implement",
+                    Capability = "code.modify",
+                    ModelProfile = "implementation",
+                    ContextArtifacts = [],
+                    Descriptor = new DescriptorReference(
+                        DescriptorKind.Activity, "guyabano.execute", "1",
+                        new ContentDigest("sha256", "descriptor/v1", Digest('a'))),
+                },
+            },
+        ],
+        ReplaceBindings = [],
+        DependencyEdits = [],
+    };
+
     private static WorkflowPatch AddPatch() => new()
     {
         BaseDesignFingerprint = "tqr-base",
@@ -298,6 +347,190 @@ public sealed class TqR2DurableWitnessTests : IDisposable
         observed.EvidenceSummary.Should().Contain("…[truncated]");
         observed.EvidenceSummary.Length.Should().BeLessThanOrEqualTo(
             "failed: ".Length + 500 + "…[truncated]".Length);
+    }
+
+    // ------------------------------------------------------ batch 2 witnesses
+
+    [Theory]
+    [InlineData(0, "workflowId")]
+    [InlineData(1, "dsl")]
+    [InlineData(2, "inputJson")]
+    public async Task TQR_DUR10_Ensure_guards_carry_the_exact_parameter_name(int which, string paramName)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        var args = new string?[] { WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal") };
+        args[which] = null;
+        var act = () => host.EnsureWorkflowAsync(args[0]!, args[1]!, args[2]!, ct);
+        (await act.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be(paramName);
+
+        args = [WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal")];
+        args[which] = "";
+        act = () => host.EnsureWorkflowAsync(args[0]!, args[1]!, args[2]!, ct);
+        (await act.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be(paramName);
+    }
+
+    [Theory]
+    [InlineData(0, "workflowId")]
+    [InlineData(1, "version")]
+    [InlineData(2, "dsl")]
+    public async Task TQR_DUR11_Register_guards_carry_the_exact_parameter_name(int which, string paramName)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+        var args = new string?[] { WorkflowId, "2", V1Dsl() };
+        args[which] = null;
+        var act = () => host.RegisterAsync(args[0]!, args[1]!, args[2]!, ct);
+        (await act.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be(paramName);
+    }
+
+    [Fact]
+    public async Task TQR_DUR12_Observe_and_ExecuteRevision_guards_carry_exact_parameter_names()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+
+        var observe = () => host.ObserveAsync(null!, ct);
+        (await observe.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be("workflowId");
+
+        var revision = () => host.ExecuteRevisionAsync(null!, V1Dsl(), AddPatch(), ct);
+        (await revision.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be("workflowId");
+        var revisionDsl = () => host.ExecuteRevisionAsync(WorkflowId, "  ", AddPatch(), ct);
+        (await revisionDsl.Should().ThrowAsync<ArgumentException>()).Which.ParamName.Should().Be("dsl");
+        var revisionPatch = () => host.ExecuteRevisionAsync(WorkflowId, V1Dsl(), null!, ct);
+        (await revisionPatch.Should().ThrowAsync<ArgumentNullException>()).Which.ParamName.Should().Be("patch");
+    }
+
+    [Fact]
+    public async Task TQR_DUR13_Ensure_is_idempotent_for_a_tracked_workflow()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+
+        var first = await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+        var callsAfterFirst = harness.Activity.Calls.Count;
+        var second = await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+
+        second.Should().Be(first, "a tracked workflow returns the current snapshot without re-running");
+        harness.Activity.Calls.Should().HaveCount(callsAfterFirst, "no activity re-executes on the idempotent path");
+        second.WorkflowVersion.Should().Be("1");
+        second.IsComplete.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task TQR_DUR14_Observe_unknown_workflow_fails_with_the_exact_message()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+
+        var act = () => host.ObserveAsync("no-such-workflow", ct);
+        (await act.Should().ThrowAsync<InvalidOperationException>()).Which.Message.Should().Be(
+            "Unknown workflow 'no-such-workflow'; ensure it before observing.");
+    }
+
+    [Fact]
+    public async Task TQR_DUR15_Non_compiling_dsl_fails_with_diagnostics()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+
+        var act = () => host.EnsureWorkflowAsync(WorkflowId, "this is not fuwen", "{}", ct);
+        var exception = (await act.Should().ThrowAsync<InvalidOperationException>()).Which;
+        exception.Message.Should().StartWith("Revision does not compile: ");
+        exception.Message.Should().MatchRegex(@"[A-Z]+[-_]?[0-9]+:",
+            "the message carries the compiler diagnostic code and text");
+    }
+
+    [Fact]
+    public async Task TQR_DUR16_Revisions_increment_sequentially_across_multiple_patches()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+
+        var second = await host.ExecuteRevisionAsync(WorkflowId, V2AddDsl(), AddPatch(), ct);
+        second.WorkflowVersion.Should().Be("2");
+
+        var third = await host.ExecuteRevisionAsync(WorkflowId, V3AddDsl(), AddDPatch(), ct);
+        third.WorkflowVersion.Should().Be("3", "each executable change derives version = previous + 1");
+        third.EvidenceSummary.Should().StartWith("v3: [implement_d] forked at '");
+    }
+
+    [Fact]
+    public async Task TQR_DUR17_Fork_point_is_the_earliest_affected_surviving_node_path()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+        var callsBefore = harness.Activity.Calls.Count;
+
+        var result = await host.ExecuteRevisionAsync(WorkflowId, V2AddDsl(), AddPatch(), ct);
+
+        var newCall = harness.Activity.Calls.Skip(callsBefore).Single();
+        var newNodePath = newCall[(newCall.LastIndexOf('/') + 1)..];
+        newNodePath.Should().Be("implement_c");
+        result.EvidenceSummary.Should().Contain($"forked at '{newCall}'",
+            "the fork point is the structural path of the earliest affected surviving node");
+    }
+
+    [Fact]
+    public async Task TQR_DUR18_Registered_revision_makes_the_matching_patch_idle()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), JsonSerializer.Serialize("goal"), ct);
+
+        await host.RegisterAsync(WorkflowId, "2", V2AddDsl(), ct);
+        var callsBefore = harness.Activity.Calls.Count;
+
+        var result = await host.ExecuteRevisionAsync(WorkflowId, V2AddDsl(), AddPatch(), ct);
+
+        // The tracked run is still v1's; a fingerprint-identical candidate is
+        // idle and reports the tracked version, unchanged.
+        result.WorkflowVersion.Should().Be("1");
+        result.EvidenceSummary.Should().Be("v1: no executable change from patch [implement_c]; version unchanged");
+        harness.Activity.Calls.Should().HaveCount(callsBefore);
+    }
+
+    [Theory]
+    [InlineData(1488, false)]
+    [InlineData(1489, true)]
+    public async Task TQR_DUR19_Evidence_truncation_boundary_is_exact(int inputLength, bool truncated)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var harness = await Harness.CreateAsync(_root, ct);
+        var host = harness.Host(Catalogue());
+        // The workflow chains implement_a -> implement_b, so the final output
+        // string is "done-done-<input>"; its JSON form has length input + 12.
+        // EvidenceMaxCharacters = 1500, so input 1488 -> 1500 (kept whole),
+        // input 1489 -> 1501 (truncated at 1500 + marker).
+        var input = JsonSerializer.Serialize(new string('x', inputLength));
+
+        var snapshot = await host.EnsureWorkflowAsync(WorkflowId, V1Dsl(), input, ct);
+
+        snapshot.EvidenceSummary.Should().StartWith("completed; output: \"done-");
+        if (truncated)
+        {
+            snapshot.EvidenceSummary.Should().EndWith("…[truncated]");
+            snapshot.EvidenceSummary.Length.Should().Be("completed; output: ".Length + 1500 + "…[truncated]".Length);
+        }
+        else
+        {
+            snapshot.EvidenceSummary.Should().NotContain("…[truncated]");
+            snapshot.EvidenceSummary.Should().EndWith("\"");
+            snapshot.EvidenceSummary.Length.Should().Be("completed; output: ".Length + 1500);
+        }
     }
 
     private static string CallName(string structuralPath) =>
