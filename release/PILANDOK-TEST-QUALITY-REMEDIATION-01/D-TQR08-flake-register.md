@@ -1,0 +1,50 @@
+# D-TQR08 — Infrastructure Flake and Loss Register
+
+Commission: PILANDOK-TEST-QUALITY-REMEDIATION-01
+
+## 1. Ordinary-test gate flakes on the hosted single runner (no measurement taken)
+
+All campaign dispatches run an "Ordinary tests before mutation" gate
+(`dotnet test Pilandok.slnx --configuration Release`) before mutation. The
+following dispatches lost the gate to flaky pre-existing real-process /
+filesystem tests; **no mutation measurement was taken and none was
+manufactured** — each was re-dispatched per protocol.
+
+| Run | Component | Commit | Flaky test (pre-existing) | Note |
+|-----|-----------|--------|---------------------------|------|
+| 49333666762 | security-codex | c0800f6 | `TQR_REAL05_Dispose_kills_a_blocked_child_instead_of_hanging` | net10.0 only; net8.0 passed in the same run |
+| 49379399925 | security-codex | 362720a7 | `TQR_ADM05_Executable_appearing_at_launch_is_refused` | no `File.Exists` visibility at launch; production logic confirms rooted+absent+unbound is a no-op, so the witness file was invisible on the runner |
+| 49415967017 | security-codex | 3a8f920a | `CodexWorkspaceTests.Accepts_nested_workspace_through_interior_link` | interior-link resolution on the hosted runner |
+| 49318901865 | project-planning-durable | 9da24f3 | `TQR_REAL02_Without_a_prompt_stdin_is_closed_at_spawn_so_the_child_ends` | net10.0 only; net8.0 passed in the same run |
+
+Each flake was observed in exactly one target framework or one test per run,
+with the rest of the 1 400+ test solution green in the same run; the same runs
+pass on re-dispatch (runs 49388172082, 49416690651, 49324516534,
+49324523936, and the durable R4 round 49398359961).
+
+## 2. Local-host observations of the same class
+
+- The same real-process tests (`TQR_REAL02`, `TQR_REAL05`,
+  `TQR_ENV01`-family) flake on the local Windows host under parallel load.
+- The commission negative-control harness therefore uses a **per-control
+  baseline** (each witness proven green immediately before its own injection)
+  rather than a whole-suite baseline, so an unrelated flake cannot either
+  block or fake the control evidence (D-TQR07).
+
+## 3. Earlier infrastructure losses (predecessor + this commission, recorded)
+
+| Event | Loss | Handling |
+|-------|------|----------|
+| Runner SIGTERM (143) on a hosted campaign | engine log lost | re-dispatched |
+| Missing log blob (404) for a failed job | log lost | recorded as infra loss; no evidence reconstructed |
+| Run 49152301586 | per-mutant report lost | workflow hardened (`mutation-campaign-scratch-<run>` artifact) |
+| Windows run 49152301586 | reconciled at engine-aggregate level only | documented in D-TQR02; Windows re-measurement deferred to Phase D/E |
+
+## 4. Non-chased items
+
+- `TQR_REAL02`/`TQR_REAL05` timing hardening was evaluated and not pursued:
+  they are predecessor-owned real-process witnesses whose contract is
+  unchanged; the flakes are environmental and resolve on re-dispatch.
+- The guarded `response is null` paths in the Baize streaming adapters remain
+  E2 (unreachable through `CompleteStreamingAsync`, which always returns a
+  response); they are classified, not chased.
