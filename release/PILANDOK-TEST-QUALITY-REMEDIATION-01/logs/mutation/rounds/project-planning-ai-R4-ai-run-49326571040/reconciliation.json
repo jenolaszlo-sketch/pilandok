@@ -1,0 +1,27 @@
+{
+  "components": {
+    "project-planning-ai": {
+      "definitiveKillRatio": 71.73,
+      "statuses": {
+        "Ignored": 66,
+        "Survived": 119,
+        "CompileError": 27,
+        "Killed": 302,
+        "Timeout": 4
+      },
+      "total": 518,
+      "report": "reports-project-planning-ai/reports/mutation-report.json"
+    }
+  },
+  "communityDefinitiveKillRatio": 71.73,
+  "complete": true,
+  "unknownStatuses": [],
+  "totals": {
+    "Survived": 119,
+    "Killed": 302
+  },
+  "expectedCommit": "ee48173c6ad80f852c2b04f9cae717ab92fd3adc",
+  "missingComponents": [],
+  "generatedUtc": "2026-12-14T16:26:43.3224577+00:00",
+  "manifestCommit": "ee48173c6ad80f852c2b04f9cae717ab92fd3adc"
+}
