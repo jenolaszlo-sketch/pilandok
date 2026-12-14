@@ -1,0 +1,71 @@
+{
+  "commission": "PILANDOK-TEST-QUALITY-REMEDIATION-01",
+  "framework": "net10.0",
+  "generatedUtc": "2026-12-14T23:22:53.2913931Z",
+  "baseline": "each witness under control was executed green before its own injection (per-control baseline)",
+  "controls": [
+    {
+      "Id": "NC-R01",
+      "Outcome": "DETECTED",
+      "Defect": "A non-rooted CLI resolution returns early again, skipping the launch-time schema verification (the defect this commission fixed)",
+      "Test": "TQR_ADM12",
+      "TestExit": 1,
+      "RestoredHash": "4c78e240d1fe3e5ac8b67c4d0922fbd3822dcae6ed50e4316fad5e4dbb26f24d",
+      "HashVerified": true
+    },
+    {
+      "Id": "NC-R02",
+      "Outcome": "DETECTED",
+      "Defect": "Usage-limit phrase is only recognized from index 1, so a message starting with the phrase is classified as a generic remote error",
+      "Test": "TQR_ADP30",
+      "TestExit": 1,
+      "RestoredHash": "b25d3bb82f2ba31f1935afdc62354610c8b1ec59d7f9001df0ce76762b9e05ab",
+      "HashVerified": true
+    },
+    {
+      "Id": "NC-R03",
+      "Outcome": "DETECTED",
+      "Defect": "Failure-text truncation becomes exclusive, truncating a failure that is exactly at the configured bound",
+      "Test": "TQR_AI76",
+      "TestExit": 1,
+      "RestoredHash": "fc018ee93f90f9ed7bd5eb9397e9b7b4a65589bf4df8802db024e0acd8c4b809",
+      "HashVerified": true
+    },
+    {
+      "Id": "NC-R04",
+      "Outcome": "DETECTED",
+      "Defect": "Token-bound conjunction becomes a disjunction, so any reported-token revision is reported as exhausted",
+      "Test": "TQR_LP56",
+      "TestExit": 1,
+      "RestoredHash": "f4c46a40031cf811be12f5abf979241c990d5163fed37e1f608c11e3cc4997ce",
+      "HashVerified": true
+    },
+    {
+      "Id": "NC-R05",
+      "Outcome": "DETECTED",
+      "Defect": "Conditional then-branches are no longer flattened, so a fork point inside a then branch is unreachable",
+      "Test": "TQR_DUR32",
+      "TestExit": 1,
+      "RestoredHash": "b7bb1548d5a7066610b077802b1dac610bb548c6f2c242be2c481aa824090c2a",
+      "HashVerified": true
+    },
+    {
+      "Id": "NC-R06",
+      "Outcome": "DETECTED",
+      "Defect": "New catalog records are prepended instead of appended, inverting the durable index order",
+      "Test": "TQR_PL91",
+      "TestExit": 1,
+      "RestoredHash": "e5ef8720c7abbf4652948c95cb746e7a625bc7f332f7576702948e7def77df26",
+      "HashVerified": true
+    },
+    {
+      "Id": "NC-R07",
+      "Outcome": "DETECTED",
+      "Defect": "The repository-root escape guard is removed, so a reference escaping the root resolves instead of being refused",
+      "Test": "TQR_PL109",
+      "TestExit": 1,
+      "RestoredHash": "afff4a89963757d0b94caa19edfd57637f3937f2740558ed126f01d8c96c333c",
+      "HashVerified": true
+    }
+  ]
+}
