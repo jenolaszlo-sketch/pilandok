@@ -1,0 +1,156 @@
+[
+    {
+        "path":  "src/Pilandok.Execution/PublicAPI.Shipped.txt",
+        "tagLines":  84,
+        "headLines":  84,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution/PublicAPI.Unshipped.txt",
+        "tagLines":  278,
+        "headLines":  278,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution.Abstractions/PublicAPI.Shipped.txt",
+        "tagLines":  714,
+        "headLines":  714,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution.Abstractions/PublicAPI.Unshipped.txt",
+        "tagLines":  64,
+        "headLines":  64,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution.Authorization/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution.Authorization/PublicAPI.Unshipped.txt",
+        "tagLines":  14,
+        "headLines":  14,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution.Codex/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Execution.Codex/PublicAPI.Unshipped.txt",
+        "tagLines":  213,
+        "headLines":  213,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Planning/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Planning/PublicAPI.Unshipped.txt",
+        "tagLines":  860,
+        "headLines":  860,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Planning.AI/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Planning.AI/PublicAPI.Unshipped.txt",
+        "tagLines":  300,
+        "headLines":  300,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Planning.Durable/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    },
+    {
+        "path":  "src/Pilandok.Planning.Durable/PublicAPI.Unshipped.txt",
+        "tagLines":  6,
+        "headLines":  6,
+        "missingCount":  0,
+        "addedCount":  0,
+        "status":  "OK",
+        "missing":  [
+
+                    ]
+    }
+]
