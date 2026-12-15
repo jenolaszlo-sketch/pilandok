@@ -10,6 +10,7 @@ namespace Pilandok.Execution.Codex.Tests;
 /// the additional-variable validation contract, and override semantics.
 /// Ambient variables are set and restored per test.
 /// </summary>
+[Collection("CodexHostState")]
 public sealed class TqR2CodexEnvPolicyWitnessTests
 {
     private static readonly string[] WindowsRequired =

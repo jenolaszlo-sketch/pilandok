@@ -11,6 +11,7 @@ namespace Pilandok.Execution.Codex.Tests;
 /// <see cref="ProcessCodexProcessFactory"/> (stdin prompt, exact child
 /// environment, kill/dispose backstop).
 /// </summary>
+[Collection("CodexHostState")]
 public sealed class TqR2CodexProcessEnvWitnessTests
 {
     // ---------------------------------------------------- BoundedLineReader
@@ -178,10 +179,13 @@ public sealed class TqR2CodexProcessEnvWitnessTests
             ? ("cmd.exe", ["/c", "exit 0"])
             : ("/bin/true", []);
 
+    // A bounded child (PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01):
+    // the natural lifetime is 8s so a kill/dispose backstop can be proven
+    // against it in a fraction of that time on any host.
     private static (string Cli, string[] Args) SleepCli() =>
         OperatingSystem.IsWindows()
-            ? ("cmd.exe", ["/c", "ping -n 60 127.0.0.1 >nul"])
-            : ("/bin/sleep", ["60"]);
+            ? ("cmd.exe", ["/c", "ping -n 8 127.0.0.1 >nul"])
+            : ("/bin/sleep", ["8"]);
 
     private static (string Cli, string[] Args) PrintEnvCli(string variable) =>
         OperatingSystem.IsWindows()
@@ -262,7 +266,7 @@ public sealed class TqR2CodexProcessEnvWitnessTests
         process.Kill();
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        timeout.CancelAfter(TimeSpan.FromSeconds(15));
+        timeout.CancelAfter(TimeSpan.FromSeconds(8));
         var exit = await process.WaitForExitAsync(timeout.Token);
         // Killed processes report a signal exit code; the contract is that the
         // wait completes promptly, not the specific code.
@@ -278,12 +282,12 @@ public sealed class TqR2CodexProcessEnvWitnessTests
 
         var sleeper = factory.Start(Invocation(sleepCli, sleepArgs));
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        timeout.CancelAfter(TimeSpan.FromSeconds(15));
+        timeout.CancelAfter(TimeSpan.FromSeconds(4));
         var sw = System.Diagnostics.Stopwatch.StartNew();
         await sleeper.DisposeAsync().AsTask().WaitAsync(timeout.Token);
         sw.Stop();
-        sw.Elapsed.Should().BeLessThan(TimeSpan.FromSeconds(15),
-            "disposal is a backstop kill: it must not wait for the 60s child to exit on its own");
+        sw.Elapsed.Should().BeLessThan(TimeSpan.FromSeconds(4),
+            "disposal is a backstop kill: it must not wait for the 8s child to exit on its own");
     }
 
     [Fact]

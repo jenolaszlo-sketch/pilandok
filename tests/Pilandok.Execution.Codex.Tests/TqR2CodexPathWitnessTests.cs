@@ -11,6 +11,7 @@ namespace Pilandok.Execution.Codex.Tests;
 /// (dangling links, final-target chains, case probing) where the contract is
 /// about the actual OS filesystem.
 /// </summary>
+[Collection("CodexHostState")]
 public sealed class TqR2CodexPathWitnessTests
 {
     // ------------------------------------------------- fake-fs containment
@@ -251,8 +252,16 @@ public sealed class TqR2CodexPathWitnessTests
             var leaf = Path.Combine(root, "leaf");
             try
             {
-                File.CreateSymbolicLink(mid, final);
-                File.CreateSymbolicLink(leaf, mid);
+                // The chain resolves to a directory, so both links are
+                // directory links. On Windows a file-typed reparse point
+                // aimed at a directory target cannot be resolved by
+                // ResolveLinkTarget (it throws), which made this witness
+                // fail deterministically on hosted Windows runners while
+                // passing on hosts that tolerated the type mismatch.
+                // Directory-typed links are correct on every platform and
+                // preserve the chain-resolution contract under test.
+                Directory.CreateSymbolicLink(mid, final);
+                Directory.CreateSymbolicLink(leaf, mid);
             }
             catch (Exception exception) when (exception is UnauthorizedAccessException or IOException or PlatformNotSupportedException)
             {

@@ -1,3 +1,4 @@
+using System.IO;
 using FluentAssertions;
 
 namespace Pilandok.Execution.Codex.Tests;
@@ -10,6 +11,7 @@ namespace Pilandok.Execution.Codex.Tests;
 /// <c>Reason</c> token, the exact refusal message shape, or the exact child
 /// environment dictionary - never private implementation state.
 /// </summary>
+[Collection("CodexHostState")]
 public sealed class TqR2CodexWitnessTests
 {
     // The contractual platform-required allowlist, pinned independently of the
@@ -212,10 +214,37 @@ public sealed class TqR2CodexWitnessTests
         {
             var cli = CreateCliFile(root, "v1");
             var options = new CodexExecOptions("p", work, root, cliPath: cli);
-            using var lockStream = new FileStream(cli, FileMode.Open, FileAccess.Read, FileShare.None);
-            var act = () => options.ValidateExecutableBeforeLaunch();
-            var exception = act.Should().Throw<ExecutableRefusedException>().Which;
-            exception.Reason.Should().Be("executable-unreadable");
+
+            // Cross-platform determinism for "unreadable": the contract is
+            // that an unreadable executable is refused, not that one specific
+            // IO mechanism produces it. Windows enforces FileShare.None
+            // exclusively; Unix advisory locking is not enforced, so the
+            // permission bits are made the mechanism there. Both produce the
+            // UnauthorizedAccessException/IOException the admission classifies
+            // as executable-unreadable. The file is readable at admission (it
+            // is hashed then) and made unreadable only for the launch check.
+            if (OperatingSystem.IsWindows())
+            {
+                using var lockStream = new FileStream(cli, FileMode.Open, FileAccess.Read, FileShare.None);
+                var act = () => options.ValidateExecutableBeforeLaunch();
+                var exception = act.Should().Throw<ExecutableRefusedException>().Which;
+                exception.Reason.Should().Be("executable-unreadable");
+            }
+            else
+            {
+                File.SetUnixFileMode(cli, UnixFileMode.None);
+                try
+                {
+                    var act = () => options.ValidateExecutableBeforeLaunch();
+                    var exception = act.Should().Throw<ExecutableRefusedException>().Which;
+                    exception.Reason.Should().Be("executable-unreadable");
+                }
+                finally
+                {
+                    File.SetUnixFileMode(cli, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                }
+            }
+
         }
         finally
         {
@@ -344,10 +373,30 @@ public sealed class TqR2CodexWitnessTests
             var schema = Path.Combine(root, "schema.json");
             File.WriteAllText(schema, """{"type":"object"}""");
             var options = new CodexExecOptions("p", work, root, cliPath: cli, outputSchemaPath: schema);
-            using var lockStream = new FileStream(schema, FileMode.Open, FileAccess.Read, FileShare.None);
-            var act = () => options.ValidateExecutableBeforeLaunch();
-            var exception = act.Should().Throw<SchemaRefusedException>().Which;
-            exception.Reason.Should().Be("schema-unreadable");
+
+            // Same cross-platform mechanism as TQR_ADM02: an exclusive handle
+            // on Windows, permission bits on Unix.
+            if (OperatingSystem.IsWindows())
+            {
+                using var lockStream = new FileStream(schema, FileMode.Open, FileAccess.Read, FileShare.None);
+                var act = () => options.ValidateExecutableBeforeLaunch();
+                var exception = act.Should().Throw<SchemaRefusedException>().Which;
+                exception.Reason.Should().Be("schema-unreadable");
+            }
+            else
+            {
+                File.SetUnixFileMode(schema, UnixFileMode.None);
+                try
+                {
+                    var act = () => options.ValidateExecutableBeforeLaunch();
+                    var exception = act.Should().Throw<SchemaRefusedException>().Which;
+                    exception.Reason.Should().Be("schema-unreadable");
+                }
+                finally
+                {
+                    File.SetUnixFileMode(schema, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                }
+            }
         }
         finally
         {

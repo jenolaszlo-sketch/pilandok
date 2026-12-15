@@ -8,6 +8,7 @@ namespace Pilandok.Execution.Codex.Tests;
 /// real local child processes (never paid model calls). Shell one-liners are
 /// branched per OS because the suite runs on Windows and Linux.
 /// </summary>
+[Collection("CodexHostState")]
 public sealed class CodexProcessIOTests
 {
     [Fact]
@@ -100,7 +101,7 @@ public sealed class CodexProcessIOTests
     [Fact]
     public async Task Real_child_flooding_stderr_completes_without_deadlock()
     {
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         var ct = timeout.Token;
         var factory = new ProcessCodexProcessFactory();
         await using var process = factory.Start(FloodInvocation());
@@ -124,7 +125,7 @@ public sealed class CodexProcessIOTests
     [Fact]
     public async Task Real_child_huge_newline_free_stdout_stays_bounded()
     {
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         var ct = timeout.Token;
         var factory = new ProcessCodexProcessFactory();
         await using var process = factory.Start(HugeLineInvocation());
@@ -148,7 +149,7 @@ public sealed class CodexProcessIOTests
     [Fact]
     public async Task Kill_exit_and_dispose_races_leave_no_live_child()
     {
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         var ct = timeout.Token;
         var factory = new ProcessCodexProcessFactory();
         var process = factory.Start(SleeperInvocation());
@@ -236,15 +237,17 @@ public sealed class CodexProcessIOTests
     {
         if (OperatingSystem.IsWindows())
         {
+            // Bounded child: the kill races prove disposal releases a live
+            // child without holding the 60s natural lifetime as a lease.
             return new CodexProcessInvocation(
                 "cmd.exe",
-                ["/c", "ping -n 30 127.0.0.1 >nul"],
+                ["/c", "ping -n 5 127.0.0.1 >nul"],
                 Path.GetTempPath());
         }
 
         return new CodexProcessInvocation(
             "/bin/sh",
-            ["-c", "sleep 30"],
+            ["-c", "sleep 5"],
             Path.GetTempPath());
     }
 }

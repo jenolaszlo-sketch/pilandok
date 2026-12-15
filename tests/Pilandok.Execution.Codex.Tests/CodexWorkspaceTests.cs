@@ -174,14 +174,22 @@ public sealed class CodexWorkspaceTests
             Environment.CurrentDirectory = root;
             var options = new CodexExecOptions("do the work", "ws", ".");
 
-            Environment.CurrentDirectory = Path.GetTempPath();
+            // Restore the process-global current directory immediately after
+            // the construction under test: options canonicalize at
+            // construction time, so nothing after this point needs the
+            // shifted directory, and parallel tests must never observe it.
+            Environment.CurrentDirectory = previous;
 
             options.WorkspaceDirectory.Should().Be(Path.Combine(root, "ws"));
             options.ValidateWorkspaceBeforeLaunch().Should().Be(options.WorkspaceDirectory);
         }
         finally
         {
-            Environment.CurrentDirectory = previous;
+            if (Environment.CurrentDirectory != previous)
+            {
+                Environment.CurrentDirectory = previous;
+            }
+
             Directory.Delete(root, recursive: true);
         }
     }
