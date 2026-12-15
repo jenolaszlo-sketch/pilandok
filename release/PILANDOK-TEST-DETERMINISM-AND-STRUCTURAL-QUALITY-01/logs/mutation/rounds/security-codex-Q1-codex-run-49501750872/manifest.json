@@ -1,0 +1,20 @@
+{
+  "commission": "PILANDOK-TEST-QUALITY-REMEDIATION-01",
+  "mode": "security-codex",
+  "commit": "91c7f8d7b604d56719c3e48725fe82343545fdb3",
+  "commitTimeUtc": "2026-12-15T09:09:43.2478130+00:00",
+  "startedUtc": "2026-12-15T08:53:58.5462300+00:00",
+  "tools": [
+    "dotnet-stryker 5.2.0"
+  ],
+  "sdk": "11.0.100",
+  "os": "Ubuntu 26.04.1 LTS",
+  "config": "mutation/stryker.security-codex.json",
+  "reports": [
+    {
+      "file": "reports-security-codex/reports/mutation-report.json",
+      "component": "security-codex",
+      "sha256": "F51E01B66C2673088AA952038086B1A7831D15118B48BB0EF1AC7806993F652C"
+    }
+  ]
+}
