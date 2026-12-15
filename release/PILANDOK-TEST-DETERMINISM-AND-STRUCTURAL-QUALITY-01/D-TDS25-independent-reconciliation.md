@@ -1,0 +1,56 @@
+# D-TDS25 — Independent Mutation Reconciliation Report
+
+Commission: PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01
+
+## 1. Method
+
+Every campaign round was downloaded as a workflow artifact and reconciled
+locally with `mutation/Verify-MutationResults.ps1 -LogDir <dir>
+-ExpectedCommit <sha> -Strict` (pwsh 7). A round is accepted only at exit 0
+with `RECONCILE-OK`, `unknown=0`, `missing=0`, and the manifest's recorded
+commit equal to the intended source revision. The verifier's own witness
+suite (W1-W5) runs on every push and independently proves the reconciler
+rejects malformed reports, foreign fingerprints, missing components and
+baseline drift.
+
+## 2. Rounds reconciled under this commission
+
+| Round | Run | Commit | Mode | Result | Verdict |
+|-------|-----|--------|------|--------|---------|
+| Q1 | 49501750872 | 91c7f8d7 | security-codex | K634/S236 = 72.87 % | RECONCILE-OK |
+| Q2 | 49512471135 | 34c07624 | security-codex | K656/S228 = 74.21 % | RECONCILE-OK |
+| Q3 | 49516846796 | e8286c6 | security-codex | K644/S228 = 73.85 % | RECONCILE-OK |
+| Q4 | 49524318527 | 89e315b | security-codex | K642/S229 = 73.71 % | RECONCILE-OK |
+| D1 | 49519028741 | e893e90 | project-planning-durable | K74/S56 = 56.92 % | RECONCILE-OK (baseline gate failed → deliberate re-baseline → D2) |
+| D2 | 49522911688 | 97badd5 | project-planning-durable | K74/S56 = 56.92 % | RECONCILE-OK |
+| F1-Linux | 49529158559 | 96b002d | full | pending | in progress |
+| F1-Windows | 49529174862 | 96b002d | full | pending | in progress |
+
+## 3. Arithmetic re-derivation (independent)
+
+Each accepted round's DKR was re-derived from the mirrored
+`mutation-report.json` mutant statuses:
+
+- Q2: 656 / (656+228) = 74.21 % ✓
+- Q3: 644 / (644+228) = 73.85 % ✓
+- Q4: 642 / (642+229) = 73.71 % ✓
+- D2: 74 / (74+56) = 56.92 % ✓
+- Inherited: Planning R7 937/1 097 = 85.41 %; Planning.AI R6 352/421 =
+  83.61 %; Codex F2 647/870 = 74.37 % (pre-remediation sample)
+
+## 4. Population accounting
+
+- Execution.Codex: 1 353 generated in every sample (CompileError 243,
+  Ignored 209, Timeout 30-32) — population stable across the determinism
+  remediation.
+- Planning.Durable: 170 → 166 after the approved dead-condition deletion;
+  the drift was detected by the governed baseline gate (NC-T06) and
+  re-baselined deliberately with the reason, round and commit recorded in
+  `quality/component-quality-baseline.json` (`populationHistory`).
+
+## 5. Manifest and digest integrity
+
+Mirrored per-round manifests record tool (`dotnet-stryker 5.2.0`), SDK, OS
+and source revision; report files are retained with their SHA-256 digests
+computed by the retention step. The commission's evidence mirror and the
+`INTEGRITY-MANIFEST.md` extension are completed at closure (D-TDS35).

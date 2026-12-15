@@ -1,0 +1,100 @@
+[
+    {
+        "path":  "src/Pilandok.Execution/PublicAPI.Shipped.txt",
+        "tagLines":  84,
+        "headLines":  84,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution/PublicAPI.Unshipped.txt",
+        "tagLines":  278,
+        "headLines":  278,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution.Abstractions/PublicAPI.Shipped.txt",
+        "tagLines":  714,
+        "headLines":  714,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution.Abstractions/PublicAPI.Unshipped.txt",
+        "tagLines":  64,
+        "headLines":  64,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution.Authorization/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution.Authorization/PublicAPI.Unshipped.txt",
+        "tagLines":  14,
+        "headLines":  14,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution.Codex/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Execution.Codex/PublicAPI.Unshipped.txt",
+        "tagLines":  213,
+        "headLines":  213,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Planning/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Planning/PublicAPI.Unshipped.txt",
+        "tagLines":  860,
+        "headLines":  860,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Planning.AI/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Planning.AI/PublicAPI.Unshipped.txt",
+        "tagLines":  300,
+        "headLines":  300,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Planning.Durable/PublicAPI.Shipped.txt",
+        "tagLines":  0,
+        "headLines":  0,
+        "missing":  0,
+        "added":  0
+    },
+    {
+        "path":  "src/Pilandok.Planning.Durable/PublicAPI.Unshipped.txt",
+        "tagLines":  6,
+        "headLines":  6,
+        "missing":  0,
+        "added":  0
+    }
+]
