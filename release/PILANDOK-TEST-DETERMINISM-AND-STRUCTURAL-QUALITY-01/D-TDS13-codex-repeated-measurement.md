@@ -31,7 +31,7 @@ D-TDS06). Note their commits differ only in evidence/test-assertion commits;
 | Q1 | 49501750872 | 91c7f8d7 | 634 | 236 | 72.87 % | RECONCILE-OK (exit 0, unknown=0, missing=0) |
 | Q2 | 49512471135 | 34c07624 | 656 | 228 | 74.21 % | RECONCILE-OK |
 | Q3 | 49516846796 | e8286c6 | 644 | 228 | 73.85 % | RECONCILE-OK |
-| Q4 | 49524318527 | 89e315b | pending | pending | pending | pending |
+| Q4 | 49524318527 | 89e315b | 642 | 229 | 73.71 % | RECONCILE-OK |
 
 Q1 was measured at the determinism-infrastructure commit (before the phase-F
 witnesses); Q2/Q3/Q4 share the phase-F test suite and are therefore the
@@ -42,13 +42,18 @@ comparable determinism set.
 | Set | Samples | DKR spread |
 |-----|---------|------------|
 | Pre-remediation (identical source, pre-fix tests) | R8, F1, F2 | **5.92 pp** (79.68 / 74.37 / 73.76) |
-| Post-remediation (identical source, fixed tests) | Q2, Q3 | **0.36 pp** (74.21 / 73.85) |
+| Post-remediation (identical source, fixed tests) | Q2, Q3, Q4 | **0.50 pp** (74.21 / 73.85 / 73.71) |
 
-The deterministic partition collapsed the spread by a factor of ~16. Q4
-completes the three-sample set. Residual variance is now at the level of
-individual-mutant flips in the real-process partition (register format
-maintained in `survivors/variance-register-*`), which is documented rather
-than tolerated silently.
+**Determinism established:** the deterministic partition collapsed the
+spread by a factor of ~12 across three comparable hosted samples, all
+reconciled RECONCILE-OK with 0 unknown / 0 missing.
+The conservative (lowest) comparable measurement is **73.71 %**; it is the
+value used for gate evaluation. Residual variance is at the level of
+individual-mutant flips in the real-process partition; the register format
+is maintained (`survivors/variance-register-codex-R8-F1-F2.csv` extended per
+sample) and any residual instability is documented rather than tolerated
+silently. The 90 % Critical gate is **not met** (gap −16.29 pp); the
+remaining killable population is quantified in D-TDS18/D-TDS32.
 
 ## 4. Interpretation rules
 
