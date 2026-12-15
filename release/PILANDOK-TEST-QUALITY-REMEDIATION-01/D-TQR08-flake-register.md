@@ -17,6 +17,19 @@ manufactured** — each was re-dispatched per protocol.
 | 49415967017 | security-codex | 3a8f920a | `CodexWorkspaceTests.Accepts_nested_workspace_through_interior_link` | interior-link resolution on the hosted runner |
 | 49318901865 | project-planning-durable | 9da24f3 | `TQR_REAL02_Without_a_prompt_stdin_is_closed_at_spawn_so_the_child_ends` | net10.0 only; net8.0 passed in the same run |
 
+### 1a. Earlier events recorded during the predecessor phase (carried forward)
+
+These were recorded in the predecessor-era rounds log and are carried into
+this register for completeness; all were re-dispatched, and no measurement was
+taken from a failed gate.
+
+| Run | Component | Flaky test / loss | Note |
+|-----|-----------|-------------------|------|
+| 49179077236 | campaign | runner SIGTERM (143) | engine log lost; re-dispatched |
+| 49195695127 / 49195692861 | campaign | missing log blob (404) | job log lost; recorded as infra loss, no evidence reconstructed |
+| 49284792194 | campaign | `TQR_PHYS07` net10.0 flake | the `response is null`-style guards are unreachable via the Baize streaming extension (E2, D-TQR09) |
+| 49288686742 | push smoke | `Kill_exit_and_dispose_races` net8.0 flake | push-gate only; no measurement affected |
+
 Each flake was observed in exactly one target framework or one test per run,
 with the rest of the 1 400+ test solution green in the same run; the same runs
 pass on re-dispatch (runs 49388172082, 49416690651, 49324516534,

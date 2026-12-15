@@ -45,7 +45,7 @@ numerator/denominator (see D-TQR12).
 | Planning | R7 49400609680 | 1097 | 160 | 85.41 % | 62 | ~90 | ~8 |
 | Planning.AI | R6 49403649808 | 421 | 69 | 83.61 % | 17 | ~45 | ~7 |
 | Planning.Durable | R4 49398359961 | 134 | 57 | 57.46 % | 25 | ~32 | 0 |
-| Execution.Codex | R7 49388172082 | 867 | 214 | 75.32 % | 30 | ~110 | ~74 |
+| Execution.Codex | R8 49416690651 | 871 | 177 | 79.68 % | 30 | ~100 | ~47 |
 
 Counts for the E2/E3 column are per-file line analyses of the surviving
 mutants (each survivor's replacement and reachability reviewed against the
@@ -54,22 +54,52 @@ time of measurement after the last remediation batch for that component.
 
 ## 3. Gate-blocking arithmetic (honest ceiling statement)
 
-- **Planning.Durable (Medium, ≥ 80 %)**: of 134 mutants, 25 are E1 and ~32 are
-  E2. Even with every killable mutant killed the ceiling is
-  (134 − 25 − 32) / 134 = **57.5 %**. The measured 57.46 % is at that ceiling.
-  The 80 % gate is **not reachable by test-only remediation** for this
-  component; closing it would require production restructuring of unreachable
-  guards (making dead code live) or deleting `ConfigureAwait` arguments, both
-  of which the commission's change discipline does not permit without owner
-  authorization.
-- **Execution.Codex (Critical, ≥ 90 %)**: 867 mutants; 214 survive. The
-  survivor set is dominated by E1/E2 classes (adapter null-response paths,
-  engine-first failure branches, boundary-equivalent summaries) plus ~74
-  killable remnants that were still being worked at closure. The gate was not
-  met; the component remains at its best measured 75.32 % (+ the final round
-  in D-TQR12).
-- **Planning (High, ≥ 85 %)** and **Planning.AI (Medium, ≥ 80 %)** both **meet
-  their gates** at the measured rounds.
+### 3a. Planning.Durable — per-mutant classification artifact
+
+Every one of the 57 surviving mutants at the final durable round (R4, run
+49398359961) was classified individually against the source line and the real
+collaborators. The classified register is
+`survivors/register-R4-durable-project-planning-durable-run-49398359961-classified.csv`
+(class column with a per-mutant reason). Result:
+
+| Class | Count | Composition |
+|-------|-------|-------------|
+| E1 | 25 | every surviving boolean-true mutant sits on a `ConfigureAwait(false)` argument (lines 54, 57, 60, 66, 67, 69, 71, 99, 100, 103, 114, 115, 131, 132, 150, 157, 170, 171, 173, 175, 203, 219, 230, 251, 254) |
+| E2 | 31 | unreachable branches: the engine's `WaitForCompletionAsync` throws `WorkflowExecutionFailedException` before the host's own status checks (72, 75, 76, 116, 176, 179, 180); the compile-success/admission-fail branch (220, 231, 233, 234 ×2, 235); `Definition`-null and node-less/empty-order fork-point fallbacks (134, 293, 299, 307 ×5, 310 ×2); version-`0` and `CreatedAt`-tie paths (273, 204); the recovered fingerprint sentinel and fork actor (210, 167); JSON-null output and double-null `RunError` fallbacks (346, 358 ×2); the repeat-body flatten (334 — the DSL repeat construct does not compile under the test catalogue) |
+| E3 | 1 | line 323 `Concat`→`Except`: `Then` and `Else` children are disjoint sets, so the replacement is value-identical for every producible plan |
+| **Killable** | **0** | — |
+
+Note that the *method* `ForkPoint` is exercised end-to-end by the commission's
+witnesses (TQR_DUR32/DUR33 fork inside conditional and fan-out bodies and
+killed the two reachable mutants, 324 and 329); the classified-unreachable
+ForkPoint survivors are only its defensive fallbacks, which no compiled plan
+can reach.
+
+**Ceiling**: (134 − 25 − 31 − 1) / 134 = **57.46 %**, exactly the measured
+value, with zero killable survivors remaining. The 80 % Medium-tier gate is
+therefore **provably unreachable by test-only remediation** for this component:
+closing it would require making unreachable guards live (production
+restructuring) or removing `ConfigureAwait` arguments — both require owner
+authorization outside the commission's change discipline.
+
+### 3b. Execution.Codex (Critical ≥ 90 %)
+
+871 executed mutants at R8; 177 survive. The survivor set is dominated by the
+same classes (adapter `response is null` paths that the Baize streaming
+extension cannot produce, engine-first failure branches, boundary-equivalent
+summary fragments) plus a killable remnant that was still being worked at
+closure. The gate was **not met**; the component's best measured value is
+79.68 % (R8). Closing a 10.3-point gap would need the full killable remnant
+plus authorized treatment of the equivalence classes.
+
+### 3c. Components meeting their gates
+
+- **Planning (High ≥ 85 %)**: 85.41 % (R7) — pass, margin 0.41 pp.
+- **Planning.AI (Medium ≥ 80 %)**: 83.61 % (R6) — pass.
+- **Execution / Execution.Abstractions (High ≥ 85 %)**: 100 % (baseline;
+  no production change) — pass.
+- **Execution.Authorization (High ≥ 85 %)**: 90.27 % (baseline; not
+  regressed) — pass.
 
 ## 4. Non-chased items
 
@@ -77,3 +107,6 @@ time of measurement after the last remediation batch for that component.
   guards, `Guid`-format equivalences carried from the predecessor).
 - Real-process flakes are recorded in D-TQR08 and re-dispatched, never
   manufactured around.
+- Per-mutant classification for Planning, Planning.AI and Execution.Codex is
+  mechanical at the E1 boundary and per-file by analysis (sections above); the
+  full itemization of those three registers is open item O-6 (D-TQR26).

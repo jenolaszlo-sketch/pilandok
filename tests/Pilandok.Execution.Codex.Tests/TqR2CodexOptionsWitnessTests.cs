@@ -317,9 +317,20 @@ public sealed class TqR2CodexOptionsWitnessTests
     public void TQR_ID05_Identity_is_supported_on_this_host()
     {
         // The admission classes refuse outright when identity is unsupported,
-        // so the supported case is the contractual one on CI hosts.
-        (OperatingSystem.IsWindows() || OperatingSystem.IsLinux()).Should().BeTrue();
+        // so the supported case is the contractual one on CI hosts. The
+        // observable consequence is pinned on the real filesystem object:
+        // an existing file resolves a non-null identity token and a missing
+        // one resolves null (the weak case the admission classes refuse).
         WorkspaceIdentity.IsSupported.Should().BeTrue();
+        var (root, work) = NewWorkspace();
+        try
+        {
+            var file = Path.Combine(root, "supported.bin");
+            File.WriteAllText(file, "x");
+            WorkspaceIdentity.TryGetFile(file).Should().NotBeNull();
+            WorkspaceIdentity.TryGetFile(Path.Combine(root, "absent.bin")).Should().BeNull();
+        }
+        finally { TryDelete(root); }
     }
 
     [Fact]
