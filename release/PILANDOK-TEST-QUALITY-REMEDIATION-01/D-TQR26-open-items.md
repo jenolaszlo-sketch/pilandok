@@ -13,6 +13,7 @@ Commission: PILANDOK-TEST-QUALITY-REMEDIATION-01
 | O-5 | `quality/component-quality-baseline.json` records the baseline at f3feb8e; after any future remediation the baseline must be re-extended through the same governor process, never edited in place. | Commission owner | future commissions |
 | O-6 | Full per-mutant E1/E2/E3 itemization for the Planning, Planning.AI and Execution.Codex survivor registers (the durable register is fully classified, D-TQR09/D-TQR13). | Commission owner | none (evidence complete; classification depth would improve auditability) |
 | O-7 | Independent-review corrections applied: D-TQR10 Planning round mislabel (fixed), D-TQR06/D-TQR18 recreated, D-TQR09 durable ceiling itemized (fixed), flake register extended with the five predecessor-era events (fixed), tautological TQR_ID05 assertion replaced with a real identity contract (fixed). | — | none |
+| O-8 | The hosted-Windows full-campaign cell is blocked by the predecessor-owned physical-filesystem witness `TQR_PHYS04`, which fails deterministically on the hosted Windows runner (`PhysicalWorkspaceFileSystem.GetFinalTarget` throws on a file-symlink → directory-symlink → directory chain; passes on the developer host). Options: harness the witness behind the existing `IWorkspaceFileSystem` seam for the hosted environment, or exclude physical-FS witnesses from the hosted-Windows gate with an explicit recorded rationale. | Code owner (Codex) | the Windows mutation cell of the 4-cell matrix |
 
 ## 2. Deliberately not opened
 

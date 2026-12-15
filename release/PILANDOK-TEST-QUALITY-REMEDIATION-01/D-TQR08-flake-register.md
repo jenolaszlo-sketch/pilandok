@@ -16,6 +16,20 @@ manufactured** — each was re-dispatched per protocol.
 | 49379399925 | security-codex | 362720a7 | `TQR_ADM05_Executable_appearing_at_launch_is_refused` | no `File.Exists` visibility at launch; production logic confirms rooted+absent+unbound is a no-op, so the witness file was invisible on the runner |
 | 49415967017 | security-codex | 3a8f920a | `CodexWorkspaceTests.Accepts_nested_workspace_through_interior_link` | interior-link resolution on the hosted runner |
 | 49429094207 | security-codex | f166eb21 | `TQR_ADP14_Resume_argv_carries_the_thread_and_never_the_prompt` | green locally (both TFMs) and on re-dispatch; hosted-runner scripted-process resume flake |
+### 1b. Deterministic hosted-Windows failure (blocked cell)
+
+`TqR2CodexPathWitnessTests.TQR_PHYS04_Final_target_follows_a_link_chain_to_the_end`
+fails **deterministically** on the hosted `windows-latest` runner (two
+attempts: 49436120787, 49437364530), in both target frameworks, with an
+exception thrown from `PhysicalWorkspaceFileSystem.GetFinalTarget`
+(`WorkspacePathResolution.cs:49-60`) while resolving a file-symlink ->
+directory-symlink -> directory chain. The same test passes on the developer
+Windows host (both TFMs). This is an environment-specific behavior of
+symlink creation/resolution on the hosted runner, in a predecessor-owned
+physical-filesystem witness, and it blocks the Windows full-campaign cell
+(every campaign job runs the whole-suite ordinary gate before mutation).
+No measurement was taken from either failed run. Registered as open item
+O-8 (D-TQR26).
 | 49420258868 | full | 934115ca | TqR2CodexPathWitnessTests.TQR_PHYS07-family | ordinary-test gate of the second F1 cell; no measurement taken; re-dispatched as the windows cell 49436120787 |
 | 49318901865 | project-planning-durable | 9da24f3 | `TQR_REAL02_Without_a_prompt_stdin_is_closed_at_spawn_so_the_child_ends` | net10.0 only; net8.0 passed in the same run |
 
