@@ -9,7 +9,7 @@ Commission: PILANDOK-TEST-QUALITY-REMEDIATION-01
 | 1 | Pilandok.Execution | High | ≥85 % | 100 % | yes |
 | 2 | Pilandok.Execution.Abstractions | High | ≥85 % | 100 % | yes |
 | 3 | Pilandok.Execution.Authorization | High | ≥85 % | 90.27 % | yes |
-| 4 | Pilandok.Execution.Codex | Critical | ≥90 % | 79.68 % | **no** |
+| 4 | Pilandok.Execution.Codex | Critical | ≥90 % | 74.37 % conservative (best observed 79.68 %, D-TQR12 variance note) | **no** |
 | 5 | Pilandok.Planning | High | ≥85 % | 85.41 % | yes |
 | 6 | Pilandok.Planning.AI | Medium | ≥80 % | 83.61 % | yes |
 | 7 | Pilandok.Planning.Durable | Medium | ≥80 % | 57.46 % | **no** |

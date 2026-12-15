@@ -84,13 +84,16 @@ authorization outside the commission's change discipline.
 
 ### 3b. Execution.Codex (Critical ≥ 90 %)
 
-871 executed mutants at R8; 177 survive. The survivor set is dominated by the
-same classes (adapter `response is null` paths that the Baize streaming
-extension cannot produce, engine-first failure branches, boundary-equivalent
-summary fragments) plus a killable remnant that was still being worked at
-closure. The gate was **not met**; the component's best measured value is
-79.68 % (R8). Closing a 10.3-point gap would need the full killable remnant
-plus authorized treatment of the equivalence classes.
+871 executed mutants at R8; 177 survive (best observed DKR 79.68 %). The
+survivor set is dominated by the same classes (adapter `response is null`
+paths that the Baize streaming extension cannot produce, engine-first failure
+branches, boundary-equivalent summary fragments) plus a killable remnant that
+was still being worked at closure. The gate was **not met**: the conservative
+measurement is 74.37 % (F2) and the best observed is 79.68 % (R8), with a
+documented run-to-run variance of several points caused by the pre-existing
+flaky real-process tests steering per-mutant suite outcomes (D-TQR10
+variance note; D-TQR08). Closing a ≥10-point gap would need the full killable
+remnant plus authorized treatment of the equivalence classes.
 
 ### 3c. Components meeting their gates
 

@@ -36,6 +36,30 @@ DKR = Killed / (Killed + Survived). Framework score = (K + T) / (K + T + S). Bas
 | R8-codex | 49416690651 | c8412443 | security-codex | 871 | 694 | 177 | (per report) | 79.68 % | - | +41 kills, -37 survivors vs R7-codex (Codex batch 8, 7 witnesses: usage-limit classification at index zero and mid-message, pump failure leaving the exit unobserved, null-handle guards, mismatched cancel key on a terminal operation; re-dispatch after the 49415967017 gate flake on CodexWorkspaceTests.Accepts_nested_workspace_through_interior_link) | RECONCILE-OK, exit 0, manifest commit = c8412443 |
 | F1-ubuntu | 49420258868 | 934115ca | full (ubuntu-latest) | (final) | (final) | (final) | (final) | (final) | - | final full qualification, ubuntu-latest | see D-TQR12 |
 | F1-windows | 49420243227 | 934115ca | full (windows-latest) | (final) | (final) | (final) | (final) | (final) | - | final full qualification, windows-latest (cross-platform cell) | see D-TQR12/D-TQR15 |
+| F2-codex | 49430626371 | c89150ef | security-codex | 870 | 647 | 223 | (per report) | 74.37 % | - | final-head codex re-measurement after the TQR_ID05 assertion correction; see the measurement-variance note below | RECONCILE-OK, exit 0, manifest commit = c89150ef |
+
+## Measurement variance note (Execution.Codex)
+
+R8 (49416690651 @ c8412443: K694/S177 = 79.68 %) and F2 (49430626371 @
+c89150ef: K647/S223 = 74.37 %) measured the **same source** (the only
+intervening change is one test assertion in `TqR2CodexOptionsWitnessTests`,
+which cannot move the mutant population). Comparing the two survivor
+registers: **57 mutants were killed in R8 and survived in F2, and 15 did the
+reverse**, spread across every codex source file. This bidirectional flipping
+is the signature of flaky tests steering the per-mutant suite outcome (a
+failing suite counts as a kill regardless of cause), with the pre-existing
+real-process and scripted-resume tests documented in D-TQR08 as the flake
+sources.
+
+Consequences recorded for the closure:
+
+- The codex DKR on this runner carries run-to-run variance of several points;
+  the conservative value **74.37 %** (F2) is used in the gate tables, with
+  79.68 % (R8) recorded as the best observed measurement.
+- **Neither measurement reaches the 90 % Critical gate**, so the verdict is
+  unaffected; the variance does not change any pass/fail outcome.
+- The same mechanism affects earlier codex rounds (R6/R7/R8), which are
+  therefore reported as single measurements with this caveat attached.
 
 Baseline (planning-durable): 170 mutants, K40/S94/T2/CE7/Ign27, DKR 29.85 %.
 

@@ -14,7 +14,7 @@ High ≥ 85 %, Medium ≥ 80 % DKR. Numbers from D-TQR12.
 | Planning | High | 85 % | 85.41 % | **PASS** | +0.41 pp |
 | Planning.AI | Medium | 80 % | 83.61 % | **PASS** | +3.61 pp |
 | Planning.Durable | Medium | 80 % | 57.46 % | **FAIL** | −22.54 pp |
-| Execution.Codex | Critical | 90 % | 79.68 % | **FAIL** | −10.32 pp |
+| Execution.Codex | Critical | 90 % | 74.37 % (conservative; best observed 79.68 %) | **FAIL** | −15.63 pp conservative |
 
 ## 2. Portfolio verdict
 

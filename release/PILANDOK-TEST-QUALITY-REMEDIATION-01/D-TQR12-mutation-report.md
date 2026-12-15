@@ -17,7 +17,7 @@ mirrored under `logs/mutation/rounds/`. Raw reports:
 | Planning | project-planning | R7 / 49400609680 | 2a2651ce | 1 097 | 937 | 160 | 85.41 % | High ≥85 % | **pass** |
 | Planning.AI | project-planning-ai | R6 / 49403649808 | f8c2affb | 421 | 352 | 69 | 83.61 % | Medium ≥80 % | **pass** |
 | Planning.Durable | project-planning-durable | R4 / 49398359961 | 7bed06d9 | 134 | 77 | 57 | 57.46 % | Medium ≥80 % | **fail** |
-| Execution.Codex | security-codex | R8 / 49416690651 | c8412443 | 871 | 694 | 177 | 79.68 % | Critical ≥90 % | **fail** |
+| Execution.Codex | security-codex | R8 / 49416690651 + F2 / 49430626371 | c8412443 / c89150ef | 871 / 870 | 694 / 647 | 177 / 223 | **74.37 %** (conservative; best observed 79.68 %) | Critical ≥90 % | **fail** |
 
 Baseline (D-TQR03): Codex 58.59 %, Authorization 90.27 %, Execution 100 %,
 Abstractions 100 %, Planning 44.18 %, Planning.AI 38.77 %, Durable 29.85 %.

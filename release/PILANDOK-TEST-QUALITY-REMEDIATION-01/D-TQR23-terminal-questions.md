@@ -6,12 +6,13 @@ Answers are evidence-backed; the cross-reference points are authoritative.
 ## A. Measurement and gates
 
 1. **Were all seven components measured at the final head?** Yes — per-component
-   rounds at the final test state (Codex R8, Planning R7, Planning.AI R6,
+   rounds at the final test state (Codex R8/F2, Planning R7, Planning.AI R6,
    Planning.Durable R4, and the baseline-preserved Execution /
    Execution.Abstractions / Execution.Authorization) plus the F1 full-campaign
-   cells (D-TQR12). Final per-component numbers: Codex 694/177 = 79.68 %,
-   Planning 937/160 = 85.41 %, Planning.AI 352/69 = 83.61 %, Durable 77/57 =
-   57.46 %, Execution 100 %, Abstractions 100 %, Authorization 90.27 %.
+   cells (D-TQR12). Final per-component numbers: Codex 74.37 % conservative
+   (best observed 79.68 %), Planning 937/160 = 85.41 %, Planning.AI 352/69 =
+   83.61 %, Durable 77/57 = 57.46 %, Execution 100 %, Abstractions 100 %,
+   Authorization 90.27 %.
 2. **Which components meet their tier gate?** Execution (100 %, High ✓),
    Abstractions (100 %, High ✓), Authorization (90.27 %, High ✓), Planning
    (85.41 %, High ✓), Planning.AI (83.61 %, Medium ✓).
@@ -28,6 +29,11 @@ Answers are evidence-backed; the cross-reference points are authoritative.
 9. **Was any population shrunk?** No.
 10. **Does the final 7/7 gate claim hold?** **No** — 5 of 7 pass; 2 fail. The
     commission's objective of 7/7 was not achieved and is reported as such.
+10a. **Is the Codex measurement stable?** No — two measurements of identical
+    source (79.68 % and 74.37 %) differ by 5.3 pp because pre-existing flaky
+    real-process tests steer per-mutant suite outcomes (57 mutants flipped
+    each way). The conservative value is used; the variance does not change
+    the gate verdict (D-TQR10 variance note, D-TQR08).
 
 ## B. Test and evidence discipline
 
