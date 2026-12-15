@@ -1,0 +1,98 @@
+{
+    "commission":  "PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01",
+    "metric":  "DKR = killed / (killed + survived)",
+    "gates":  {
+                  "critical":  90,
+                  "medium":  80,
+                  "high":  85
+              },
+    "components":  [
+                       {
+                           "component":  "Pilandok.Execution",
+                           "tier":  "high",
+                           "gate":  85,
+                           "executed":  2888,
+                           "killed":  2888,
+                           "survived":  0,
+                           "dkr":  100,
+                           "verdict":  "PASS",
+                           "measurement":  "baseline f3feb8e (inherited, unchanged)"
+                       },
+                       {
+                           "component":  "Pilandok.Execution.Abstractions",
+                           "tier":  "high",
+                           "gate":  85,
+                           "executed":  1744,
+                           "killed":  1744,
+                           "survived":  0,
+                           "dkr":  100,
+                           "verdict":  "PASS",
+                           "measurement":  "baseline f3feb8e (inherited, unchanged)"
+                       },
+                       {
+                           "component":  "Pilandok.Execution.Authorization",
+                           "tier":  "critical",
+                           "gate":  90,
+                           "executed":  113,
+                           "killed":  102,
+                           "survived":  11,
+                           "dkr":  90.27,
+                           "verdict":  "PASS",
+                           "measurement":  "baseline f3feb8e (inherited, unchanged)"
+                       },
+                       {
+                           "component":  "Pilandok.Planning",
+                           "tier":  "high",
+                           "gate":  85,
+                           "executed":  1097,
+                           "killed":  937,
+                           "survived":  160,
+                           "dkr":  85.41,
+                           "verdict":  "PASS",
+                           "measurement":  "R7 49400609680 @2a2651ce (inherited final)"
+                       },
+                       {
+                           "component":  "Pilandok.Planning.AI",
+                           "tier":  "medium",
+                           "gate":  80,
+                           "executed":  421,
+                           "killed":  352,
+                           "survived":  69,
+                           "dkr":  83.61,
+                           "verdict":  "PASS",
+                           "measurement":  "R6 49403649808 @f8c2affb (inherited final)"
+                       },
+                       {
+                           "component":  "Pilandok.Planning.Durable",
+                           "tier":  "medium",
+                           "gate":  80,
+                           "executed":  130,
+                           "killed":  74,
+                           "survived":  56,
+                           "dkr":  56.92,
+                           "verdict":  "FAIL",
+                           "measurement":  "D2 49522911688 @97badd5"
+                       },
+                       {
+                           "component":  "Pilandok.Execution.Codex",
+                           "tier":  "critical",
+                           "gate":  90,
+                           "executed":  871,
+                           "killed":  642,
+                           "survived":  229,
+                           "dkr":  73.71,
+                           "verdict":  "FAIL",
+                           "measurement":  "Q4 49524318527 @89e315b (conservative of Q2/Q3/Q4)"
+                       }
+                   ],
+    "portfolio":  {
+                      "componentsAtGate":  5,
+                      "componentsTotal":  7,
+                      "objectiveMet":  false,
+                      "determinism":  "Execution.Codex repeated-measurement spread reduced from 5.92pp to 0.50pp (Q2/Q3/Q4)"
+                  },
+    "pending":  [
+                    "F1 Linux full campaign (49533562432)",
+                    "F1 Windows full campaign (49529174862)"
+                ]
+}
