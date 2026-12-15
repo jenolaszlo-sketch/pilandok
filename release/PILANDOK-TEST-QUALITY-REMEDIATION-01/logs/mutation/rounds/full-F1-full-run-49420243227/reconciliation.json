@@ -1,0 +1,96 @@
+{
+  "communityDefinitiveKillRatio": 92.78,
+  "expectedCommit": "934115caa1a4e6884cb1a0a914575ef16fad5ff7",
+  "components": {
+    "project-execution": {
+      "report": "reports-project-execution/reports/mutation-report.json",
+      "statuses": {
+        "CompileError": 152,
+        "Ignored": 504,
+        "Timeout": 2,
+        "Killed": 2890
+      },
+      "definitiveKillRatio": 100.0,
+      "total": 3548
+    },
+    "project-planning-durable": {
+      "report": "reports-project-planning-durable/reports/mutation-report.json",
+      "statuses": {
+        "CompileError": 7,
+        "Killed": 77,
+        "Timeout": 2,
+        "Ignored": 27,
+        "Survived": 57
+      },
+      "definitiveKillRatio": 57.46,
+      "total": 170
+    },
+    "project-planning": {
+      "report": "reports-project-planning/reports/mutation-report.json",
+      "statuses": {
+        "RuntimeError": 3,
+        "CompileError": 81,
+        "Killed": 937,
+        "Timeout": 13,
+        "Ignored": 227,
+        "Survived": 160
+      },
+      "definitiveKillRatio": 85.41,
+      "total": 1421
+    },
+    "project-planning-ai": {
+      "report": "reports-project-planning-ai/reports/mutation-report.json",
+      "statuses": {
+        "CompileError": 27,
+        "Killed": 352,
+        "Timeout": 4,
+        "Ignored": 66,
+        "Survived": 69
+      },
+      "definitiveKillRatio": 83.61,
+      "total": 518
+    },
+    "project-execution-abstractions": {
+      "report": "reports-project-execution-abstractions/reports/mutation-report.json",
+      "statuses": {
+        "CompileError": 62,
+        "Ignored": 407,
+        "Killed": 1744
+      },
+      "definitiveKillRatio": 100.0,
+      "total": 2213
+    },
+    "security-codex": {
+      "report": "reports-security-codex/reports/mutation-report.json",
+      "statuses": {
+        "CompileError": 243,
+        "Killed": 641,
+        "Timeout": 32,
+        "Ignored": 209,
+        "Survived": 228
+      },
+      "definitiveKillRatio": 73.76,
+      "total": 1353
+    },
+    "security-authorization": {
+      "report": "reports-security-authorization/reports/mutation-report.json",
+      "statuses": {
+        "CompileError": 26,
+        "Ignored": 23,
+        "Survived": 11,
+        "Killed": 102
+      },
+      "definitiveKillRatio": 90.27,
+      "total": 162
+    }
+  },
+  "unknownStatuses": [],
+  "totals": {
+    "Survived": 525,
+    "Killed": 6743
+  },
+  "missingComponents": [],
+  "generatedUtc": "2026-12-15T01:00:51.8067994+00:00",
+  "manifestCommit": "934115caa1a4e6884cb1a0a914575ef16fad5ff7",
+  "complete": true
+}

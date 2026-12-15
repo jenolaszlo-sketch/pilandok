@@ -1,0 +1,20 @@
+{
+  "commission": "PILANDOK-TEST-QUALITY-REMEDIATION-01",
+  "mode": "project-planning-ai",
+  "commit": "f8c2affb5a73f2b6854b7823dfe76876ef241381",
+  "commitTimeUtc": "2026-12-14T22:03:53.1178633+00:00",
+  "startedUtc": "2026-12-14T22:02:11.6551739+00:00",
+  "tools": [
+    "dotnet-stryker 5.2.0"
+  ],
+  "sdk": "11.0.100",
+  "os": "Ubuntu 26.04.1 LTS",
+  "config": "mutation/stryker.project-planning-ai.json",
+  "reports": [
+    {
+      "file": "reports-project-planning-ai/reports/mutation-report.json",
+      "component": "project-planning-ai",
+      "sha256": "93118C7A99009C5785A48893D2A7F5BE7256802AF9CAEBAACC8294775F30BCB7"
+    }
+  ]
+}

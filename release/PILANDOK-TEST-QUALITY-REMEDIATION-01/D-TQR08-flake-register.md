@@ -16,6 +16,7 @@ manufactured** — each was re-dispatched per protocol.
 | 49379399925 | security-codex | 362720a7 | `TQR_ADM05_Executable_appearing_at_launch_is_refused` | no `File.Exists` visibility at launch; production logic confirms rooted+absent+unbound is a no-op, so the witness file was invisible on the runner |
 | 49415967017 | security-codex | 3a8f920a | `CodexWorkspaceTests.Accepts_nested_workspace_through_interior_link` | interior-link resolution on the hosted runner |
 | 49429094207 | security-codex | f166eb21 | `TQR_ADP14_Resume_argv_carries_the_thread_and_never_the_prompt` | green locally (both TFMs) and on re-dispatch; hosted-runner scripted-process resume flake |
+| 49420258868 | full | 934115ca | TqR2CodexPathWitnessTests.TQR_PHYS07-family | ordinary-test gate of the second F1 cell; no measurement taken; re-dispatched as the windows cell 49436120787 |
 | 49318901865 | project-planning-durable | 9da24f3 | `TQR_REAL02_Without_a_prompt_stdin_is_closed_at_spawn_so_the_child_ends` | net10.0 only; net8.0 passed in the same run |
 
 ### 1a. Earlier events recorded during the predecessor phase (carried forward)

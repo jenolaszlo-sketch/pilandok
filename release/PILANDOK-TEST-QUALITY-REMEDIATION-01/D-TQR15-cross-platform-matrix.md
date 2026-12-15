@@ -25,6 +25,9 @@ before mutation, so each cell certifies 2 (OS × framework) test combinations:
 - Mutation DKR per component per OS cell: recorded in D-TQR10 and summarized
   in D-TQR14 (the per-component rounds are the authoritative measurements; the
   F1 cells re-measure the same components at one commit inside one run).
+- F1-full (run 49420243227, ubuntu-latest runner): all seven components
+  reconciled in one run — aggregate 92.78 %; per-component numbers identical
+  to the per-component rounds except the Codex variance sample (D-TQR12 §3).
 
 ## 3. Windows-cell note (honest limitation)
 

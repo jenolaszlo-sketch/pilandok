@@ -34,8 +34,7 @@ DKR = Killed / (Killed + Survived). Framework score = (K + T) / (K + T + S). Bas
 | R7-planning | 49400609680 | 2a2651ce | project-planning | 1097 | 937 | 160 | (per report) | 85.41 % | - | +8 kills, -8 survivors vs R6-planning (batch 9, 6 loop witnesses); crosses the High-tier 85 % gate | RECONCILE-OK, exit 0, manifest commit = 2a2651ce |
 | R4-durable | 49398359961 | 7bed06d9 | project-planning-durable | 134 | 77 | 57 | (per report) | 57.46 % | - | +7 kills, -7 survivors vs R3-durable (durable batch 4, 6 witnesses: register guard, sorted affected ids, conditional/fanout nested fork points, per-workflow recovery filter, multi-diagnostic compile failure) | RECONCILE-OK, exit 0, manifest commit = 7bed06d9 |
 | R8-codex | 49416690651 | c8412443 | security-codex | 871 | 694 | 177 | (per report) | 79.68 % | - | +41 kills, -37 survivors vs R7-codex (Codex batch 8, 7 witnesses: usage-limit classification at index zero and mid-message, pump failure leaving the exit unobserved, null-handle guards, mismatched cancel key on a terminal operation; re-dispatch after the 49415967017 gate flake on CodexWorkspaceTests.Accepts_nested_workspace_through_interior_link) | RECONCILE-OK, exit 0, manifest commit = c8412443 |
-| F1-ubuntu | 49420258868 | 934115ca | full (ubuntu-latest) | (final) | (final) | (final) | (final) | (final) | - | final full qualification, ubuntu-latest | see D-TQR12 |
-| F1-windows | 49420243227 | 934115ca | full (windows-latest) | (final) | (final) | (final) | (final) | (final) | - | final full qualification, windows-latest (cross-platform cell) | see D-TQR12/D-TQR15 |
+| F1-full | 49420243227 | 934115ca | full | 7 268 | 6 743 | 525 | (per report) | 92.78 % (aggregate) | - | final full qualification: all 7 components in one run. Per component: Execution 2890/0 = 100 %, Abstractions 1744/0 = 100 %, Planning 937/160 = 85.41 %, Planning.AI 352/69 = 83.61 %, Durable 77/57 = 57.46 %, Authorization 102/11 = 90.27 %, Codex 641/228 = 73.76 % | RECONCILE-OK, exit 0, manifest commit = 934115ca |
 | F2-codex | 49430626371 | c89150ef | security-codex | 870 | 647 | 223 | (per report) | 74.37 % | - | final-head codex re-measurement after the TQR_ID05 assertion correction; see the measurement-variance note below | RECONCILE-OK, exit 0, manifest commit = c89150ef |
 
 ## Measurement variance note (Execution.Codex)
@@ -54,12 +53,17 @@ sources.
 Consequences recorded for the closure:
 
 - The codex DKR on this runner carries run-to-run variance of several points;
-  the conservative value **74.37 %** (F2) is used in the gate tables, with
-  79.68 % (R8) recorded as the best observed measurement.
-- **Neither measurement reaches the 90 % Critical gate**, so the verdict is
+  the conservative value **73.76 %** (F1 full run) is used in the gate tables,
+  with 79.68 % (R8) recorded as the best observed measurement and 74.37 % (F2)
+  as the intermediate sample. Three samples of identical source: 79.68 %,
+  74.37 %, 73.76 %.
+- **Every component other than Codex is stable across rounds and the full
+  run** (Execution 100 %, Abstractions 100 %, Planning 85.41 %, Planning.AI
+  83.61 %, Durable 57.46 %, Authorization 90.27 % — identical numbers in the
+  per-component rounds and the F1 full run), which confirms the variance is
+  confined to the Codex suite's flaky real-process tests.
+- **No measurement reaches the 90 % Critical gate**, so the verdict is
   unaffected; the variance does not change any pass/fail outcome.
-- The same mechanism affects earlier codex rounds (R6/R7/R8), which are
-  therefore reported as single measurements with this caveat attached.
 
 Baseline (planning-durable): 170 mutants, K40/S94/T2/CE7/Ign27, DKR 29.85 %.
 

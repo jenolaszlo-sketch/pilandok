@@ -1,0 +1,27 @@
+{
+  "manifestCommit": "3542110187da70e0c373698ec94d6d15b61e14a1",
+  "complete": true,
+  "generatedUtc": "2026-12-14T02:37:49.7754844+00:00",
+  "communityDefinitiveKillRatio": 48.34,
+  "unknownStatuses": [],
+  "expectedCommit": "3542110187da70e0c373698ec94d6d15b61e14a1",
+  "components": {
+    "project-planning-ai": {
+      "report": "reports-project-planning-ai/reports/mutation-report.json",
+      "statuses": {
+        "Killed": 204,
+        "Ignored": 66,
+        "Survived": 218,
+        "Timeout": 3,
+        "CompileError": 27
+      },
+      "definitiveKillRatio": 48.34,
+      "total": 518
+    }
+  },
+  "missingComponents": [],
+  "totals": {
+    "Survived": 218,
+    "Killed": 204
+  }
+}
