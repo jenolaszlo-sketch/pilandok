@@ -19,7 +19,7 @@ entry at the tag vs the commission head (14 files, 7 packages).
 | Pilandok.Planning.AI | 0 | 300 | 0 | 0 |
 | Pilandok.Planning.Durable | 0 | 6 | 0 | 0 |
 
-**Result: 14/14 identical (1 533 API lines), 0 removals, 0 additions —
+**Result: 14/14 identical (2 533 API lines), 0 removals, 0 additions —
 `APICOMPAT-TDS=PASS`.** Raw data: `logs/apicompat/apicompat-tds.json`.
 
 ## 2. Production diff vs the tag

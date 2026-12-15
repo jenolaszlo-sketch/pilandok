@@ -56,7 +56,20 @@ production restructuring.
    score is higher, the strictest reading lower; no threshold or gate was
    changed and no public test deleted — the HEAD diff touches only the
    dead condition, collection attributes, bounded sleeps, tightened
-   timeouts and cross-platform mechanisms, preserving every assertion token.
+   timeouts and cross-platform mechanisms.
+   **Correction (terminal-review finding M3):** "every assertion token
+   preserved" is not literally true for one commission-authored witness.
+   `TQR_ADP31` (`TqR2CodexAdapterWitnessTests3.cs:106-121`) now accepts the
+   classified failure code from either ordered path (`codex.pump-failed` or
+   `codex.no-thread`) and matches the summary with `Contain` rather than
+   equality, because the single-flight launch may surface the pump failure at
+   start or at the terminal receipt; the receipt-side assertions are
+   conditional on a receipt existing. The rewrite **adds** an assertion (the
+   failed drain's child must be killed) and pins the transport kind, and it
+   was required by an observed hosted-runner scheduling order, not by
+   convenience — but the original exact-match contract was widened, and the
+   flake register (D-TDS07 F-10) records it as a test defect of this
+   commission, not as infrastructure noise.
 4. No `// stryker ignore` / disable comments exist anywhere in `src/`
    (grep-verified): the 27 ignored mutants are a Stryker-internal artifact,
    not suppression.

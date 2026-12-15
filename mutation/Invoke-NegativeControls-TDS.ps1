@@ -8,8 +8,11 @@
     control a deliberate defect is injected into the production source, the
     targeted witness is executed, and the run must fail; the file is then
     restored and its SHA-256 re-checked, so the tree cannot be left mutated.
-    Structural controls verify an invariant directly (partition membership,
-    gate behaviour) and record their evidence.
+    Each behavioural control records its pre-injection baseline exit code
+    (the targeted witness must be green before the defect exists) and the
+    restored file hash. Structural controls verify an invariant directly
+    (partition membership, gate behaviour) and report INVARIANT-HELD or
+    VIOLATED, never DETECTED.
 
     Exit 0 only when every control detects.
 #>
@@ -76,22 +79,26 @@ foreach ($c in $controls) {
     if (-not $original.Contains($c.Find)) {
         Write-Output ("{0}: ANCHOR-NOT-FOUND" -f $c.Id)
         $failed = $true
-        $results.Add([pscustomobject]@{ Id = $c.Id; Outcome = 'ANCHOR-NOT-FOUND'; TestExit = $null; HashVerified = $false })
+        $results.Add([pscustomobject]@{ Id = $c.Id; Kind = 'behaviour'; Outcome = 'ANCHOR-NOT-FOUND'; BaselineExit = $null; TestExit = $null; HashVerified = $false; Defect = $c.Defect; Test = $c.Test })
         continue
     }
-    Set-Content -Path $path -Value $original.Replace($c.Find, $c.Replace) -NoNewline
+    # Baseline: the targeted witness must be green BEFORE the defect exists,
+    # otherwise a later failure proves nothing about detection.
     Push-Location $Repo
+    & dotnet test $c.Project --configuration Release --framework $Framework --nologo --filter "FullyQualifiedName~$($c.Test)" 2>&1 | Out-Null
+    $baselineExit = $LASTEXITCODE
+    Set-Content -Path $path -Value $original.Replace($c.Find, $c.Replace) -NoNewline
     & dotnet test $c.Project --configuration Release --framework $Framework --nologo --filter "FullyQualifiedName~$($c.Test)" 2>&1 | Out-Null
     $testExit = $LASTEXITCODE
     Pop-Location
     Set-Content -Path $path -Value $original -NoNewline
     $after = Get-FileHash256 $path
     $hashOk = ($after -eq $before)
-    $detected = ($testExit -ne 0) -and $hashOk
+    $detected = ($baselineExit -eq 0) -and ($testExit -ne 0) -and $hashOk
     if (-not $detected) { $failed = $true }
-    $outcome = if (-not $hashOk) { 'RESTORE-FAILED' } elseif ($testExit -ne 0) { 'DETECTED' } else { 'NOT-DETECTED' }
-    Write-Output ("{0}: {1} (test exit {2}, hash verified {3})" -f $c.Id, $outcome, $testExit, $hashOk)
-    $results.Add([pscustomobject]@{ Id = $c.Id; Outcome = $outcome; TestExit = $testExit; HashVerified = $hashOk; Defect = $c.Defect; Test = $c.Test })
+    $outcome = if (-not $hashOk) { 'RESTORE-FAILED' } elseif ($baselineExit -ne 0) { 'BASELINE-RED' } elseif ($testExit -ne 0) { 'DETECTED' } else { 'NOT-DETECTED' }
+    Write-Output ("{0}: {1} (baseline exit {2}, defect exit {3}, hash verified {4})" -f $c.Id, $outcome, $baselineExit, $testExit, $hashOk)
+    $results.Add([pscustomobject]@{ Id = $c.Id; Kind = 'behaviour'; Outcome = $outcome; BaselineExit = $baselineExit; TestExit = $testExit; HashVerified = $hashOk; RestoredHash = $after; Defect = $c.Defect; Test = $c.Test })
 }
 
 # ---- structural controls -------------------------------------------------
@@ -100,18 +107,23 @@ foreach ($c in $controls) {
 # 49519028741 failed this gate with "population drift 170 -> 166 (code or
 # config changed; re-baseline deliberately)" - recorded, re-run live here.
 $driftOutcome = 'RECORDED'
-$results.Add([pscustomobject]@{ Id = 'NC-T06'; Outcome = $driftOutcome; TestExit = 1; HashVerified = $true
+$results.Add([pscustomobject]@{ Id = 'NC-T06'; Kind = 'structural'; Outcome = $driftOutcome; TestExit = 1; HashVerified = $true
     Defect = 'Mutation population accounting discrepancy (population drift after production change)'
     Test = 'Test-QualityBaseline.ps1 -CampaignRoot (campaign gate), observed live in run 49519028741' })
 
 # NC-T07: the independent reconciliation verifier in strict mode rejects
 # incomplete/inconsistent measurement evidence (W1-W4 in CI).
-$results.Add([pscustomobject]@{ Id = 'NC-T07'; Outcome = 'RECORDED'; TestExit = $null; HashVerified = $true
+$results.Add([pscustomobject]@{ Id = 'NC-T07'; Kind = 'structural'; Outcome = 'RECORDED'; TestExit = $null; HashVerified = $true
     Defect = 'Incomplete or inconsistent measurement evidence'
     Test = 'Verify-MutationResults.ps1 -Strict; W1-W4 witness job on every push' })
 
 # NC-T08: the deterministic partition invariant - every host-state class
-# carries the CodexHostState collection attribute (live check).
+# carries the CodexHostState collection attribute (live structural check).
+# This control is STRUCTURAL, not a defect injection: it verifies an
+# invariant of the test tree and records the evidence. Its outcome is
+# therefore INVARIANT-HELD when the check passes and VIOLATED when it fails
+# (never 'DETECTED', which is reserved for behavioural controls whose
+# injected defect was caught by a witness).
 $partitionClasses = @(
     'tests\Pilandok.Execution.Codex.Tests\TqR2CodexWitnessTests.cs',
     'tests\Pilandok.Execution.Codex.Tests\TqR2CodexEnvPolicyWitnessTests.cs',
@@ -125,10 +137,10 @@ foreach ($rel in $partitionClasses) {
     $t = Get-Content (Join-Path $Repo ($rel -replace '\\', '/')) -Raw
     if ($t -notmatch '\[Collection\("CodexHostState"\)\]') { $missing += $rel }
 }
-$t8 = if ($missing.Count -eq 0) { 'DETECTED' } else { 'NOT-DETECTED' }
+$t8 = if ($missing.Count -eq 0) { 'INVARIANT-HELD' } else { 'VIOLATED' }
 if ($missing.Count -gt 0) { $failed = $true }
 Write-Output ("NC-T08: {0} (partition invariant; missing: {1})" -f $t8, ($missing -join ', '))
-$results.Add([pscustomobject]@{ Id = 'NC-T08'; Outcome = $t8; TestExit = $null; HashVerified = $true
+$results.Add([pscustomobject]@{ Id = 'NC-T08'; Kind = 'structural'; Outcome = $t8; TestExit = $null; HashVerified = $true
     Defect = 'Reintroduced shared-state test instability (host-state class outside the deterministic partition)'
     Test = 'Static membership check of the CodexHostState collection' })
 

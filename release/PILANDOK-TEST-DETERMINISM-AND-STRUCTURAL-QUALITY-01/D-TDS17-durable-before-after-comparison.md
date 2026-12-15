@@ -22,23 +22,29 @@ Commission: PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01
 | Executed (K+S) | 134 | 130 | −4 |
 | **DKR = K/(K+S)** | **57.46 %** | **56.92 %** | **−0.54 pp** |
 
-## 3. Individual explanation of the change (required by the commission)
+## 3. Individual explanation of the change (required by the commission; corrected per the independent terminal review, item 6/B2)
 
 - **Population 170 → 166.** The deleted expression `|| number < 0` carried
   four generated mutants: the condition's boolean flip, the logical
-  operator flip, and the two mutants of the comparison's operands. All were
-  unreachable by construction (`NumberStyles.None` forbids any sign), so all
-  four were survivors before deletion.
-- **Killed 77 → 74.** Three previously-killed mutants were removed with the
-  expression's syntactic context (the `TryParse` call's argument mutants
-  adjacent to the deleted branch). No previously-killed mutant became a
-  survivor.
-- **Survived 57 → 56.** One surviving mutant was killed by the new
-  `TQR_DUR42` witness (the `RunError` fallback identity, line 358); one was
-  removed by the deletion; net −1.
+  operator flip, and the two mutants of the comparison's operands. All four
+  were unreachable by construction (`NumberStyles.None` forbids any sign).
+- **Killed 77 → 74.** Three of the four removed mutants were **Killed**
+  before deletion (they sat in the syntactic neighbourhood of the
+  `TryParse` call that the deleted branch guarded); one was Survived. No
+  previously-killed mutant became a survivor.
+- **Survived 57 → 56.** The net −1 is entirely the one removed survivor.
+  **Correction to an earlier draft of this document:** the claim that the
+  new `TQR_DUR42` witness killed one of the line-358 `RunError` fallback
+  survivors is **false**. The terminal review's R4→D2 survivor diff, and
+  this commission's own D1→D2 diff (0 newly killed, 0 newly survived, 0
+  removed), show the `RunError` fallback mutants remain alive after
+  `TQR_DUR42`: for a failed run the engine error is always present, so both
+  the `Error?.ToString()` row and the `"no detail"` fallback row behave
+  identically — they are E2-equivalent, and the witness pins the behaviour
+  without shifting the score.
 - **DKR −0.54 pp.** Honest accounting: the dead-condition removal removed
-  three killed mutants from the syntactic neighbourhood and added one kill;
-  the score therefore declines slightly. This is reported as-is; the
+  three killed mutants from the expression's syntactic neighbourhood; the
+  score therefore declines slightly. This is reported as-is; the
   deletion is justified by dead-code hygiene (and the review's approval),
   not by score improvement.
 

@@ -1,3 +1,17 @@
-pack: dotnet pack Pilandok.slnx -c Release -> local feed (7 packages)
-consumer build: 0 errors
-consumer run: exit 0 - smoke ok output observed
+﻿TDS consumer re-qualification (commission head, .NET SDK 10.0.401, Windows)
+====================================================================
+
+PACK dotnet pack Pilandok.slnx -c Release -o D:\temp\tds-consumer-feed : 7 packages at 0.1.0-preview.7
+  Pilandok.Execution.0.1.0-preview.7.nupkg  215153 bytes  sha256=8F43F96874BFC0BB07C779E7DA3A881D1695E0C6AA1A01992F02E9849EF86B44
+  Pilandok.Execution.Abstractions.0.1.0-preview.7.nupkg  198432 bytes  sha256=461A23A6C98C317670CA9C17F2652D22A86B0700987EA31624447581F03A8C63
+  Pilandok.Execution.Authorization.0.1.0-preview.7.nupkg  30192 bytes  sha256=257016554F8C7A645998B820AAE912FB6CDAAE183BFAD132D0690CB237DD1BD9
+  Pilandok.Execution.Codex.0.1.0-preview.7.nupkg  118359 bytes  sha256=3B9B182E458E8C71FE7E656C001B3E86193ACAFB5F9E5287E65202AE1B074D3F
+  Pilandok.Planning.0.1.0-preview.7.nupkg  183213 bytes  sha256=9EF42E34D68696EA4B2C5B56E0C1C45445EE2F1C823C17797D3CC6B6DF84206F
+  Pilandok.Planning.AI.0.1.0-preview.7.nupkg  96984 bytes  sha256=F88962F8FDEA42D2BEEB977D9BC36EA0146813765F04C35409D2A3AEB25B8051
+  Pilandok.Planning.Durable.0.1.0-preview.7.nupkg  39858 bytes  sha256=60D2B073E92B7FADB917C7D70CC7E34CC5CFE5A8D27633D6FF06722B590D2885
+
+CONSUMER BUILD dotnet build ConsumerSmoke.csproj -c Release -p:RestoreSources=D:\temp\tds-consumer-feed : 0 errors
+CONSUMER RUN dotnet run --project ConsumerSmoke.csproj -c Release : exit 0
+  smoke ok: identity=00000000-0000-0000-0000-000000000001 options=False policy=10 start=attempt-1
+
+Package reference set: all seven packages, local feed only; nothing published.

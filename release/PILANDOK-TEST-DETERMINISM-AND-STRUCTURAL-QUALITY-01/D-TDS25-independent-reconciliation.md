@@ -52,5 +52,18 @@ Each accepted round's DKR was re-derived from the mirrored
 
 Mirrored per-round manifests record tool (`dotnet-stryker 5.2.0`), SDK, OS
 and source revision; report files are retained with their SHA-256 digests
-computed by the retention step. The commission's evidence mirror and the
-`INTEGRITY-MANIFEST.md` extension are completed at closure (D-TDS35).
+computed by the retention step.
+
+## 5a. Status note (terminal review, finding M1)
+
+At the time the independent terminal review read this tree, the closure
+deliverables **D-TDS22, D-TDS23, D-TDS24, D-TDS30 and D-TDS35 did not yet
+exist**, and the two final full campaigns (F1 Linux `49533562432`, F1 Windows
+`49529174862`) were still running; this document therefore recorded the
+per-round reconciliation of the measured cells only. The terminal report that
+reviewed the in-progress package (D-TDS30) is filed alongside this document,
+and the acceptance matrix quotes the conservative per-round measurements
+rather than the full-suite qualification cells, which complete at closure.
+The evidence mirror to `D:\projects\pilandok\release` and the append-only
+`INTEGRITY-MANIFEST.md` extension are executed by the closure deliverable
+(D-TDS35) and are verified there by full re-hash.

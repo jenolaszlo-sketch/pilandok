@@ -90,6 +90,6 @@ always carry an engine error, so the double-null fallback is unreachable.
 - Total survivors 57 = 25 E1 + 31 E2 + 1 E3, **0 killable** as measured.
 - With E-DUR-A realized (admission-failure fixture), 5 mutants move from E2 to
   killable, leaving the worst-case ceiling at (134 − 25 − 26 − 1) / 134 =
-  **61.9 %**. The 80 % gate remains unreachable without production
+  **61.19 %**. The 80 % gate remains unreachable without production
   restructuring or a governed measurement-policy evolution — the finding is
   preserved, not worked around (see D-TDS16).

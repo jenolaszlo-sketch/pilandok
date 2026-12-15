@@ -4,24 +4,32 @@ Commission: PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01
 
 ## 1. Corrected survivor picture
 
-The predecessor recorded the Codex survivors as "dominated by E1/E2
-classes" with ~30 ConfigureAwait-equivalent mutants. Independent
-re-derivation (this commission) shows **zero** ConfigureAwait survivors in
-the codex component: every boolean-true survivor sits on a non-ConfigureAwait
-literal. All 223 survivors (F2 measurement) are therefore genuine
-remediation work, distributed:
+**Correction (independent terminal review, finding B1):** an earlier draft of
+this commission's evidence claimed the Codex component had **zero**
+ConfigureAwait survivors; that claim was produced by a defective path mapping
+in the commission's classification script and is **false**. The corrected
+measurement against the commission's own Q4 mirrored report
+(`security-codex-Q4-codex-run-49524318527`):
 
-| File | Survivors |
-|------|-----------|
-| CodexExecAdapter.cs | 96 |
-| CodexEnvironmentPolicy.cs | 24 |
-| CodexProcess.cs | 23 |
-| WorkspacePathResolution.cs | 28 |
-| WorkspaceAdmission.cs | 16 |
-| ExecutableAdmission.cs | 15 |
-| WorkspaceIdentity.cs | 13 |
-| CodexJsonlEvent.cs | 5 |
-| CodexExecOptions.cs | 3 |
+- 229 survivors total;
+- **23 are `ConfigureAwait(false)` → `ConfigureAwait(true)` boolean flips**
+  (18 in `CodexExecAdapter.cs`, 5 in `CodexProcess.cs`); Q2 shows 22 of 228.
+- The predecessor's "~30 ConfigureAwait-equivalent" figure was therefore
+  approximately right, and the E1 framing is reinstated for this component.
+
+Remaining survivor distribution after the E1 correction (Q4):
+
+| File | Survivors (F2 basis) | of which ConfigureAwait E1 (Q4) |
+|------|--------------------|--------------------------------|
+| CodexExecAdapter.cs | 96 | 18 |
+| CodexEnvironmentPolicy.cs | 24 | 0 |
+| CodexProcess.cs | 23 | 5 |
+| WorkspacePathResolution.cs | 28 | 0 |
+| WorkspaceAdmission.cs | 16 | 0 |
+| ExecutableAdmission.cs | 15 | 0 |
+| WorkspaceIdentity.cs | 13 | 0 |
+| CodexJsonlEvent.cs | 5 | 0 |
+| CodexExecOptions.cs | 3 | 0 |
 
 ## 2. Phase-F batch 9 witnesses (commit 34c07624)
 
@@ -53,7 +61,7 @@ meaningless assertions.
 | Q1 (post-determinism infra) | 49501750872 | 91c7f8d7 | 634 | 236 | 72.87 % |
 | Q2 (post batch 9) | 49512471135 | 34c07624 | 656 | 228 | 74.21 % |
 | Q3 (post batch 9) | 49516846796 | e8286c6 | 644 | 228 | 73.85 % |
-| Q4 (post batch 9) | 49524318527 | 89e315b | pending | pending | pending |
+| Q4 (post batch 9) | 49524318527 | 89e315b | 642 | 229 | 73.71 % |
 
 ## 4. Remaining work to the 90 % gate
 
