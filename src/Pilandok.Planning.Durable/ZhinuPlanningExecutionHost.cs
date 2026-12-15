@@ -265,12 +265,14 @@ public sealed class ZhinuPlanningExecutionHost(
 
     private static string Increment(string version)
     {
+        // NumberStyles.None forbids any sign, so a successful parse already
+        // guarantees a non-negative number; the former sign check was dead
+        // (independent review D-TDS10, approved dead-condition removal).
         if (!int.TryParse(
                 version,
                 System.Globalization.NumberStyles.None,
                 System.Globalization.CultureInfo.InvariantCulture,
-                out var number) ||
-            number < 0)
+                out var number))
         {
             throw new InvalidOperationException(
                 $"Workflow version '{version}' is not loop-managed; cannot derive the next revision.");

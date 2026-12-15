@@ -1,0 +1,27 @@
+{
+  "communityDefinitiveKillRatio": 74.21,
+  "generatedUtc": "2026-12-15T10:16:27.5359727+00:00",
+  "components": {
+    "security-codex": {
+      "total": 1353,
+      "report": "reports-security-codex/reports/mutation-report.json",
+      "definitiveKillRatio": 74.21,
+      "statuses": {
+        "CompileError": 243,
+        "Timeout": 17,
+        "Killed": 656,
+        "Ignored": 209,
+        "Survived": 228
+      }
+    }
+  },
+  "totals": {
+    "Killed": 656,
+    "Survived": 228
+  },
+  "missingComponents": [],
+  "complete": true,
+  "unknownStatuses": [],
+  "expectedCommit": "34c07624e93ba4a4a29769a342401dfefd6d9620",
+  "manifestCommit": "34c07624e93ba4a4a29769a342401dfefd6d9620"
+}
