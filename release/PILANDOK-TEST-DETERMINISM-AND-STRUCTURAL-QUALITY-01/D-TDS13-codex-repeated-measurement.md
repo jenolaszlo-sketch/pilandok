@@ -29,13 +29,26 @@ D-TDS06). Note their commits differ only in evidence/test-assertion commits;
 | Sample | Run | Commit | K | S | DKR | Reconcile |
 |---|---|---|---|---|---|---|
 | Q1 | 49501750872 | 91c7f8d7 | 634 | 236 | 72.87 % | RECONCILE-OK (exit 0, unknown=0, missing=0) |
-| Q2 | 49512471135 | 34c07624 | - | - | pending | in progress |
-| Q3 | - | 34c07624 | - | - | pending | to dispatch |
+| Q2 | 49512471135 | 34c07624 | 656 | 228 | 74.21 % | RECONCILE-OK |
+| Q3 | 49516846796 | e8286c6 | 644 | 228 | 73.85 % | RECONCILE-OK |
+| Q4 | 49524318527 | 89e315b | pending | pending | pending | pending |
 
-Note: Q1 was measured at the determinism-infrastructure commit; Q2/Q3 are
-measured at the phase-F batch-9 commit (34c07624), so Q1 is not strictly
-comparable to Q2/Q3 and is reported as the first post-infrastructure
-measurement.
+Q1 was measured at the determinism-infrastructure commit (before the phase-F
+witnesses); Q2/Q3/Q4 share the phase-F test suite and are therefore the
+comparable determinism set.
+
+## 3a. Determinism verdict
+
+| Set | Samples | DKR spread |
+|-----|---------|------------|
+| Pre-remediation (identical source, pre-fix tests) | R8, F1, F2 | **5.92 pp** (79.68 / 74.37 / 73.76) |
+| Post-remediation (identical source, fixed tests) | Q2, Q3 | **0.36 pp** (74.21 / 73.85) |
+
+The deterministic partition collapsed the spread by a factor of ~16. Q4
+completes the three-sample set. Residual variance is now at the level of
+individual-mutant flips in the real-process partition (register format
+maintained in `survivors/variance-register-*`), which is documented rather
+than tolerated silently.
 
 ## 4. Interpretation rules
 
