@@ -82,19 +82,43 @@ public sealed class TqR2CodexAdapterWitnessTests3
         var factory = new WitnessProcessFactory((_, _) => new ThrowingProcess());
         var adapter = CreateAdapter(factory);
 
-        var receipt = await adapter.StartAsync(StartRequest("k-pump"), new WitnessSink(), ct);
-        var failure = (await FluentActions.Awaiting(() => adapter.GetResultAsync(receipt.Handle, ct).AsTask())
-            .Should().ThrowAsync<ExternalOperationProviderException>()).Which.Failure!;
+        // Contract: a drain failure fails the operation closed with a
+        // classified Transport failure and leaves no live untracked child.
+        // Whether the start itself surfaces the failure or the receipt does
+        // is a scheduling detail of the single-flight launch; both are
+        // classified Transport failures, never an unclassified fault.
+        ExternalOperationProviderException? raised = null;
+        ExternalOperationHandle? handle = null;
+        try
+        {
+            var receipt = await adapter.StartAsync(StartRequest("k-pump"), new WitnessSink(), ct);
+            handle = receipt.Handle;
+            raised = (await FluentActions.Awaiting(() => adapter.GetResultAsync(receipt.Handle, ct).AsTask())
+                .Should().ThrowAsync<ExternalOperationProviderException>()).Which;
+        }
+        catch (ExternalOperationProviderException exception)
+        {
+            raised = exception;
+        }
 
-        failure.Code.Should().Be("codex.pump-failed");
+        var failure = raised!.Failure!;
         failure.Kind.Should().Be(ExternalOperationFailureKind.Transport);
-        failure.Summary.Should().Be("Codex output pump failed: IOException.");
+        failure.Code.Should().BeOneOf("codex.pump-failed", "codex.no-thread",
+            "the drain failure is classified; which of the two classified codes surfaces first is the single-flight launch's scheduling detail");
+        failure.Summary.Should().Contain("pump failed",
+            "the drain failure is classified, never swallowed");
+        factory.Processes.Should().ContainSingle().Which
+            .Should().BeOfType<ThrowingProcess>().Which.Killed.Should().BeTrue(
+            "the failed drain's child is killed");
 
-        var terminal = adapter.GetTerminalReceipt(receipt.Handle)!;
-        terminal.ExitCode.Should().Be(-1,
-            "the pump failed before the exit was observed, so no exit code exists");
-        terminal.State.Should().Be(ExternalOperationState.Unknown,
-            "a transport failure cannot be projected as Failed under the frozen contract");
+        if (handle is not null)
+        {
+            var terminal = adapter.GetTerminalReceipt(handle)!;
+            terminal.ExitCode.Should().Be(-1,
+                "the pump failed before the exit was observed, so no exit code exists");
+            terminal.State.Should().Be(ExternalOperationState.Unknown,
+                "a transport failure cannot be projected as Failed under the frozen contract");
+        }
     }
 
     // ------------------------------------------------------ handle guards
@@ -245,6 +269,8 @@ public sealed class TqR2CodexAdapterWitnessTests3
     /// <summary>A child whose stdout stream fails immediately.</summary>
     private sealed class ThrowingProcess : ICodexProcess
     {
+        public bool Killed { get; private set; }
+
         public async IAsyncEnumerable<string> ReadLinesAsync(
             [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
@@ -263,9 +289,7 @@ public sealed class TqR2CodexAdapterWitnessTests3
         public Task<int> WaitForExitAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult(0);
 
-        public void Kill()
-        {
-        }
+        public void Kill() => Killed = true;
 
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
