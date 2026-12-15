@@ -2,30 +2,68 @@
 
 Commission: PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01
 Machine-readable: `acceptance-matrix.json` (generated from the mirrored
-measurements; regenerable by the commission's tooling).
+`reconciliation.json` of the F1 Linux full campaign; regenerable by the
+commission's tooling).
 
-## 1. Component acceptance (at the terminal candidate)
+## 1. Authoritative measurement
 
-| Component | Tier | Gate | Executed | Killed | Survived | DKR | Verdict | Measurement |
-|-----------|------|------|----------|--------|----------|-----|---------|-------------|
-| Pilandok.Execution | high | 85 | 2 888 | 2 888 | 0 | 100 % | **PASS** | baseline f3feb8e (unchanged) |
-| Pilandok.Execution.Abstractions | high | 85 | 1 744 | 1 744 | 0 | 100 % | **PASS** | baseline f3feb8e (unchanged) |
-| Pilandok.Execution.Authorization | critical | 90 | 113 | 102 | 11 | 90.27 % | **PASS** | baseline f3feb8e (unchanged) |
-| Pilandok.Planning | high | 85 | 1 097 | 937 | 160 | 85.41 % | **PASS** | R7 49400609680 |
-| Pilandok.Planning.AI | medium | 80 | 421 | 352 | 69 | 83.61 % | **PASS** | R6 49403649808 |
-| Pilandok.Planning.Durable | medium | 80 | 130 | 74 | 56 | 56.92 % | **FAIL** | D2 49522911688 (population 166 after the approved dead-condition deletion) |
-| Pilandok.Execution.Codex | critical | 90 | 871 | 642 | 229 | 73.71 % | **FAIL** | Q4 49524318527 (conservative; samples 74.21/73.85/73.71) |
+The terminal candidate is measured by the **F1 Linux full campaign**, run
+`49533562432`, workflow conclusion `success` at commit
+`11c17c01ffbfde6c38e9dfa335bf8e29e26122c8`:
 
-## 2. Portfolio
+| Gate | Result |
+|------|--------|
+| Ordinary tests before mutation | success |
+| Mutation campaign (full) | success |
+| Independent reconciliation | success — `complete=true`, `missingComponents=0`, `unknownStatuses=0`, `manifestCommit == expectedCommit` |
+| Quality baseline regression check | success — no population drift |
 
-- **5 of 7 components at their governing gates.** Two fail (Codex critical,
-  Durable medium).
-- Determinism: **established** for Execution.Codex (repeated-measurement
-  spread 5.92 pp → 0.50 pp).
+Tool `dotnet-stryker 5.2.0`, SDK `11.0.100`, `Ubuntu 26.04.1 LTS`, config
+`mutation/stryker.full.json`. Mirrored to
+`logs/mutation/rounds/full-F1-linux-run-49533562432/` (per-round manifest,
+reconciliation and all seven reports).
+
+The F1 Windows full campaign (run `49661890042`) is recorded in D-TQR23 when it
+completes. Source and tests are byte-identical between the two dispatch points
+(`git diff 11c17c0 622b7c3 -- src tests` is empty), so the two cells measure the
+same program; the Windows cell is a cross-platform determinism sample, not a
+different candidate.
+
+## 2. Component acceptance at the terminal candidate
+
+| Component | Tier | Gate | Executed | Killed | Survived | DKR | Margin | Verdict |
+|-----------|------|------|----------|--------|----------|-----|--------|---------|
+| Pilandok.Execution | high | 85 | 2 891 | 2 891 | 0 | 100.00 % | +15.00 pp | **PASS** |
+| Pilandok.Execution.Abstractions | high | 85 | 1 744 | 1 744 | 0 | 100.00 % | +15.00 pp | **PASS** |
+| Pilandok.Execution.Authorization | critical | 90 | 113 | 102 | 11 | 90.27 % | +0.27 pp | **PASS** |
+| Pilandok.Planning | high | 85 | 1 097 | 937 | 160 | 85.41 % | +0.41 pp | **PASS** |
+| Pilandok.Planning.AI | medium | 80 | 421 | 352 | 69 | 83.61 % | +3.61 pp | **PASS** |
+| Pilandok.Planning.Durable | medium | 80 | 130 | 74 | 56 | 56.92 % | −23.08 pp | **FAIL** |
+| Pilandok.Execution.Codex | critical | 90 | 871 | 638 | 233 | 73.25 % | −16.75 pp | **FAIL** |
+
+## 3. Portfolio
+
+- **5 of 7 components at their governing gates.** Two fail: Codex (critical) and
+  Durable (medium).
+- **Determinism established** for Execution.Codex. Comparable post-remediation
+  samples on identical source: 74.21 % (Q2, 49512471135), 73.85 % (Q3,
+  49516846796), 73.71 % (Q4, 49524318527) and the terminal full run 73.25 %
+  (F1, 49533562432) — a 0.50 pp spread across the three single-component rounds
+  and 0.96 pp including the final full run, against a 5.92 pp pre-remediation
+  spread (79.68 / 74.37 / 73.76). Root cause was test-side and is documented in
+  D-TDS05/D-TDS06/D-TDS12.
 - No component regressed below its predecessor measurement except the
-  documented durable population/DKR change explained per-mutant in D-TDS17.
+  documented Planning.Durable population/DKR change explained per-mutant in
+  D-TDS17 (170 → 166 population, 57.46 % → 56.92 %, caused by the approved
+  dead-condition deletion and recorded in `populationHistory`).
+- The Codex figure quoted here (73.25 %) is the terminal-candidate full-run
+  value. It is lower than the Q2/Q3/Q4 single-component values; both readings
+  are recorded in D-TDS18 so no reader has to choose the flattering one.
 
-## 3. Pending at document time
+## 4. Pending at document time
 
-- F1 Linux full campaign (49533562432) and F1 Windows full campaign
-  (49529174862) — recorded in D-TDS22/D-TDS23/D-TDS24 on completion.
+- F1 Windows full campaign (run `49661890042`) — recorded in D-TQR23 on
+  completion.
+- D-TDS22 (Linux cell), D-TQR23 (Windows cell), D-TDS24 (seven-component
+  qualification), D-TDS30 (terminal review), D-TDS34 (owner-review report),
+  D-TDS35 (evidence index and manifest extension) are produced at closure.

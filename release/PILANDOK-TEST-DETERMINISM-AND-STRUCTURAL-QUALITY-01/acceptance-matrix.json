@@ -1,98 +1,127 @@
 {
     "commission":  "PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01",
-    "metric":  "DKR = killed / (killed + survived)",
+    "metric":  "DKR = killed / (killed + survived); timeouts, compile errors and ignored mutants are excluded from the denominator",
     "gates":  {
                   "critical":  90,
                   "medium":  80,
                   "high":  85
               },
+    "authoritativeRun":  {
+                             "commit":  "11c17c01ffbfde6c38e9dfa335bf8e29e26122c8",
+                             "label":  "F1 Linux full campaign",
+                             "sdk":  "11.0.100",
+                             "runId":  49533562432,
+                             "reconciliation":  "complete=true, missingComponents=0, unknownStatuses=0, manifestCommit=expectedCommit",
+                             "tool":  "dotnet-stryker 5.2.0",
+                             "os":  "Ubuntu 26.04.1 LTS"
+                         },
     "components":  [
                        {
-                           "component":  "Pilandok.Execution",
-                           "tier":  "high",
-                           "gate":  85,
-                           "executed":  2888,
-                           "killed":  2888,
-                           "survived":  0,
-                           "dkr":  100,
-                           "verdict":  "PASS",
-                           "measurement":  "baseline f3feb8e (inherited, unchanged)"
-                       },
-                       {
                            "component":  "Pilandok.Execution.Abstractions",
+                           "project":  "project-execution-abstractions",
                            "tier":  "high",
                            "gate":  85,
                            "executed":  1744,
                            "killed":  1744,
-                           "survived":  0,
+                           "survived":  null,
                            "dkr":  100,
-                           "verdict":  "PASS",
-                           "measurement":  "baseline f3feb8e (inherited, unchanged)"
+                           "margin":  15,
+                           "verdict":  "PASS"
                        },
                        {
-                           "component":  "Pilandok.Execution.Authorization",
+                           "component":  "Pilandok.Execution.Codex",
+                           "project":  "security-codex",
                            "tier":  "critical",
                            "gate":  90,
-                           "executed":  113,
-                           "killed":  102,
-                           "survived":  11,
-                           "dkr":  90.27,
-                           "verdict":  "PASS",
-                           "measurement":  "baseline f3feb8e (inherited, unchanged)"
+                           "executed":  871,
+                           "killed":  638,
+                           "survived":  233,
+                           "dkr":  73.25,
+                           "margin":  -16.75,
+                           "verdict":  "FAIL"
                        },
                        {
                            "component":  "Pilandok.Planning",
+                           "project":  "project-planning",
                            "tier":  "high",
                            "gate":  85,
                            "executed":  1097,
                            "killed":  937,
                            "survived":  160,
                            "dkr":  85.41,
-                           "verdict":  "PASS",
-                           "measurement":  "R7 49400609680 @2a2651ce (inherited final)"
+                           "margin":  0.41,
+                           "verdict":  "PASS"
+                       },
+                       {
+                           "component":  "Pilandok.Execution",
+                           "project":  "project-execution",
+                           "tier":  "high",
+                           "gate":  85,
+                           "executed":  2891,
+                           "killed":  2891,
+                           "survived":  null,
+                           "dkr":  100,
+                           "margin":  15,
+                           "verdict":  "PASS"
                        },
                        {
                            "component":  "Pilandok.Planning.AI",
+                           "project":  "project-planning-ai",
                            "tier":  "medium",
                            "gate":  80,
                            "executed":  421,
                            "killed":  352,
                            "survived":  69,
                            "dkr":  83.61,
-                           "verdict":  "PASS",
-                           "measurement":  "R6 49403649808 @f8c2affb (inherited final)"
+                           "margin":  3.61,
+                           "verdict":  "PASS"
                        },
                        {
                            "component":  "Pilandok.Planning.Durable",
+                           "project":  "project-planning-durable",
                            "tier":  "medium",
                            "gate":  80,
                            "executed":  130,
                            "killed":  74,
                            "survived":  56,
                            "dkr":  56.92,
-                           "verdict":  "FAIL",
-                           "measurement":  "D2 49522911688 @97badd5"
+                           "margin":  -23.08,
+                           "verdict":  "FAIL"
                        },
                        {
-                           "component":  "Pilandok.Execution.Codex",
+                           "component":  "Pilandok.Execution.Authorization",
+                           "project":  "security-authorization",
                            "tier":  "critical",
                            "gate":  90,
-                           "executed":  871,
-                           "killed":  642,
-                           "survived":  229,
-                           "dkr":  73.71,
-                           "verdict":  "FAIL",
-                           "measurement":  "Q4 49524318527 @89e315b (conservative of Q2/Q3/Q4)"
+                           "executed":  113,
+                           "killed":  102,
+                           "survived":  11,
+                           "dkr":  90.27,
+                           "margin":  0.27,
+                           "verdict":  "PASS"
                        }
                    ],
     "portfolio":  {
                       "componentsAtGate":  5,
                       "componentsTotal":  7,
                       "objectiveMet":  false,
-                      "determinism":  "Execution.Codex repeated-measurement spread reduced from 5.92pp to 0.50pp (Q2/Q3/Q4)"
+                      "determinism":  {
+                                          "verdict":  "ESTABLISHED",
+                                          "rootCause":  "wall-clock bounds on long-lived real children plus cross-class environment-variable and current-directory races (test-side)",
+                                          "codexSamples":  "pre-fix 79.68 / 74.37 / 73.76 (5.92 pp spread) -\u003e post-fix 74.21 / 73.85 / 73.71 / 73.25 (0.96 pp spread across Q2/Q3/Q4/F1, 0.50 pp across Q2/Q3/Q4 at the post-batch-9 commits)"
+                                      }
                   },
     "pending":  [
-                    "F1 Linux full campaign (49533562432)",
-                    "F1 Windows full campaign (49529174862)"
-                ]
+                    "F1 Windows full campaign (49661890042)"
+                ],
+    "notProposed":  [
+                        "no threshold reduction",
+                        "no tier reclassification",
+                        "no mutant exclusion",
+                        "no operator disabling",
+                        "no assertion weakening",
+                        "no publication",
+                        "no merge to main",
+                        "no workflow activation"
+                    ]
 }
