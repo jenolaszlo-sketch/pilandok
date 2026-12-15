@@ -46,16 +46,19 @@ Commission: PILANDOK-TEST-QUALITY-REMEDIATION-01
   ubuntu/net10.0) was not modified by this commission; the remediation is
   measured against it.
 
-## 5. Manifest and mirror (closure step)
+## 5. Manifest and mirror (closure step — executed)
 
-- `INTEGRITY-MANIFEST.md` is extended append-only with the commission's
-  evidence entries and the digest of the mirrored tree, then recomputed and
-  re-verified:
-  - extend `D:\projects\pilandok\INTEGRITY-MANIFEST.md` (append-only),
-  - mirror `release/PILANDOK-TEST-QUALITY-REMEDIATION-01/**` to
-    `D:\projects\pilandok\release/PILANDOK-TEST-QUALITY-REMEDIATION-01`,
-  - recompute and re-verify the manifest digests.
-- Closure receipt: `workstation-toolkit/state/receipts/` entry for this run.
+- `INTEGRITY-MANIFEST.md` extension: **executed at closure** — 408 append-only
+  rows added for the commissioned evidence tree mirrored to
+  `D:\projects\pilandok\release/PILANDOK-TEST-QUALITY-REMEDIATION-01`
+  (408 files).
+- Recompute-verify at closure (final HEAD 3bd7c5a8):
+  **checked=797 mismatches=0 INTEGRITY-VERIFY-OK** (389 predecessor rows
+  preserved).
+- Closure receipt: `workstation-toolkit/state/receipts/PILANDOK-TEST-QUALITY-REMEDIATION-01/closure-receipt.md`.
+- Toolkit reconciliation (`WorkspaceLifecycle.ps1 -Mode Reconcile`): exit 0,
+  state `Preserved`, `staleWorktree=false`, `canExecuteDisposal=false` —
+  **no automated disposal performed**.
 
 ## 6. Preservation statement
 
