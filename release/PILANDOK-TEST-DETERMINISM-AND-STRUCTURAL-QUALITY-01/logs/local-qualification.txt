@@ -1,0 +1,17 @@
+TDS local qualification (developer Windows host, .NET SDK 10.0.401)
+====================================================================
+dotnet test Pilandok.slnx -c Release   => exit 0 (both net8.0 and net10.0)
+  Pilandok.Execution.Tests.dll            467 + 467  green
+  Pilandok.Execution.Authorization.Tests   55 +  55  green
+  Pilandok.Planning.Tests.dll             221 + 221  green
+  Pilandok.Planning.AI.Tests.dll          152        green (net10.0 only)
+  Pilandok.Planning.Durable.Tests.dll      53 +  53  green
+  Pilandok.Execution.Codex.Tests.dll      277 + 277  green
+codex suite repeated unchanged-source runs after remediation: 15/15 clean
+TQR_ADP31 race-free rewrite repeated runs: 12/12 clean
+
+ApiCompat vs v0.1.0-preview.7 : APICOMPAT-TDS=PASS (14/14 files, 0 removals, 0 additions)
+Isolated consumer smoke        : build 0 errors, run exit 0
+Negative controls NC-T01..T08  : ALL DETECTED (hash-verified restores)
+Quality baseline gate (W5)     : QUALITY-BASELINE-OK components=7
+Verifier witnesses W1-W5       : green on every push (CI witness job)
