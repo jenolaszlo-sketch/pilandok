@@ -27,6 +27,8 @@ action, requalification, remaining uncertainty.
 - Q1 (49501750872) passed its hosted ordinary-test gate on the first attempt
   after the determinism change (previous codex rounds flaked the gate 4 of 6
   times).
+- F-10 | `TqR2CodexAdapterWitnessTests3.TQR_ADP31_Pump_failure_leaves_the_exit_unobserved` | 1 (Linux full-cell gate 49529158559) | ubuntu / net10.0 | the witness assumed the pump failure always reached the terminal receipt before the single-flight start's no-thread path; on the hosted runner the start surfaced the failure first | test-side scheduling assumption in a commission-authored witness | rewritten to pin the classified-failure contract on both paths (code ∈ {pump-failed, no-thread}, Transport kind, summary contains the pump failure, child killed, unobserved exit on the receipt path) | 12/12 repeated runs clean locally; hosted re-dispatch | none identified
+- The hosted Windows cell (49529174862) passed its ordinary-test gate after the F-7 symlink-type fix — the first successful hosted Windows gate since the block — and proceeded into the mutation campaign.
 
 ## 3. Disposition
 
