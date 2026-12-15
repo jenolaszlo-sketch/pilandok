@@ -23,7 +23,7 @@ Commission: PILANDOK-TEST-QUALITY-REMEDIATION-01
 | Native execution | **A** | 9 reconciled rounds across 7 components, all `-Strict` exit 0, 0 unknown, 0 missing, manifests commit-bound (D-TQR10) |
 | Behavioural effectiveness | **C** | Planning 44.18 → 85.41 % (gate met), Planning.AI 38.77 → 83.61 % (gate met), Planning.Durable 29.85 → 57.46 % (gate NOT met, provable test-only ceiling), Codex 58.59 → 79.68 % (Critical gate NOT met); 5 of 7 components pass |
 | Implementation correctness | **B** | one production fix with a failing-first witness (TQR_ADM12) and one CI fix; zero contract regressions; one tautological assertion found and replaced (D-TQR19 F-8) |
-| Cross-platform | **A-** | ordinary gates green on both frameworks on both cells; mutation qualification is host-neutral; ApiCompat 14/14; consumer smoke green (D-TQR15/D-TQR16/D-TQR17) |
+| Cross-platform | **B** | ubuntu full cell captured (7 components, dual-TFM gate green); Windows full-mutation cell blocked by the predecessor `TQR_PHYS04` witness on the hosted runner (environment-specific symlink resolution; passes on the developer host); ApiCompat 14/14; consumer smoke green (D-TQR15/D-TQR16/D-TQR17) |
 | Contract preservation | **A** | 14/14 API files identical to `v0.1.0-preview.7`; main, tag and publish workflow untouched; nothing published or merged |
 | Continuous governance | **A** | W1-W5 verifier witnesses, NC-01..NC-14 predecessor controls plus NC-R01..NC-R07 commission controls on every push, campaign baseline-regression gate (D-TQR18) |
 | Operational closure | **A** | registration respected, no worktrees/clones, no destructive git ops, evidence mirrored + manifest-extended + recompute-verified, ls-remote checkpoints, closure receipt |

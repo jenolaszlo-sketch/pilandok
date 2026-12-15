@@ -66,11 +66,16 @@ Answers are evidence-backed; the cross-reference points are authoritative.
 
 ## C. Cross-platform and integration
 
-23. **Is the cross-platform matrix complete?** The F1 cells ran on
-    ubuntu-latest and windows-latest with the solution's dual-TFM ordinary
-    suite (net8.0 + net10.0) in each gate (D-TQR15).
-24. **Are the ordinary suites green on both OSes/TFMs?** Yes at the final
-    head, modulo the recorded real-process flakes (D-TQR08).
+23. **Is the cross-platform matrix complete?** The ubuntu full cell is
+    complete (all 7 components reconciled, dual-TFM gate green). The Windows
+    full-mutation cell is **blocked** by the predecessor-owned `TQR_PHYS04`
+    witness, which fails deterministically on the hosted Windows runner
+    (D-TQR08 §1b, D-TQR15 §3, open item O-8).
+24. **Are the ordinary suites green on both OSes/TFMs?** On the developer
+    Windows host yes (both TFMs, full solution, exit 0); on hosted Windows
+    the `TQR_PHYS04` physical-symlink witness fails deterministically
+    (environment-specific), which is what blocks the Windows cell. Ubuntu
+    gates are green on both TFMs (D-TQR15).
 25. **Does the consumer smoke pass?** Yes — pack 7 packages, consumer build +
     run green (D-TQR17).
 26. **Is ApiCompat 14/14?** Yes (D-TQR16).
