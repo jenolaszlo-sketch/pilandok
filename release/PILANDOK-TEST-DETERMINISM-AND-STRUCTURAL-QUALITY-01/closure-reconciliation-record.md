@@ -160,3 +160,38 @@ unchanged. The correct remedy is a header refresh naming the current commission 
 per-row measurement dates, which is a documentation change this commission has not made
 because it lies outside its authorized scope; it is registered instead as an outstanding
 owner action.
+
+## 7. Final preservation sweep (13 checks, 13 passed)
+
+Executed at the closing HEAD after the closure review's findings were resolved:
+
+| # | Assertion | Result |
+|---|-----------|--------|
+| 1 | Remote HEAD equals local HEAD | **PASS** — `abe78008cb502e629e2a158f1fe3a866e7a9ccac` |
+| 2 | Exactly one worktree | **PASS** — 1 entry, the canonical checkout |
+| 3 | No merge to main | **PASS** — `merge-base --is-ancestor HEAD main` exits 1 |
+| 4 | Production change is exactly one file | **PASS** — `ZhinuPlanningExecutionHost.cs`, +4/−2 |
+| 5 | No test deleted or renamed | **PASS** — `--diff-filter=DR -- tests` empty |
+| 6 | Public API byte-identical to the tag | **PASS** — diff empty |
+| 7 | W5 gate script unchanged | **PASS** |
+| 8 | Stryker configs unchanged | **PASS** |
+| 9 | Release tag preserved | **PASS** — `v0.1.0-preview.7` deref `716ddd39` |
+| 10 | Predecessor branch preserved | **PASS** — `ceddaf3d` |
+| 11 | No `stryker` suppression in `src/` | **PASS** — 0 occurrences |
+| 12 | D-TDS35 index reproduces | **PASS** — 97 rows, 0 mismatches |
+| 13 | INTEGRITY-MANIFEST reproduces | **PASS** — 895 paths, 0 mismatches, 0 missing |
+| — | Mirror matches repository | **PASS** — 0 differences |
+
+## 8. Closure-review findings resolved
+
+| Finding | Resolution |
+|---------|-------------|
+| E-DUR-A stated as both 5 and 6 | Resolved from the register: the admission method holds **six** E2 rows, of which **five** are killable by the admission-failure fixture; line 220 is the compile-failure guard needing a different fixture. D-TDS14 3b and 5.8. E-DUR-A = 5; the ceilings are unaffected. |
+| src diff quoted as +3/−3 | Corrected to **+4 insertions / 2 deletions** in D-TDS34 and D-TDS30. |
+| Q18 attribution incomplete (omitted the cancelling Timeout pairs) | Completed: the Q4→F1 diff is 4 Killed→Survived plus 2 Killed→Timeout and 2 Timeout→Killed that cancel exactly. |
+| acceptance-matrix.json named only 3 of 4 excluded statuses | runtimeError added to the exclusion note. |
+| D-TDS04 O-5 "untouched" | Corrected: the baseline **was** amended (171+/141−); tiers, consequenceTiers, metric, W5 and all stryker configs unchanged. Section 3 of this record now states the full Durable measurement refresh. |
+| Baseline provenance mixed | Disclosed in section 3a; remedy registered as an owner action. |
+| D-TDS35 index and manifest digests reproducing no revision | Index regenerated at the closing HEAD; manifest split into an authoritative section and an audit-trail section. |
+| D-TDS34 answers without evidence pointers | Section added explaining that prohibition answers cite exhaustive negative searches, and disclosing that the original 45-question register was never persisted. |
+| Branch moved during an independent review | Recorded; the review's findings were resolved in subsequent commits and the index re-issued afterwards. No measurement changed. |
