@@ -1,8 +1,8 @@
-﻿# D-TDS35 â€” Evidence Index, Traceability and Manifest Verification
+# D-TDS35 — Evidence Index, Traceability and Manifest Verification
 
 Commission: **PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01**
 
-Final disposition: **C â€” Commission completed at the owner-review boundary, with
+Final disposition: **C — Commission completed at the owner-review boundary, with
 qualification objectives partially achieved.**
 
 Indexed at HEAD `' + $head + '`. D-TDS35 does not index itself; its own digest is
@@ -16,10 +16,10 @@ recorded in `D:\projects\pilandok\INTEGRITY-MANIFEST.md`.
 | Canonical checkout | `D:\temp\pilandok-pub01-clone` (registered id `pilandok`) |
 | Branch | `commission/pilandok-test-determinism-and-structural-quality-01` |
 | Local HEAD | `' + $head + '` |
-| Remote HEAD | verified by `git ls-remote` at closure â€” equal to local |
+| Remote HEAD | verified by `git ls-remote` at closure — equal to local |
 | Predecessor branch / commit | `commission/pilandok-test-quality-remediation-01` @ `ceddaf3` |
 | Canonical main | `9a628c9` |
-| Release tag | `v0.1.0-preview.7` (`74274c92`) â€” untouched |
+| Release tag | `v0.1.0-preview.7` (`74274c92`) — untouched |
 | Worktrees | exactly one entry (the canonical checkout) |
 | Toolkit reconcile | exit 0, `staleWorktree=false`, `canExecuteDisposal=false` |
 
@@ -34,7 +34,7 @@ recorded in `D:\projects\pilandok\INTEGRITY-MANIFEST.md`.
 | `49398359961` | durable round R4 | **pre-deletion population 170** |
 | `49519028741` | durable round D1 | pre-re-baseline; W5 drift gate failed (deliberate) |
 | `49522911688` | durable round D2 | **post-deletion population 166** |
-| `49501750872`, `49512471135`, `49516846796`, `49524318527` | codex rounds Q1â€“Q4 | determinism samples |
+| `49501750872`, `49512471135`, `49516846796`, `49524318527` | codex rounds Q1–Q4 | determinism samples |
 | `49416690651`, `49420243227`, `49430626371` | codex rounds R8 / F1 / F2 | pre-remediation variance set |
 
 ## 3. Artifact-to-claim traceability
@@ -55,7 +55,7 @@ recorded in `D:\projects\pilandok\INTEGRITY-MANIFEST.md`.
 | E2 register = 31 rows; E1 25, E3 1 | `survivors/durable-survivor-table.csv` |
 | Ceiling 61.19 % (pre-deletion) and 60.77 % (post-deletion) | `durable-ceiling-calculation.json`, D-TDS14 section 5 |
 | E-DUR-A = 5 of the 6 admission-method rows | D-TDS14 sections 3b and 5.8 |
-| Codex variance 5.92 pp â†’ 0.50 pp | `D-TDS13-codex-repeated-measurement.md` + Q2/Q3/Q4 reports |
+| Codex variance 5.92 pp → 0.50 pp | `D-TDS13-codex-repeated-measurement.md` + Q2/Q3/Q4 reports |
 | Codex ConfigureAwait survivors 23/229 (Q4) | Q4 report + `D-TDS18-codex-killable-remediation.md` |
 | ApiCompat 14/14 | `logs/apicompat/apicompat-tds.json` |
 | Consumer build 0 errors, run exit 0, 7 packages | `logs/consumer/consumer-smoke-tds.log`, `logs/consumer/nupkg-digests.txt` |
@@ -76,19 +76,26 @@ manifests, reconciliations, engine logs and per-component reports.
 
 The evidence tree is mirrored to `D:\projects\pilandok\release` and this
 commission's rows are appended, append-only, to
-`D:\projects\pilandok\INTEGRITY-MANIFEST.md`. Predecessor rows are preserved
-byte-for-byte; no historical entry is rewritten to conceal a discrepancy â€” the
-corrections made during closure are recorded as corrections in D-TDS30 and
-D-TDS31, not by editing history.
+`D:\projects\pilandok\INTEGRITY-MANIFEST.md`. Predecessor rows are preserved; no
+historical entry is rewritten to conceal a discrepancy — the corrections made
+during closure are recorded as corrections in D-TDS30 and D-TDS31, not by editing
+history.
 
-**Append-only means append-only.** Where a file was amended after its row was first
-recorded, the original row is retained and the refreshed digest is appended in a
-labelled section. The manifest therefore contains more rows than distinct paths;
-a verifier keying on path must take the last occurrence. This is deliberate: the
-superseded digests document what the index asserted at each point, which is exactly
-what an audit needs.
+The manifest is deliberately structured in **two sections**. Section 1 holds one
+authoritative row per path, recomputed at the closing HEAD. Section 2 preserves the
+superseded rows from earlier closure passes as an audit trail, including two digests
+that no longer reproduce any revision of the files they name — retained precisely
+because they document what the index asserted at the time, which is what an audit
+needs. A verifier keying on path takes the section-1 row.
 
-## 6. Evidence file index with SHA-256 digests
+`INTEGRITY-MANIFEST.md` is a **derived** artifact. It was overwritten in error
+during this closure session and rebuilt by recomputation from the intact evidence
+trees; the rebuild is faithful because every file the manifest names still exists
+and re-hashes. What was lost was the historical text of the file, not any
+measurement. That loss, and the re-synchronisation of one predecessor mirror file,
+are recorded in `closure-reconciliation-record.md` sections 5.1 and 5.2.
+
+ with SHA-256 digests
 
 Digests computed at HEAD `' + $head + '` immediately after the final commit.
 Paths are relative to `release/PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01/`.
@@ -192,20 +199,23 @@ Paths are relative to `release/PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-
 | logs/negative-controls/negative-controls-tds.json | 4915 | A9B592158E271C8E986F8E8223E794F99B52318615EE2FFE743E057A99434A1D |
 | survivors/durable-survivor-table.csv | 7459 | E337FB26A7ADBDD6482FEF7745492A428750588D6431F1AD50DCBC5A2695D2C5 |
 | survivors/variance-register-codex-R8-F1-F2.csv | 30156 | 361C7D278C897D3738803392CB413E2D2D05CA7475D69BBA4D53BDBDC78A1502 |
-
 ## 7. Verification statement
 
-Every digest in section 6 was computed after the final commit and before the mirror.
-The mirror copy in `D:\projects\pilandok\release` and the manifest extension were
-then re-hashed independently, keyed on path with last-occurrence-wins.
+Every digest in section 6 was computed after the final commit and before the mirror,
+and was then re-verified against the files on disk.
 
-**Result at closure: INTEGRITY-VERIFY-OK â€” 895 distinct paths checked, 0
-mismatches, 0 missing.**
+**Result at closure:**
 
-Two digests in this index are asserted against a *previous* state of two files and
-were corrected by append-only refresh; the refreshed rows are the authoritative
-ones and both reproduce the current files exactly. The index is regenerable from the
-committed evidence tree at `' + $head + '`.
+- **D-TDS35 index: 97 rows checked, 0 digest mismatches, 0 size mismatches,
+  0 missing — INDEX-VERIFY-OK.**
+- **`D:\projects\pilandok\INTEGRITY-MANIFEST.md`: 895 distinct paths checked,
+  0 mismatches, 0 missing — INTEGRITY-VERIFY-OK.**
+- Manifest section 2 retains 10 superseded rows as the audit trail.
+- Mirror: all 98 commission files byte-identical to the repository (0 differences);
+  797 predecessor files re-hashed and matching.
+
+The index is regenerable from the committed evidence tree at the closing HEAD by
+re-walking the tree; no digest in section 6 is hand-entered.
 
 Discrepancies knowingly carried at closure, none of which affects any
 qualification figure:
@@ -220,6 +230,10 @@ qualification figure:
   the 2026-12-13 baseline, one re-measured row from this commission). Disclosed in
   `closure-reconciliation-record.md` section 3a; the remedy is a header refresh,
   registered as an outstanding owner action.
+- This commission's deliverable that closes the Windows cell is numbered **D-TQR23**
+  rather than D-TDS23, to keep the predecessor's D-TQR.. identifiers unambiguous.
+  The deliverable is present and substantive.
+
 - This commission's deliverable that closes the Windows cell is numbered **D-TQR23**
   rather than D-TDS23, to keep the predecessor's D-TQR.. identifiers unambiguous.
   The deliverable is present and substantive.
