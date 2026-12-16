@@ -31,8 +31,7 @@ Commission: PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01
 
 1. **Authorization tier misclassification** in the predecessor's narrative
    tables (High/85 % vs the authoritative critical/90 %) — D-TDS03.
-2. **Codex survivor mischaracterization** ("dominated by ConfigureAwait E1") —
-   the codex component has zero ConfigureAwait survivors — D-TDS04/D-TDS18.
+2. **Codex survivor mischaracterization** ("dominated by ConfigureAwait E1") — corrected in both directions by this commission: an early commission note wrongly claimed the codex component had zero ConfigureAwait survivors, and the corrected measurement against the commission's own mirrored reports is **23 of 229** boolean `ConfigureAwait(false)->true` survivors in Q4 (22 of 228 in Q2; 23 of 233 in the terminal F1 full run). The predecessor's "~30 ConfigureAwait-equivalent" figure was therefore approximately right — D-TDS04 / D-TDS18 / D-TDS30 (review finding B1).
 3. **Planning.Durable ceiling circularity** in the predecessor's derivation
    (the E2 count was the arithmetic complement) — re-derived per mutant in
    D-TDS14.

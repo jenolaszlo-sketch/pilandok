@@ -1,71 +1,89 @@
 {
-  "commission": "PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01",
-  "framework": "net10.0",
-  "generatedUtc": "2026-12-15T11:21:34.1384228Z",
-  "controls": [
-    {
-      "Id": "NC-T01",
-      "Outcome": "DETECTED",
-      "TestExit": 1,
-      "HashVerified": true,
-      "Defect": "Real child process is no longer killed on request: a wedged child survives its kill and disposal",
-      "Test": "TQR_REAL04"
-    },
-    {
-      "Id": "NC-T02",
-      "Outcome": "DETECTED",
-      "TestExit": 1,
-      "HashVerified": true,
-      "Defect": "Constructor fail-fast removed: an invalid run deadline or child environment no longer fails at construction",
-      "Test": "TQR_ADP36"
-    },
-    {
-      "Id": "NC-T03",
-      "Outcome": "DETECTED",
-      "TestExit": 1,
-      "HashVerified": true,
-      "Defect": "Usage-limit phrase recognized only from index 1, so a message starting with the phrase is classified generically",
-      "Test": "TQR_ADP30"
-    },
-    {
-      "Id": "NC-T04",
-      "Outcome": "DETECTED",
-      "TestExit": 1,
-      "HashVerified": true,
-      "Defect": "Exhaustion flag dropped when the token bound fails the run: a bounded run reports Failed instead of Exhausted",
-      "Test": "TQR_LP50"
-    },
-    {
-      "Id": "NC-T05",
-      "Outcome": "DETECTED",
-      "TestExit": 1,
-      "HashVerified": true,
-      "Defect": "Engine error dropped from the RunError chain: failed evidence reports the null-output fallback instead of the engine error",
-      "Test": "TQR_DUR42"
-    },
-    {
-      "Id": "NC-T06",
-      "Outcome": "RECORDED",
-      "TestExit": 1,
-      "HashVerified": true,
-      "Defect": "Mutation population accounting discrepancy (population drift after production change)",
-      "Test": "Test-QualityBaseline.ps1 -CampaignRoot (campaign gate), observed live in run 49519028741"
-    },
-    {
-      "Id": "NC-T07",
-      "Outcome": "RECORDED",
-      "TestExit": null,
-      "HashVerified": true,
-      "Defect": "Incomplete or inconsistent measurement evidence",
-      "Test": "Verify-MutationResults.ps1 -Strict; W1-W4 witness job on every push"
-    },
-    {
-      "Id": "NC-T08",
-      "Outcome": "DETECTED",
-      "TestExit": null,
-      "HashVerified": true,
-      "Defect": "Reintroduced shared-state test instability (host-state class outside the deterministic partition)",
-      "Test": "Static membership check of the CodexHostState collection"
-    }
-  ]
+    "commission":  "PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01",
+    "framework":  "net10.0",
+    "generatedUtc":  "2026-12-15T23:40:49.0264363Z",
+    "controls":  [
+                     {
+                         "Id":  "NC-T01",
+                         "Kind":  "behaviour",
+                         "Outcome":  "DETECTED",
+                         "BaselineExit":  0,
+                         "TestExit":  1,
+                         "HashVerified":  true,
+                         "RestoredHash":  "7e848f0a4f3d0d7e7547c44ecf9cc6026b46386288fbc21445b26b3858b2dcfe",
+                         "Defect":  "Real child process is no longer killed on request: a wedged child survives its kill and disposal",
+                         "Test":  "TQR_REAL04"
+                     },
+                     {
+                         "Id":  "NC-T02",
+                         "Kind":  "behaviour",
+                         "Outcome":  "DETECTED",
+                         "BaselineExit":  0,
+                         "TestExit":  1,
+                         "HashVerified":  true,
+                         "RestoredHash":  "b25d3bb82f2ba31f1935afdc62354610c8b1ec59d7f9001df0ce76762b9e05ab",
+                         "Defect":  "Constructor fail-fast removed: an invalid run deadline or child environment no longer fails at construction",
+                         "Test":  "TQR_ADP36"
+                     },
+                     {
+                         "Id":  "NC-T03",
+                         "Kind":  "behaviour",
+                         "Outcome":  "DETECTED",
+                         "BaselineExit":  0,
+                         "TestExit":  1,
+                         "HashVerified":  true,
+                         "RestoredHash":  "b25d3bb82f2ba31f1935afdc62354610c8b1ec59d7f9001df0ce76762b9e05ab",
+                         "Defect":  "Usage-limit phrase recognized only from index 1, so a message starting with the phrase is classified generically",
+                         "Test":  "TQR_ADP30"
+                     },
+                     {
+                         "Id":  "NC-T04",
+                         "Kind":  "behaviour",
+                         "Outcome":  "DETECTED",
+                         "BaselineExit":  0,
+                         "TestExit":  1,
+                         "HashVerified":  true,
+                         "RestoredHash":  "f4c46a40031cf811be12f5abf979241c990d5163fed37e1f608c11e3cc4997ce",
+                         "Defect":  "Exhaustion flag dropped when the token bound fails the run: a bounded run reports Failed instead of Exhausted",
+                         "Test":  "TQR_LP50"
+                     },
+                     {
+                         "Id":  "NC-T05",
+                         "Kind":  "behaviour",
+                         "Outcome":  "DETECTED",
+                         "BaselineExit":  0,
+                         "TestExit":  1,
+                         "HashVerified":  true,
+                         "RestoredHash":  "719e23eb39fe97ee86a47c0265ef5b589cc9dc356869f5f9dd00d955fa08013d",
+                         "Defect":  "Engine error dropped from the RunError chain: failed evidence reports the null-output fallback instead of the engine error",
+                         "Test":  "TQR_DUR42"
+                     },
+                     {
+                         "Id":  "NC-T06",
+                         "Kind":  "structural",
+                         "Outcome":  "RECORDED",
+                         "TestExit":  1,
+                         "HashVerified":  true,
+                         "Defect":  "Mutation population accounting discrepancy (population drift after production change)",
+                         "Test":  "Test-QualityBaseline.ps1 -CampaignRoot (campaign gate), observed live in run 49519028741"
+                     },
+                     {
+                         "Id":  "NC-T07",
+                         "Kind":  "structural",
+                         "Outcome":  "RECORDED",
+                         "TestExit":  null,
+                         "HashVerified":  true,
+                         "Defect":  "Incomplete or inconsistent measurement evidence",
+                         "Test":  "Verify-MutationResults.ps1 -Strict; W1-W4 witness job on every push"
+                     },
+                     {
+                         "Id":  "NC-T08",
+                         "Kind":  "structural",
+                         "Outcome":  "INVARIANT-HELD",
+                         "TestExit":  null,
+                         "HashVerified":  true,
+                         "Defect":  "Reintroduced shared-state test instability (host-state class outside the deterministic partition)",
+                         "Test":  "Static membership check of the CodexHostState collection"
+                     }
+                 ]
 }

@@ -36,7 +36,7 @@ unchanged and still fails on population drift).
 | Execution | 467 + 467 green (net8.0/net10.0) | 14/14 | exercised | NC-T01..T05 target the Codex/Planning path |
 | Execution.Abstractions | 467 green (net8.0) | 14/14 | exercised | — |
 | Execution.Authorization | 55 + 55 green | 14/14 | transitively consumed | — |
-| Execution.Codex | 277 + 277 green; determinism spread 0.96 pp | 14/14 | exercised | NC-T01/T02/T03/T08 |
+| Execution.Codex | 277 + 277 green; determinism spread 0.50 pp like-for-like (0.96 pp across four software states, D-TDS22 §5) | 14/14 | exercised | NC-T01/T02/T03/T08 |
 | Planning | 221 + 221 green | 14/14 | exercised | NC-T04 |
 | Planning.AI | 152 green | 14/14 | transitively consumed | — |
 | Planning.Durable | 53 + 53 green | 14/14 | transitively consumed | NC-T05 (+ NC-T06 population gate) |

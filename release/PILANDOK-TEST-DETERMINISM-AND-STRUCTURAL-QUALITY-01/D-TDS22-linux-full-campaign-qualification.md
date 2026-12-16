@@ -62,8 +62,8 @@ Full derivation in D-TDS33 and `acceptance-matrix.json`.
 ## 5. Determinism reading
 
 Codex post-remediation comparable samples: 74.21 (Q2), 73.85 (Q3), 73.71 (Q4),
-73.25 (this run). The three single-component rounds sit inside a 0.50 pp band;
-including the whole-suite run the band is 0.96 pp. The pre-remediation set was
+73.25 (this run). The three single-component rounds sit inside a 0.50 pp band at a
+fixed software state. Including the whole-suite terminal run the band is 0.96 pp across four software states: the intervening TQR_ADP31 rewrite moves exactly 4 mutants from Killed to Survived, which is the whole 0.46 pp delta. The like-for-like determinism figure is 0.50 pp; see D-TDS13. The pre-remediation set was
 79.68 / 74.37 / 73.76 — 5.92 pp on byte-identical source. The variance defect is
 therefore resolved to the commission's stated tolerance, and the remaining gap
 to the 90 % gate is a **test-coverage** gap, not a measurement gap.

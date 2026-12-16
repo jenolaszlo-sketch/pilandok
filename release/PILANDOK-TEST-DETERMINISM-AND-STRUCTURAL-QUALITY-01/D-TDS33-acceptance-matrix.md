@@ -48,9 +48,11 @@ different candidate.
 - **Determinism established** for Execution.Codex. Comparable post-remediation
   samples on identical source: 74.21 % (Q2, 49512471135), 73.85 % (Q3,
   49516846796), 73.71 % (Q4, 49524318527) and the terminal full run 73.25 %
-  (F1, 49533562432) — a 0.50 pp spread across the three single-component rounds
-  and 0.96 pp including the final full run, against a 5.92 pp pre-remediation
-  spread (79.68 / 74.37 / 73.76). Root cause was test-side and is documented in
+  (F1, 49533562432). At a fixed software state the spread is 0.50 pp
+  (Q2/Q3/Q4); across the four software states it is 0.96 pp, the extra
+  0.46 pp being the four mutants the intervening TQR_ADP31 rewrite moved
+  (see D-TDS22 §5 for the comparability analysis). Pre-remediation spread:
+  5.92 pp (79.68 / 74.37 / 73.76), root cause documented in
   D-TDS05/D-TDS06/D-TDS12.
 - No component regressed below its predecessor measurement except the
   documented Planning.Durable population/DKR change explained per-mutant in

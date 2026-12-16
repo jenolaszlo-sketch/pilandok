@@ -18,8 +18,13 @@ with the evidence produced by this commission.
 ## Reconciliation verdicts carried into the terminal review
 
 - The predecessor's reported "Execution.Codex survivors dominated by E1/E2
-  classes" is **not accurate** for E1 (zero ConfigureAwait survivors in the
-  codex component); it is retained here only as a corrected finding.
+  classes" is **approximately accurate** for E1: the corrected measurement
+  (commission's own mirrored reports; review finding B1) is **23 of 229**
+  boolean `ConfigureAwait(false)->true` survivors in Q4, 22 of 228 in Q2 and
+  23 of 233 in the terminal F1 full run, so the predecessor's "~30
+  ConfigureAwait-equivalent" estimate was about right. An early commission
+  note that claimed zero such survivors was produced by a defective path
+  mapping and is retracted here.
 - The predecessor's Authorization tier misclassification (critical/90 %
   recorded as high/85 % in the narrative tables) is corrected in D-TDS03;
   the underlying measurement (90.27 %) clears the authoritative 90 % gate

@@ -23,9 +23,27 @@ target is a gate, not a code path.
 | NC-T03 | Process-result classification: usage-limit phrase only recognized from index 1 | `TQR_ADP30_Usage_limit_classification_is_position_independent` | **DETECTED** | yes |
 | NC-T04 | Durable state transition: exhaustion flag dropped when the token bound fails the run | `TQR_LP50_Token_bound_is_inclusive_and_accumulates_across_revisions` | **DETECTED** | yes |
 | NC-T05 | RunError identity: engine error dropped from the failed-evidence chain | `TQR_DUR42_Failed_evidence_names_the_engine_error_verbatim` | **DETECTED** | yes |
-| NC-T06 | Mutation population accounting discrepancy | live gate evidence | **DETECTED (recorded)** | n/a |
-| NC-T07 | Incomplete/inconsistent measurement evidence | CI witness job W1-W4 | **DETECTED (recorded)** | n/a |
-| NC-T08 | Reintroduced shared-state test instability (host-state class outside the deterministic partition) | static membership check | **DETECTED** | n/a |
+| NC-T06 | Mutation population accounting discrepancy | live gate evidence | **RECORDED** (structural; observed live in round 49519028741) | n/a |
+| NC-T07 | Incomplete/inconsistent measurement evidence | CI witness job W1-W4 | **RECORDED** (structural) | n/a |
+| NC-T08 | Reintroduced shared-state test instability (host-state class outside the deterministic partition) | static membership check | **INVARIANT-HELD** (structural; the invariant holds, so the control detects instability if it is ever reintroduced) | n/a |
+
+**Classification (re-issued after the independent terminal review, finding m3).**
+NC-T01..NC-T05 are **behavioural** controls: a deliberate defect is injected
+into production source, the targeted witness must fail, and the file is
+restored with its SHA-256 re-checked. NC-T06..NC-T08 are **structural**
+controls: they verify an invariant or a gate directly, so their outcomes are
+`RECORDED` (observed live) or `INVARIANT-HELD` / `VIOLATED` — never
+`DETECTED`, which is reserved for behavioural controls. Reporting NC-T08 as
+"DETECTED" was a labelling defect in the earlier record; it implied a defect
+had been injected and caught when none had.
+
+**Evidence record re-captured 2026-12-15T23:40:49Z** at commission head with
+the corrected harness (`mutation/Invoke-NegativeControls-TDS.ps1`). Every
+behavioural control now records its pre-injection baseline exit (0 — the
+witness is green before the defect exists, so a later failure proves
+detection) and its restored-file hash, and NC-T08 reports `INVARIANT-HELD`.
+All five behavioural controls: baseline exit 0, defect exit 1, hash verified
+true. All injected files were restored in-run and their SHA-256 re-checked.
 
 ### NC-T06 detail (population accounting)
 
