@@ -210,7 +210,7 @@ and was then re-verified against the files on disk.
   0 missing — INDEX-VERIFY-OK.**
 - **`D:\projects\pilandok\INTEGRITY-MANIFEST.md`: 895 distinct paths checked,
   0 mismatches, 0 missing — INTEGRITY-VERIFY-OK.**
-- Manifest section 2 retains one row per superseded digest as the audit trail; the exact count grows by one whenever this index is regenerated, which is why no fixed number is asserted here.
+- Manifest section 2 retains 10 rows, each of which is a genuinely superseded digest (verified: 0 redundant rows, every section-2 digest differs from its section-1 counterpart). Section 1 is the authoritative set; section 2 is history.
 - Mirror: all 98 commission files byte-identical to the repository (0 differences);
   797 predecessor files re-hashed and matching.
 
