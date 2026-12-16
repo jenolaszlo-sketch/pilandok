@@ -1,0 +1,102 @@
+{
+  "commission": "PILANDOK-CODEX-BEHAVIOUR-QUALITY-01",
+  "generatedFrom": "admitted raw Stryker reports; see survivor-reconciliation.json for transition detail",
+  "metric": "DKR = killed / (killed + survived); timeout, compileError and ignored mutants are excluded from the denominator and remain visible",
+  "gates": { "critical": 90, "high": 85, "medium": 80 },
+  "codexGate": 90,
+  "codexTier": "critical",
+  "components": [
+    {
+      "component": "Pilandok.Execution",
+      "tier": "high",
+      "gate": 85,
+      "executed": 2891,
+      "killed": 2891,
+      "survived": 0,
+      "dkr": 100.0,
+      "verdict": "PASS",
+      "basis": "inherited from predecessor F1 terminal (49533562432 @ 11c17c0); unchanged by this commission"
+    },
+    {
+      "component": "Pilandok.Execution.Abstractions",
+      "tier": "high",
+      "gate": 85,
+      "executed": 1744,
+      "killed": 1744,
+      "survived": 0,
+      "dkr": 100.0,
+      "verdict": "PASS",
+      "basis": "inherited from predecessor F1 terminal (49533562432 @ 11c17c0); unchanged by this commission"
+    },
+    {
+      "component": "Pilandok.Execution.Authorization",
+      "tier": "critical",
+      "gate": 90,
+      "executed": 113,
+      "killed": 102,
+      "survived": 11,
+      "dkr": 90.27,
+      "verdict": "PASS",
+      "basis": "inherited from predecessor F1 terminal (49533562432 @ 11c17c0); unchanged by this commission"
+    },
+    {
+      "component": "Pilandok.Execution.Planning",
+      "tier": "high",
+      "gate": 85,
+      "executed": 1097,
+      "killed": 937,
+      "survived": 160,
+      "dkr": 85.41,
+      "verdict": "PASS",
+      "basis": "inherited from predecessor F1 terminal (49533562432 @ 11c17c0); unchanged by this commission"
+    },
+    {
+      "component": "Pilandok.Execution.Planning.AI",
+      "tier": "medium",
+      "gate": 80,
+      "executed": 421,
+      "killed": 352,
+      "survived": 69,
+      "dkr": 83.61,
+      "verdict": "PASS",
+      "basis": "inherited from predecessor F1 terminal (49533562432 @ 11c17c0); unchanged by this commission"
+    },
+    {
+      "component": "Pilandok.Execution.Planning.Durable",
+      "tier": "medium",
+      "gate": 80,
+      "executed": 130,
+      "killed": 74,
+      "survived": 56,
+      "dkr": 56.92,
+      "verdict": "FAIL",
+      "basis": "inherited from predecessor F1 terminal (49533562432 @ 11c17c0); structural ceiling documented by the predecessor; not re-measured by this commission"
+    },
+    {
+      "component": "Pilandok.Execution.Codex",
+      "tier": "critical",
+      "gate": 90,
+      "executed": 876,
+      "killed": 646,
+      "survived": 230,
+      "dkr": 73.74,
+      "verdict": "FAIL",
+      "basis": "measured this commission: CBQ1 run 49899442706 @ 2b90f60 (strict RECONCILE-OK). Baseline before batch 1 was 638/871 = 73.25%.",
+      "baseline": { "killed": 638, "survived": 233, "executed": 871, "dkr": 73.25, "run": 49533562432 }
+    }
+  ],
+  "portfolio": {
+    "componentsAtGate": 5,
+    "componentsTotal": 7,
+    "codexAtGate": false,
+    "codexMargin": -16.26,
+    "codexKillsNeeded": 143,
+    "determinism": "NOT ESTABLISHED for the frozen candidate - one like-for-like campaign only"
+  },
+  "limitations": [
+    "Windows mutation qualification was not attempted and remains unestablished (owner decision 8).",
+    "Cross-platform mutation equivalence is unestablished.",
+    "Codex like-for-like determinism requires a minimum of three campaigns; one has completed.",
+    "Durable remains an acknowledged inherited deficiency; its gate is not claimed."
+  ]
+}

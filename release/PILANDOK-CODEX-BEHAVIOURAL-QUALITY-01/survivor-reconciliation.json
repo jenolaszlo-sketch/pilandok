@@ -1,0 +1,64 @@
+{
+  "commission": "PILANDOK-CODEX-BEHAVIOURAL-QUALITY-01",
+  "purpose": "Transition reconciliation of the Codex survivor population between the predecessor terminal campaign and this commission's first measured batch",
+  "baseline": {
+    "run": 49533562432,
+    "commit": "11c17c01ffbfde6c38e9dfa335bf8e29e26122c8",
+    "killed": 638,
+    "survived": 233,
+    "timeout": 30,
+    "compileError": 243,
+    "ignored": 209,
+    "executed": 871,
+    "dkr": 73.25
+  },
+  "candidate": {
+    "run": 49899442706,
+    "commit": "2b90f60e543bf8466fd862dc77edf39a6117727f",
+    "killed": 646,
+    "survived": 230,
+    "timeout": 25,
+    "compileError": 243,
+    "ignored": 209,
+    "executed": 876,
+    "dkr": 73.74,
+    "verification": "strict RECONCILE-OK, unknown=0, missing=0, exit 0"
+  },
+  "transitions": {
+    "survivedToKilled": 3,
+    "timeoutToKilled": 7,
+    "killedToTimeout": 2,
+    "killedToSurvived": 0,
+    "mutantsAdded": 0,
+    "mutantsRemoved": 0,
+    "netNewlyKilled": 10
+  },
+  "attribution": {
+    "contractAttributable": [
+      { "site": "CodexExecAdapter.cs:L271", "transition": "Survived->Killed", "contract": "C-08", "reason": "spawn-failure retryability now asserted" },
+      { "site": "CodexExecAdapter.cs:L677", "transition": "Survived->Killed", "contract": "C-08", "reason": "retryability now asserted" },
+      { "site": "CodexExecAdapter.cs:L774", "transition": "Survived->Killed", "contract": "C-08", "reason": "pump-failure retryability now asserted" }
+    ],
+    "timingAttributable": [
+      "CodexExecAdapter.cs:L832", "CodexExecAdapter.cs:L801", "CodexExecAdapter.cs:L852",
+      "CodexExecAdapter.cs:L866", "CodexExecAdapter.cs:L720", "CodexExecAdapter.cs:L846",
+      "CodexExecAdapter.cs:L1457"
+    ],
+    "note": "Seven of the ten newly killed mutants are Timeout->Killed conversions. They are timing-classification movement caused by a shifted suite runtime profile, not contract-driven improvement. A single campaign cannot separate the two; the mandate's three-campaign series is required."
+  },
+  "gateArithmetic": {
+    "currentKills": 646,
+    "currentExecuted": 876,
+    "killsNeededAtGate": 789,
+    "additionalKillsRequired": 143,
+    "contractAttributableKillsToDate": 3,
+    "testsAddedToDate": 3,
+    "observedContractKillDensity": 1.0
+  },
+  "terminatedRun": {
+    "run": 49898189577,
+    "reason": "terminated after ~56 minutes with no step conclusion (campaign step in_progress); probable cause is two concurrent dispatches of the same workflow on the same branch - a process error of this commission",
+    "ordinaryTestGate": "success",
+    "measurementProduced": false
+  }
+}

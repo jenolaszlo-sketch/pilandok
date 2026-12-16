@@ -1,0 +1,54 @@
+﻿{
+    "population":  {
+                       "survived":  230,
+                       "dkr":  73.74,
+                       "killed":  646,
+                       "executed":  876
+                   },
+    "addressable":  {
+                        "platformConditionalUnresolved":  {
+                                                              "count":  7,
+                                                              "addressable":  "unknown"
+                                                          },
+                        "maximumAddressable":  196,
+                        "configureAwaitE1":  {
+                                                 "count":  23,
+                                                 "addressable":  false
+                                             },
+                        "gapClasses":  {
+                                           "count":  189,
+                                           "addressable":  true
+                                       },
+                        "platformUnreachableLinux":  {
+                                                         "count":  14,
+                                                         "addressable":  false
+                                                     }
+                    },
+    "gate":  90,
+    "commission":  "PILANDOK-CODEX-BEHAVIOURAL-QUALITY-01",
+    "verdict":  "CONDITIONALLY FEASIBLE - not established",
+    "risks":  [
+                  "R-A coverage-analysis off conflates executed and not-executed survivors",
+                  "R-B statement mutants may change genuinely unobservable behaviour",
+                  "R-C platform-conditional finding may widen the unreachable set",
+                  "R-D timeout/compileError moves the denominator between campaigns",
+                  "R-E each full campaign costs 1-2h of hosted runner time"
+              ],
+    "requirement":  {
+                        "killsNeeded":  789,
+                        "additionalRequired":  143
+                    },
+    "ceiling":  {
+                    "requiredConversionRate":  0.745,
+                    "killsAtFullConversion":  834,
+                    "marginAtFullConversion":  5.39,
+                    "dkrAtFullConversion":  95.39,
+                    "formulae":  {
+                                     "atBaselinePopulation":  "834 / 871 = 95.75 % (the 871-mutant F1-terminal population)",
+                                     "atCandidatePopulation":  "834 / 876 = 95.39 % (the CBQ1 population)",
+                                     "note":  "Both are recorded; the candidate population is the operative one for any further planning."
+                                 }
+                },
+    "rationale":  "The gate is reachable without any prohibited mechanism, but 189 of the 196 addressable survivors are classified rather than validated. The true addressable count is established only by implementing and measuring tests.",
+    "tier":  "critical"
+}

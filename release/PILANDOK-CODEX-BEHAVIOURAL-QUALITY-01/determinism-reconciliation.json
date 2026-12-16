@@ -1,0 +1,31 @@
+﻿{
+    "predecessor":  {
+                        "remediatedLikeForLikeSpread":  0.5,
+                        "terminal":  73.25,
+                        "fourStateSpread":  0.96,
+                        "samples":  [
+                                        "Q2 74.21",
+                                        "Q3 73.85",
+                                        "Q4 73.71"
+                                    ],
+                        "originalSpread":  5.92
+                    },
+    "thisCommission":  {
+                           "minimumRequired":  3,
+                           "status":  "NOT ESTABLISHED",
+                           "spread":  null,
+                           "campaignsCompleted":  1
+                       },
+    "distinguishingRule":  "Like-for-like variability (same source, same tests) is never averaged with population difference (changed source or tests). Q2/Q3/Q4 = 0.50pp; Q2/Q3/Q4/F1 = 0.96pp; reported as different quantities.",
+    "populationVariation":  {
+                                "executedRange":  "869 - 884 across all admitted campaigns",
+                                "timeoutRange":  "17 - 30",
+                                "compileErrorConstant":  243
+                            },
+    "commission":  "PILANDOK-CODEX-BEHAVIOURAL-QUALITY-01",
+    "q4ToF1Transition":  {
+                             "killedToSurvived":  4,
+                             "timeoutPairsCancelling":  2,
+                             "cause":  "TQR_ADP31 rewrite between 89e315b and 11c17c0"
+                         }
+}

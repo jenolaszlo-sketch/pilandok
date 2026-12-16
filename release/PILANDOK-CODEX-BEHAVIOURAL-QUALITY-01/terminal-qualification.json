@@ -1,0 +1,40 @@
+﻿{
+    "batch1":  {
+                   "contractKillsConfirmed":  3,
+                   "measuredDkrDelta":  0.49,
+                   "testsAdded":  3
+               },
+    "branch":  "commission/pilandok-codex-behavioural-quality-01",
+    "codexDeterminismSeries":  "INCOMPLETE - 1 of 3 minimum campaigns",
+    "commission":  "PILANDOK-CODEX-BEHAVIOUR-QUALITY-01",
+    "notAuthorised":  [
+                          "Production source changes",
+                          "Test implementation weakening",
+                          "Mutation configuration, tier, threshold or scoring changes",
+                          "New full or component-level campaigns beyond the qualification series",
+                          "Redispatch of the terminated Windows campaign",
+                          "Canonical integration, tagging or package publication",
+                          "Worktrees, additional clones or checkouts",
+                          "Commencement of a successor commission"
+                      ],
+    "authorised":  [
+                       "Preserve the predecessor and its evidence without retrospective alteration",
+                       "Retain all tiers, thresholds, operators, DKR definitions and qualification policies",
+                       "Accept Linux provisionally as the authoritative mutation qualification platform",
+                       "Correct baseline provenance documentation subject to independently verified source evidence"
+                   ],
+    "crossPlatformMutationEquivalence":  "NOT ESTABLISHED",
+    "commit":  "2b90f60e543bf8466fd862dc77edf39a6117727f",
+    "portfolio":  {
+                      "total":  7,
+                      "atGate":  5
+                  },
+    "disposition":  "C",
+    "codex":  {
+                  "gate":  90,
+                  "dkr":  73.74,
+                  "verdict":  "FAIL",
+                  "margin":  -16.26
+              },
+    "windowsMutation":  "NOT ATTEMPTED - remains unestablished"
+}
