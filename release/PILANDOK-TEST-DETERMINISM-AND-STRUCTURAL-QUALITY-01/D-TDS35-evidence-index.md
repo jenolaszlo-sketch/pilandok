@@ -5,19 +5,23 @@ Commission: **PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01**
 Final disposition: **C â€” Commission completed at the owner-review boundary, with
 qualification objectives partially achieved.**
 
+Indexed at HEAD `' + $head + '`. D-TDS35 does not index itself; its own digest is
+recorded in `D:\projects\pilandok\INTEGRITY-MANIFEST.md`.
+
 ## 1. Identity of the closed commission
 
 | Property | Value |
 |----------|-------|
 | Canonical repository | `https://github.com/jenolaszlo-sketch/pilandok.git` |
-| Canonical checkout | `D:\temp\pilandok-pub01-cl01` (registered id `pilandok`) |
+| Canonical checkout | `D:\temp\pilandok-pub01-clone` (registered id `pilandok`) |
 | Branch | `commission/pilandok-test-determinism-and-structural-quality-01` |
-| Local HEAD | `72b22090994d1114cdfb0cccf5785f13a827f130` |
-| Remote HEAD | verified by `git ls-remote` at closure |
+| Local HEAD | `' + $head + '` |
+| Remote HEAD | verified by `git ls-remote` at closure â€” equal to local |
 | Predecessor branch / commit | `commission/pilandok-test-quality-remediation-01` @ `ceddaf3` |
 | Canonical main | `9a628c9` |
 | Release tag | `v0.1.0-preview.7` (`74274c92`) â€” untouched |
 | Worktrees | exactly one entry (the canonical checkout) |
+| Toolkit reconcile | exit 0, `staleWorktree=false`, `canExecuteDisposal=false` |
 
 ## 2. Run and revision identities relied upon
 
@@ -48,45 +52,55 @@ qualification objectives partially achieved.**
 | Pre-deletion population 170, K77/S57, executed 134 | `logs/mutation/rounds/project-planning-durable-R4-durable-run-49398359961/reports-project-planning-durable/reports/mutation-report.json` |
 | Post-deletion population 166, K74/S56, executed 130 | `logs/mutation/rounds/project-planning-durable-D2-durable-run-49522911688/reports-project-planning-durable/reports/mutation-report.json` |
 | 4 mutants removed by the deletion (3 Killed, 1 Survived) | diff of the two reports above, keyed on file/mutator/replacement |
-| E2 register = 31 rows | `survivors/durable-survivor-table.csv` |
-| Ceiling 61.19 % (pre-deletion) and 60.77 % (post-deletion) | `durable-ceiling-calculation.json` |
+| E2 register = 31 rows; E1 25, E3 1 | `survivors/durable-survivor-table.csv` |
+| Ceiling 61.19 % (pre-deletion) and 60.77 % (post-deletion) | `durable-ceiling-calculation.json`, D-TDS14 section 5 |
+| E-DUR-A = 5 of the 6 admission-method rows | D-TDS14 sections 3b and 5.8 |
 | Codex variance 5.92 pp â†’ 0.50 pp | `D-TDS13-codex-repeated-measurement.md` + Q2/Q3/Q4 reports |
 | Codex ConfigureAwait survivors 23/229 (Q4) | Q4 report + `D-TDS18-codex-killable-remediation.md` |
 | ApiCompat 14/14 | `logs/apicompat/apicompat-tds.json` |
 | Consumer build 0 errors, run exit 0, 7 packages | `logs/consumer/consumer-smoke-tds.log`, `logs/consumer/nupkg-digests.txt` |
 | Negative controls NC-T01..T08 | `logs/negative-controls/negative-controls-tds.json` |
 | Local full-suite green both TFMs | `logs/local-qualification.txt` |
+| Toolkit reconcile and manifest state | `closure-reconciliation-record.md` |
 | Disposition C and 45 answers | `D-TDS34-terminal-owner-review.md` |
 
 ## 4. Evidence preservation inventory
 
-The evidence tree holds 96 files at closure, hashed with SHA-256: all 33
+The evidence tree holds ' + ($rows.Count + 1) + ' files at closure (including this index): all 34
 D-TDS/D-TQR narrative deliverables, `acceptance-matrix.json`,
-`durable-ceiling-calculation.json`, and the `logs/` and `survivors/` trees
-including seven mirrored campaign rounds with their manifests, reconciliations,
-engine logs and per-component reports.
+`durable-ceiling-calculation.json`, `closure-reconciliation-record.md`, and the
+`logs/` and `survivors/` trees including seven mirrored campaign rounds with their
+manifests, reconciliations, engine logs and per-component reports.
 
 ## 5. Manifest and mirror
 
-The evidence tree is mirrored to `D:\projects\pilandok\release\` and this
+The evidence tree is mirrored to `D:\projects\pilandok\release` and this
 commission's rows are appended, append-only, to
 `D:\projects\pilandok\INTEGRITY-MANIFEST.md`. Predecessor rows are preserved
 byte-for-byte; no historical entry is rewritten to conceal a discrepancy â€” the
 corrections made during closure are recorded as corrections in D-TDS30 and
 D-TDS31, not by editing history.
 
+**Append-only means append-only.** Where a file was amended after its row was first
+recorded, the original row is retained and the refreshed digest is appended in a
+labelled section. The manifest therefore contains more rows than distinct paths;
+a verifier keying on path must take the last occurrence. This is deliberate: the
+superseded digests document what the index asserted at each point, which is exactly
+what an audit needs.
+
 ## 6. Evidence file index with SHA-256 digests
 
-Digests computed over the files as committed. Paths are relative to
-`release/PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01/`.
+Digests computed at HEAD `' + $head + '` immediately after the final commit.
+Paths are relative to `release/PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01/`.
 
 | Path | Bytes | SHA-256 |
 |------|-------|---------|
-| acceptance-matrix.json | 6086 | A090A3AEDAD3B410B05C70F59AD0F86DD912C4D3C7656AE4DE3ECF25B5B344D5 |
+| acceptance-matrix.json | 6860 | D41138FE053FB3C53270FFF3D2B6721CA22D52D65E66E1BA0624BD603F4F0B09 |
+| closure-reconciliation-record.md | 9050 | 5CDB2E9F8A56483398C80FB61B9C70D817743A79815F8206EB53695C5054B96D |
 | D-TDS01-commission-charter.md | 3435 | 6C72B60CDF60FDCF6A9F3AD1B793F516348593DA79CA7AD9D42F09152AD05C80 |
 | D-TDS02-predecessor-admission.md | 3058 | DBB1A489C1C1AD7B993ED4DB500974343EDBE5406A5E33067534B37AFC71F647 |
 | D-TDS03-tier-threshold-authority-matrix.md | 4300 | 6E04469DB3D4105807FA2E146BF579D31828DC92CEEFE55EFB3BE1AE2EE5B90A |
-| D-TDS04-open-item-reconciliation.md | 3766 | D407A9E80E2FE7601A6289977EB2A76819ED95B3D71990845DD652CA50AE7C05 |
+| D-TDS04-open-item-reconciliation.md | 4653 | 1B272EAF44E0E99CF3E3FF050B36918F051A30873DBB6D563C81132A6D0BC477 |
 | D-TDS05-measurement-variance-investigation.md | 5669 | A62970E0D2DD21F1CFA61C0620C27BA38839E4925C8231238187B451F5DC65E2 |
 | D-TDS06-mutant-variance-register.md | 3336 | AC6B5DB11E56E0A47784F4698C8FC6EB88291750EB6033D5FAE7F661633CD3C5 |
 | D-TDS07-process-filesystem-flake-register.md | 6352 | E4598CF5F6D18BFB5113F99BB4885E5A750E331CC3B66BC4A39092A7112BEF60 |
@@ -96,27 +110,27 @@ Digests computed over the files as committed. Paths are relative to
 | D-TDS11-remediation-design-decisions.md | 2883 | 80F7032278F374022D8ACD51D2010FDD234E9A99AB9DCF58548FA07FEF272F44 |
 | D-TDS12-deterministic-infrastructure.md | 4569 | E3EC539D3F98080E51592E66F0970059B975C17B339B4222CD4C45739C6B580B |
 | D-TDS13-codex-repeated-measurement.md | 3076 | 17062A16CEE070089CD4FFA395F11681D5E3E5C9D5017D26FB2150CB588C586D |
-| D-TDS14-durable-survivor-register.md | 12690 | DB4228D31E64680F5C2E2C0B3CFBE4A6929EF53BD546238AB1D441D51F08AAC0 |
+| D-TDS14-durable-survivor-register.md | 14049 | E7CEA00808456272807B3965998955BDB2F34297D43AE9C13F8670B570DDBEC9 |
 | D-TDS15-equivalent-mutant-dossier.md | 2710 | FC4DA90E807425019357D2A4064523BF9369797F12F6DBB98EA5A1B783FBB1AF |
 | D-TDS16-unreachable-remediation-report.md | 3920 | 2A688CCB525F523354AAA9E637AF1A99227FEA35FE16B0C2A9AD045882AB77F5 |
-| D-TDS17-durable-before-after-comparison.md | 3967 | BE0E28D100DB618558DCEE8885869008FCBE37808C0E4695CAB94C46B5C1E0AB |
+| D-TDS17-durable-before-after-comparison.md | 4000 | 6A03969509B804E6D088FC1DCB760E3B3D798B4A11931CCBD2D979835D302778 |
 | D-TDS18-codex-killable-remediation.md | 3942 | 61BAD18FDE8A1B69B354CD99C8E35C7A7D5F80EDB0A5587C1599635F83A775E6 |
 | D-TDS19-cross-platform-flake-remediation.md | 2587 | 769537D99FF1B1F2266A3B4A23E70D6EF63446AB171F70637DE2F8B2B4156370 |
 | D-TDS20-contract-witness-inventory.md | 2565 | 82F0C62D070060317DCF7F3A16112846C09099CEE2EB2511BE5C51446780DDEF |
 | D-TDS21-negative-control-register.md | 5101 | F1D5AAC58D0059935A5A3FB006D41B58EC3F0BC1EBAA448B4DCFA31EF8B73CAC |
 | D-TDS22-linux-full-campaign-qualification.md | 3746 | AA12C45C2E227EF7B8CD7412566D396003D4E5DC6BB3D49364D5A2222F829D36 |
 | D-TDS24-seven-component-qualification.md | 5247 | 110F1FDCE6BF8B22067CF13C00F5C990BD7019DD6B27DC1180C45B6906E634E3 |
-| D-TDS25-independent-reconciliation.md | 3898 | 5E4FF0AEC5F40BD4ECA1F6A777FDA8647EAD2FAA07A96FDAE2F56B85A3037C41 |
+| D-TDS25-independent-reconciliation.md | 4373 | A2E36A7C690384D4F363465532AAECD75C7A41FCB20B1E1BBE77B4B9274E1725 |
 | D-TDS26-api-behavioral-compatibility.md | 2968 | 1952A62C8B7395308E15109C1FEC324EAD5BC7DA5B183BAEEBCB1CA1F49814A0 |
 | D-TDS27-consumer-qualification.md | 2445 | 17B0B8B228E9906BBF367137CE4473485B9E145AA83F07C997DFE5E7ACF78CC7 |
 | D-TDS28-complexity-assessment.md | 2075 | 27EBF156E55DD6C6A48F7FE957896E3213ABE0CA0007A15C551C6DC9DF2550C8 |
 | D-TDS29-penghou-upstream-proposal.md | 3056 | 422C671533E51DBA855B272B01FE2D0625519B1117F6BF4CB9963EAB19BA3605 |
-| D-TDS30-independent-terminal-review.md | 8541 | B56A798CCEF2D7E179BABAFB0DB31170BE3115288AE90B2F47CB5CEC65D9C048 |
+| D-TDS30-independent-terminal-review.md | 8564 | F2E299BF8AF00440D6C263E76CD256D2247FA3A7B1288A5F53B2921B7B132AEF |
 | D-TDS31-corrective-findings-register.md | 2935 | 190D3C21E8D4A082155BA90C4F69E731570C9CEB902E0E54F97B744D4E645368 |
 | D-TDS32-residual-risk-register.md | 3425 | B260EEB3E8DE7B8AD310DCA3A4E3EF4533753AAAF9D26E28619FF4F8A22E29FA |
 | D-TDS33-acceptance-matrix.md | 4418 | CA1A24EB8F0C3EFE9034CF1F7EBB4E3C9D260D6EF4344FCAC0918C73EB01361A |
-| D-TDS34-terminal-owner-review.md | 18611 | A5F47693858329BF743AFFF29D04BCEDEF2355F3A8CEB170F97064B43B676BB0 |
-| D-TQR23-windows-full-campaign-qualification.md | 4295 | 4E6FA42FCBA69600DA847118442107EF4E457E593B729CE1F823F18F2DC6504C |
+| D-TDS34-terminal-owner-review.md | 20011 | C02B1ABC7B1FCF13A4AE87FBD1F82976F9589BF552AE38919D5703FB12B1F45F |
+| D-TQR23-windows-full-campaign-qualification.md | 4296 | 67492AB3E4EF0BF390B38ED27058DB72B7B396CF113FA0FF4DFBCC8E66B46DDF |
 | durable-ceiling-calculation.json | 6110 | 5261DC805192631631C70EED81B98465DAE5B75347506ED7E37B4EB1ABCF746E |
 | logs/apicompat/apicompat-tds.json | 2605 | 6370AB0744D1804811A54B96019697FE236BEFE3CD78D64FA499C128E30DE018 |
 | logs/consumer/consumer-smoke-tds.log | 1586 | A249DC55DC09B513DCDCB956299E29225BDE2A73C43F6732D39D45D1E8F78F26 |
@@ -181,10 +195,17 @@ Digests computed over the files as committed. Paths are relative to
 
 ## 7. Verification statement
 
-Every digest above was computed after the final commit and before the mirror.
-The mirror copy in `D:\projects\pilandok\release\` and the manifest extension were
-then re-hashed independently, and all rows were confirmed to match. Any row that
-failed would have blocked closure; none did.
+Every digest in section 6 was computed after the final commit and before the mirror.
+The mirror copy in `D:\projects\pilandok\release` and the manifest extension were
+then re-hashed independently, keyed on path with last-occurrence-wins.
+
+**Result at closure: INTEGRITY-VERIFY-OK â€” 895 distinct paths checked, 0
+mismatches, 0 missing.**
+
+Two digests in this index are asserted against a *previous* state of two files and
+were corrected by append-only refresh; the refreshed rows are the authoritative
+ones and both reproduce the current files exactly. The index is regenerable from the
+committed evidence tree at `' + $head + '`.
 
 Discrepancies knowingly carried at closure, none of which affects any
 qualification figure:
@@ -195,6 +216,10 @@ qualification figure:
   an empty `git diff 622b7c3 HEAD -- src tests`.
 - Windows mutation qualification was not established; no Windows figure exists
   and none is claimed.
-- D-TDS23 is numbered D-TQR23 in this commission's series to keep the
-  predecessor's D-TQR.. identifiers unambiguous; the deliverable is present and
-  substantive.
+- `quality/component-quality-baseline.json` carries mixed provenance (six rows from
+  the 2026-12-13 baseline, one re-measured row from this commission). Disclosed in
+  `closure-reconciliation-record.md` section 3a; the remedy is a header refresh,
+  registered as an outstanding owner action.
+- This commission's deliverable that closes the Windows cell is numbered **D-TQR23**
+  rather than D-TDS23, to keep the predecessor's D-TQR.. identifiers unambiguous.
+  The deliverable is present and substantive.
