@@ -23,8 +23,10 @@ baseline drift.
 | Q4 | 49524318527 | 89e315b | security-codex | K642/S229 = 73.71 % | RECONCILE-OK |
 | D1 | 49519028741 | e893e90 | project-planning-durable | K74/S56 = 56.92 % | RECONCILE-OK (baseline gate failed → deliberate re-baseline → D2) |
 | D2 | 49522911688 | 97badd5 | project-planning-durable | K74/S56 = 56.92 % | RECONCILE-OK |
-| F1-Linux | 49529158559 | 96b002d | full | pending | in progress |
-| F1-Windows | 49529174862 | 96b002d | full | pending | in progress |
+| F1-Linux | **49533562432** | 11c17c0 | full | **K6738/S529 = 92.72 %** | **RECONCILE-OK** (complete, 0 missing, 0 unknown) - D-TDS22 |
+| F1-Windows | 49661890042 | 622b7c3 | full | **not achieved** (campaign terminated after ~6 h; no measurement) | **FAILED - infrastructure/time-budget loss** - D-TQR23 |
+| F1-Linux (superseded) | 49529158559 | 96b002d | full | - | failed the ordinary-test gate on TQR_ADP31 (D-TDS07 F-10) |
+| F1-Windows (superseded) | 49529174862 | 96b002d | full | - | cancelled after ~6 h in the mutation phase |
 
 ## 3. Arithmetic re-derivation (independent)
 

@@ -93,3 +93,134 @@ always carry an engine error, so the double-null fallback is unreachable.
   **61.19 %**. The 80 % gate remains unreachable without production
   restructuring or a governed measurement-policy evolution — the finding is
   preserved, not worked around (see D-TDS16).
+
+## 5. Arithmetic reconciliation (added at commission closure)
+
+An independent re-review found that section 3 and section 4 of this register
+did not reconcile against the machine-readable register, and that two different
+theoretical ceilings were in circulation (61.19 % and 60.00 %). This section
+resolves both from admitted raw evidence. Every figure below is reproducible
+from the mirrored Stryker reports; no source or policy was altered.
+
+### 5.1 The two competing populations
+
+The commission measured Planning.Durable twice around the approved
+dead-condition deletion. Both rounds are admitted raw evidence:
+
+| Round | Candidate source | Total mutants | Executed (K+S) | Killed | Survived | Timeout | CompileError | Ignored |
+|-------|------------------|---------------|----------------|---------|-----------|---------|--------------|---------|
+| R4 (49398359961) | **pre-deletion** | **170** | **134** | 77 | 57 | 2 | 7 | 27 |
+| D2 (49522911688) | **post-deletion** | **166** | **130** | 74 | 56 | 2 | 7 | 27 |
+
+Both rounds exclude the same 36 mutants (2 timeout + 7 compile-error + 27
+ignored) from the DKR denominator; 170 - 36 = 134 and 166 - 36 = 130. The
+population identity `170` is therefore not a stale baseline constant â€” it is
+R4's measured total, and it is the reason the W5 baseline gate flagged drift.
+
+### 5.2 What the deletion removed
+
+R4 to D2 diff keyed on `file | mutatorName | replacement` (id and line keys are
+unstable because the mid-file deletion renumbered ids and shifted lines):
+
+- removed **4**, added **0**, status-changed **0**
+- removed: **3 Killed, 1 Survived**, all four attributable to the deleted
+  `|| number < 0` guard â€” the condition's boolean flip, the logical-operator
+  flip, the negated-parse expression, and the `number <= 0` boundary mutant.
+
+The earlier draft of D-TDS17 asserted that all four removed mutants "were
+survivors before deletion"; that was wrong (three were Killed) and was corrected
+at the first terminal review.
+
+### 5.3 E2 register coverage: 31 rows, 28 enumerated
+
+`durable-survivor-table.csv` (the machine-readable register) holds **31** E2
+rows. Section 3's prose enumerates **28**. The three-row gap decomposes exactly:
+
+| Section | Lines declared | Lines in register | Mutants declared | Mutants in register | Delta |
+|---------|----------------|-------------------|------------------|---------------------|-------|
+| 3a engine-throws-first | 7 | 7 | 8 | 7 | **+1 overstated** |
+| 3b admission-failure | 5 | 5 | 5 | **6** | **-1 understated** |
+| 3c fork-point fallbacks | 4 | 4 | 9 | 9 | 0 |
+| 3d version guard | 1 | 1 | 1 | 1 | 0 |
+| 3e sentinel / fork actor | 2 | 2 | 2 | 2 | 0 |
+| 3f repeat-body traversal | 1 | 1 | 1 | 1 | 0 |
+| 3g failure-text fallbacks | 2 | 2 | 2 | **3** | **-1 understated** |
+| *unassigned* | - | **lines 134 and 204** | 0 | **2** | **-2 unassigned** |
+| **Total** | | | **28** | **31** | **-3** |
+
+Three defects, all in the prose rather than the register: 3a claims eight
+mutants while listing seven lines; 3b undercounts line 234 (which carries two
+mutants, not one); and 3g undercounts the `RunError` chain, which carries two
+surviving rows (the `Error?.ToString()` row and the `"no detail"` fallback), not
+one. Two register rows â€” line 134 (`Admitted revision has no readable plan.`, a
+nullable-dereference guard over an engine-produced value this host does not own)
+and line 204 (`ThenByDescending` to `ThenBy` latest-run tie-break, an ordering
+contract the public SQLite engine cannot reproduce deterministically) â€” carried
+**no disposition at all**. They are now dispositioned in 5.5 below.
+
+### 5.4 The two theoretical ceilings
+
+Both ceiling figures in circulation are arithmetically correct. They differ
+because they are computed on **different populations**, and neither document
+said so.
+
+**Ceiling A â€” pre-deletion candidate (R4 source, population 170):**
+
+- survivors 57 = 25 E1 + 31 E2 + 1 E3
+- with remediation item E-DUR-A realized (a catalogue fixture making 5 of the
+  31 E2 killable), retained constrained survivors = 57 - 5 = 52
+- ceiling = (134 - 52) / 134 = **61.19 %**
+- denominator 134 = 170 total - 36 excluded
+
+**Ceiling B â€” post-deletion candidate (D2 source, population 166) â€” the current
+code state:**
+
+- survivors 56 = 25 E1 + 30 E2 + 1 E3 (E2 is 30, not 31, because the one removed
+  survivor was the line-273 E2 boundary mutant)
+- with E-DUR-A realized, retained constrained survivors = 56 - 5 = 51
+- ceiling = (130 - 51) / 130 = **60.77 %**
+- denominator 130 = 166 total - 36 excluded
+
+**D-TDS24's declared 60.00 % was wrong.** Its formula
+`(130 - 25 - 26 - 1) / 130 = 60.00 %` combines the post-deletion denominator
+(130) with the **pre-deletion** retained-E2 count (31 - 5 = 26). The
+post-deletion retained-E2 count is 30 - 5 = 25, giving 60.77 %. D-TDS24 is
+corrected to 60.77 % with the population stated. The business conclusion is
+unchanged: both ceilings are far below the 80 % gate, so the defect was in the
+reporting, not the conclusion.
+
+### 5.5 Dispositions for the two previously unassigned rows
+
+- **Line 134** (`Admitted revision has no readable plan.`) â€” **retain.** A
+  nullable-dereference guard over a value the engine produces and this host does
+  not own; defensive, fail-closed, cheap.
+- **Line 204** (`ThenByDescending` to `ThenBy` latest-run tie-break) â€” **retain,
+  recorded as a coverage gap.** The tie-break direction is a real ordering
+  contract that the public SQLite engine cannot reproduce deterministically
+  (`CreatedAt` is assigned by the store, so a tie cannot be forced from a test).
+  This is a measurement gap, not a defect, and is disclosed as such.
+
+### 5.6 Structural-constrained accounting
+
+- Of 56 post-deletion survivors, **0 are unclassified**: 25 E1 + 30 E2 + 1 E3
+  = 56.
+- **5** of the 30 E2 (the admission-failure branch) are addressable by a test
+  fixture alone â€” the E-DUR-A remediation item requires no production change and
+  no policy change.
+- **51** survivors remain structurally constrained after E-DUR-A, of which 25
+  are the ConfigureAwait equivalence class and 25 are unreachable guards and
+  boundary-equivalent expressions.
+
+### 5.7 Ceiling validity conditions
+
+Both ceilings are **conditional, not demonstrated**: they assume every mutant
+not classified as structurally constrained is killable, and they assume the
+admitted engine, compiler and catalogue contracts hold. The ceilings cease to
+apply if (a) the engine stops throwing before the host's own status guards, so
+the E2 guards become reachable; (b) the compiler stops emitting an execution
+order, so the fork-point fallbacks become reachable; (c) the DSL gains a
+`repeat` construct or an infer-with-toolset profile, activating lines 334 and
+the 3b branch; (d) a synchronization-context-bearing caller makes a
+`ConfigureAwait` flip observable; or (e) the population changes, which moves the
+denominator. No production restructuring was performed to raise these ceilings,
+and none is proposed.

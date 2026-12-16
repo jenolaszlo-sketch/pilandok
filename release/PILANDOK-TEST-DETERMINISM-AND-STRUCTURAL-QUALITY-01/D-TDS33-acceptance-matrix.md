@@ -23,8 +23,13 @@ Tool `dotnet-stryker 5.2.0`, SDK `11.0.100`, `Ubuntu 26.04.1 LTS`, config
 `logs/mutation/rounds/full-F1-linux-run-49533562432/` (per-round manifest,
 reconciliation and all seven reports).
 
-The F1 Windows full campaign (run `49661890042`) is recorded in D-TQR23 when it
-completes. Source and tests are byte-identical between the two dispatch points
+The F1 Windows full campaign (run `49661890042`) is recorded in D-TQR23: the
+ordinary-test gate passed, the mutation campaign was terminated after ~6 h
+without a conclusion, and no Windows measurement exists. It is not re-dispatched
+(re-dispatch is permitted for gate flakes, not for measurement that was never
+produced), so the Linux cell is the single authoritative qualification.
+
+Source and tests are byte-identical between the two dispatch points
 (`git diff 11c17c0 622b7c3 -- src tests` is empty), so the two cells measure the
 same program; the Windows cell is a cross-platform determinism sample, not a
 different candidate.
@@ -64,8 +69,10 @@ different candidate.
 
 ## 4. Pending at document time
 
-- F1 Windows full campaign (run `49661890042`) — recorded in D-TQR23 on
-  completion.
+- F1 Windows full campaign (run `49661890042`) — recorded in D-TQR23 as **not
+  achieved**: the ordinary-test gate passed, the mutation campaign was
+  terminated after ~6 h without a conclusion, and no Windows measurement
+  exists. Not re-dispatched, per commission protocol.
 - D-TDS22 (Linux cell), D-TQR23 (Windows cell), D-TDS24 (seven-component
   qualification), D-TDS30 (terminal review), D-TDS34 (owner-review report),
   D-TDS35 (evidence index and manifest extension) are produced at closure.

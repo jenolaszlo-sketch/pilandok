@@ -45,27 +45,38 @@ unchanged and still fails on population drift).
 
 ### 4.1 Execution.Codex (critical, 90 %, measured 73.25 %)
 
-The gap is a coverage gap, not a measurement gap: identical source across four
-post-remediation samples moved 73.25–74.21 %. Of 233 survivors in the terminal
-run, **23 are `ConfigureAwait(false)` → `true` boolean flips** (18 in
+The gap is a coverage gap, not a measurement gap: identical source across the
+post-remediation samples moved 73.25-74.21 %. Of 233 survivors in the terminal
+run, **23 are `ConfigureAwait(false)` to `true` boolean flips** (18 in
 `CodexExecAdapter.cs`, 5 in `CodexProcess.cs`) that legitimate tests cannot
-distinguish — the library-convention equivalence class the independent review
+distinguish - the library-convention equivalence class the independent review
 retained (D-TDS08, D-TDS15). The remaining ~210 survivors are genuine work
 concentrated in the timer/deadline witnesses, launch fences, cancellation
 message variants and the `CodexProcess` construction guards; D-TDS18 lists the
-top clusters. Closing the gap needs ≈ 171 further kills (638 → ≥ 784 of 871),
-which is a continuation commission, not a threshold decision.
+top clusters. Closing the gap needs 146 further kills (638 to 784 of 871 executed; 784 / 871 = 90.01 %), which is a continuation commission, not a threshold decision.
 
 ### 4.2 Planning.Durable (medium, 80 %, measured 56.92 %)
 
 The ceiling is structural and independently verified with live probes (D-TDS10,
-D-TDS14, D-TDS15, D-TDS16): 25 ConfigureAwait E1, 26 unreachable guards
-retained fail-closed, 1 dead condition deleted with the review's approval.
-The worst-case achievable score after every legitimate kill is
-(130 − 25 − 26 − 1) / 130 = **60.00 %**, still short of the gate. The only
-routes to 80 % are production restructuring the review rejected as deadlock
-regression or defensive-deletion harm (D-TDS09), a measurement-policy evolution
-(D-TDS29), or an explicit owner tier decision. No threshold change is proposed
+D-TDS14, D-TDS15, D-TDS16) and is fully reconciled in D-TDS14 section 5:
+25 ConfigureAwait E1 survivors, 30 E2 unreachable guards retained fail-closed
+(the register carries 31 pre-deletion rows; one was the deleted line-273
+boundary mutant), and 1 E3 boundary-equivalent expression. The dead condition
+was deleted with the review's approval.
+
+The worst-case achievable score after every legitimate kill, on the
+post-deletion population, is (130 - 25 - 25 - 1) / 130 = **60.77 %**, still
+short of the gate. On the pre-deletion population the same reasoning gives
+(134 - 25 - 26 - 1) / 134 = 61.19 %; the two figures differ only in population
+identity, and D-TDS14 section 5.4 states both. An earlier draft of this
+document reported 60.00 %, which incorrectly combined the post-deletion
+denominator with the pre-deletion retained-E2 count; the corrected
+post-deletion figure is 60.77 % and the conclusion is unchanged.
+
+The only routes to 80 % are production restructuring the review rejected as
+deadlock regression or defensive-deletion harm (D-TDS09), a
+measurement-policy evolution (D-TDS29), or an explicit owner tier decision.
+No threshold change is proposed here.
 here.
 
 ## 5. Disposition

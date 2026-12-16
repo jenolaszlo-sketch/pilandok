@@ -1,0 +1,132 @@
+{
+  "commission": "PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01",
+  "artifact": "Planning.Durable structural-ceiling calculation",
+  "purpose": "Machine-reproducible reconciliation of the 61.19% and 60.00% ceiling claims; regenerable from the mirrored Stryker reports cited below.",
+  "metric": "DKR = K / (K + S); timeouts, compile errors and ignored mutants are excluded from the denominator",
+  "evidenceRounds": {
+    "R4_predeletion": {
+      "run": 49398359961,
+      "candidate": "source before the approved dead-condition deletion",
+      "report": "logs/mutation/rounds/project-planning-durable-R4-durable-run-49398359961/reports-project-planning-durable/reports/mutation-report.json",
+      "killed": 77,
+      "survived": 57,
+      "timeout": 2,
+      "compileError": 7,
+      "ignored": 27,
+      "total": 170,
+      "executed": 134
+    },
+    "D2_postdeletion": {
+      "run": 49522911688,
+      "candidate": "source after the approved dead-condition deletion",
+      "report": "logs/mutation/rounds/project-planning-durable-D2-durable-run-49522911688/reports-project-planning-durable/reports/mutation-report.json",
+      "killed": 74,
+      "survived": 56,
+      "timeout": 2,
+      "compileError": 7,
+      "ignored": 27,
+      "total": 166,
+      "executed": 130
+    }
+  },
+  "excludedFromDenominator": {
+    "timeout": 2,
+    "compileError": 7,
+    "ignored": 27,
+    "total": 36,
+    "identity": "identical in both rounds, so 170 - 36 = 134 and 166 - 36 = 130"
+  },
+  "deletionEffect": {
+    "method": "diff keyed on file | mutatorName | replacement (id and line keys are unstable because the mid-file deletion renumbered ids and shifted lines)",
+    "removed": 4,
+    "added": 0,
+    "statusChanged": 0,
+    "removedKilled": 3,
+    "removedSurvived": 1,
+    "attribution": "all four removed mutants belong to the deleted '|| number < 0' guard: the condition's boolean flip, the logical-operator flip, the negated-parse expression, and the number <= 0 boundary mutant",
+    "supersedes": "an earlier D-TDS17 draft that claimed all four removed mutants were survivors; three were Killed"
+  },
+  "classificationCounts": {
+    "E1_configureAwait": 25,
+    "E2_unreachable": { "predeletion": 31, "postdeletion": 30, "note": "E2 drops by one because the single removed survivor was the line-273 E2 boundary mutant" },
+    "E3_boundaryEquivalent": 1,
+    "survivorTotals": { "predeletion": 57, "postdeletion": 56 },
+    "unclassified": 0,
+    "killableByFixtureAlone": { "count": 5, "item": "E-DUR-A", "note": "admission-failure branch; requires a test fixture, not a production change" },
+    "structurallyConstrainedAfterEDurA": 51
+  },
+  "e2RegisterCoverage": {
+    "registerRows": 31,
+    "proseEnumerated": 28,
+    "gap": 3,
+    "decomposition": [
+      { "section": "3a", "declaredMutants": 8, "registerMutants": 7, "delta": 1, "defect": "claims eight while listing seven lines" },
+      { "section": "3b", "declaredMutants": 5, "registerMutants": 6, "delta": -1, "defect": "line 234 carries two mutants, not one" },
+      { "section": "3c", "declaredMutants": 9, "registerMutants": 9, "delta": 0 },
+      { "section": "3d", "declaredMutants": 1, "registerMutants": 1, "delta": 0 },
+      { "section": "3e", "declaredMutants": 2, "registerMutants": 2, "delta": 0 },
+      { "section": "3f", "declaredMutants": 1, "registerMutants": 1, "delta": 0 },
+      { "section": "3g", "declaredMutants": 2, "registerMutants": 3, "delta": -1, "defect": "the RunError chain carries two surviving rows, not one" },
+      { "section": "unassigned", "declaredMutants": 0, "registerMutants": 2, "delta": -2, "defect": "lines 134 and 204 carried no disposition at all; dispositioned in D-TDS14 section 5.5" }
+    ],
+    "authoritativeSource": "survivors/durable-survivor-table.csv"
+  },
+  "ceilings": [
+    {
+      "label": "Ceiling A",
+      "candidate": "pre-deletion source",
+      "population": 170,
+      "executed": 134,
+      "survivors": 57,
+      "retainedConstrained": 52,
+      "formula": "(134 - 52) / 134",
+      "value": 61.19,
+      "status": "conditional"
+    },
+    {
+      "label": "Ceiling B",
+      "candidate": "post-deletion source (current code state)",
+      "population": 166,
+      "executed": 130,
+      "survivors": 56,
+      "retainedConstrained": 51,
+      "formula": "(130 - 51) / 130",
+      "value": 60.77,
+      "status": "conditional"
+    }
+  ],
+  "withdrawnClaims": [
+    {
+      "claim": "(130 - 25 - 26 - 1) / 130 = 60.00 %",
+      "source": "D-TDS24 (earlier draft)",
+      "reason": "combined the post-deletion denominator (130) with the pre-deletion retained-E2 count (31 - 5 = 26); the post-deletion retained-E2 count is 30 - 5 = 25",
+      "correctedValue": 60.77
+    },
+    {
+      "claim": "all four mutants removed by the deletion were survivors before deletion",
+      "source": "D-TDS17 (earlier draft)",
+      "reason": "refuted by the R4-to-D2 diff: three were Killed, one Survived",
+      "correctedValue": "3 killed, 1 survived"
+    }
+  ],
+  "gateComparison": {
+    "component": "Pilandok.Planning.Durable",
+    "tier": "medium",
+    "gate": 80,
+    "measured": 56.92,
+    "bestCeiling": 60.77,
+    "conclusion": "the gate is unreachable by test additions alone; both ceilings are conditional and neither approaches 80 %"
+  },
+  "ceilingValidityConditions": [
+    "the engine stops throwing before the host's own status guards, making the E2 guards reachable",
+    "the compiler stops emitting an execution order, making the fork-point fallbacks reachable",
+    "the DSL gains a repeat construct or an infer-with-toolset profile, activating lines 334 and the 3b branch",
+    "a synchronization-context-bearing caller makes a ConfigureAwait flip observable",
+    "the mutant population changes, which moves the denominator"
+  ],
+  "generatedFrom": [
+    "logs/mutation/rounds/project-planning-durable-D2-durable-run-49522911688/reports-project-planning-durable/reports/mutation-report.json",
+    "logs/mutation/rounds/full-F1-linux-run-49533562432/project-planning-durable/reports/mutation-report.json",
+    "survivors/durable-survivor-table.csv"
+  ]
+}
