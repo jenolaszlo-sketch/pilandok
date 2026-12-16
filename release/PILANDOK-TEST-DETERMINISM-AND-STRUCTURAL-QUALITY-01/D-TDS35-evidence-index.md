@@ -83,8 +83,7 @@ history.
 
 The manifest is deliberately structured in **two sections**. Section 1 holds one
 authoritative row per path, recomputed at the closing HEAD. Section 2 preserves the
-superseded rows from earlier closure passes as an audit trail, including two digests
-that no longer reproduce any revision of the files they name — retained precisely
+superseded rows from earlier closure passes as an audit trail, including two digests that no longer reproduce any revision of the files they name — retained precisely
 because they document what the index asserted at the time, which is what an audit
 needs. A verifier keying on path takes the section-1 row.
 
@@ -210,7 +209,7 @@ and was then re-verified against the files on disk.
   0 missing — INDEX-VERIFY-OK.**
 - **`D:\projects\pilandok\INTEGRITY-MANIFEST.md`: 895 distinct paths checked,
   0 mismatches, 0 missing — INTEGRITY-VERIFY-OK.**
-- Manifest section 2 retains 10 rows, each of which is a genuinely superseded digest (verified: 0 redundant rows, every section-2 digest differs from its section-1 counterpart). Section 1 is the authoritative set; section 2 is history.
+- Manifest section 2 holds one row per superseded digest, each verified to differ from its section-1 counterpart; section 2 grows by one whenever this index is regenerated, which is why its size is not asserted here. Section 1 is the authoritative set; section 2 is history.
 - Mirror: all 98 commission files byte-identical to the repository (0 differences);
   797 predecessor files re-hashed and matching.
 
