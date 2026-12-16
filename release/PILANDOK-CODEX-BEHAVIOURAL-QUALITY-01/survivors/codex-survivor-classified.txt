@@ -1,0 +1,233 @@
+﻿CodexEnvironmentPolicy.cs|L24|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L24|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L24|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L24|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L24|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L25|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L25|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L25|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L25|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L25|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L25|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L26|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L26|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L26|String mutation|PLATFORM-UNREACHABLE-linux|WindowsRequired literal; array never read on the Linux qualification runner
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L31|String mutation|PLATFORM-CONDITIONAL-investigate|LinuxRequired literal; equivalent Windows mutation IS detected (rehearsal A), yet these survive on Linux - cause under investigation
+CodexEnvironmentPolicy.cs|L40|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexEnvironmentPolicy.cs|L44|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexEnvironmentPolicy.cs|L58|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexEnvironmentPolicy.cs|L58|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexEnvironmentPolicy.cs|L65|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L91|Null coalescing mutation (remove left)|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L241|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L241|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+CodexExecAdapter.cs|L245|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L246|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexExecAdapter.cs|L268|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L271|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L272|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L284|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L291|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L298|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L298|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L308|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L315|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L318|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L376|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L377|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+CodexExecAdapter.cs|L378|String mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L378|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L392|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexExecAdapter.cs|L414|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L417|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L423|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L427|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L432|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L455|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L486|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L527|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L540|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L544|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L560|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L561|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexExecAdapter.cs|L642|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L644|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L648|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L648|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L648|Negate expression|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L652|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L655|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L656|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L659|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L663|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L669|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L673|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexExecAdapter.cs|L674|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+CodexExecAdapter.cs|L677|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L686|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L729|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L733|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L748|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L751|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+CodexExecAdapter.cs|L751|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+CodexExecAdapter.cs|L760|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L765|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L774|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L783|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L790|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L792|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L792|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L795|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L797|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L797|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L800|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L814|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L814|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L815|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L816|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L834|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L840|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L847|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L849|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L860|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L863|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+CodexExecAdapter.cs|L863|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L866|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L878|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L906|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L906|PostIncrementExpression to PostDecrementExpression mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L910|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L910|PostIncrementExpression to PostDecrementExpression mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L917|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L917|PostIncrementExpression to PostDecrementExpression mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L921|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L936|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L948|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L948|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L960|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexExecAdapter.cs|L982|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L1151|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexExecAdapter.cs|L1154|CoalesceAssignmentExpression to SimpleAssignmentExpression mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L1221|CoalesceAssignmentExpression to SimpleAssignmentExpression mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L1268|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+CodexExecAdapter.cs|L1302|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+CodexExecAdapter.cs|L1320|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L1328|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L1349|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+CodexExecAdapter.cs|L1368|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+CodexExecAdapter.cs|L1375|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L1409|Boolean mutation|GAP-assertion-retryable|failure retryability classification not asserted by any witness
+CodexExecAdapter.cs|L1450|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecAdapter.cs|L1457|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecOptions.cs|L131|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecOptions.cs|L214|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexExecOptions.cs|L221|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexJsonlEvent.cs|L92|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexJsonlEvent.cs|L110|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexJsonlEvent.cs|L115|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexJsonlEvent.cs|L124|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexJsonlEvent.cs|L166|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L110|Linq method mutation (Min() to Max())|GAP-other-investigate|requires per-mutant investigation
+CodexProcess.cs|L116|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexProcess.cs|L124|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L130|Arithmetic mutation|GAP-other-investigate|requires per-mutant investigation
+CodexProcess.cs|L137|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L139|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L227|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexProcess.cs|L235|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+CodexProcess.cs|L254|String mutation|GAP-other-investigate|requires per-mutant investigation
+CodexProcess.cs|L273|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexProcess.cs|L274|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexProcess.cs|L274|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexProcess.cs|L277|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L277|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+CodexProcess.cs|L290|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L290|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+CodexProcess.cs|L315|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexProcess.cs|L349|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexProcess.cs|L350|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+CodexProcess.cs|L354|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexProcess.cs|L354|Boolean mutation|E1-libconv-ConfigureAwait|library convention; no synchronization contract to observe
+CodexProcess.cs|L362|Statement mutation|GAP-observable-side-effect|statement removal not observable
+CodexProcess.cs|L363|Statement mutation|GAP-observable-side-effect|statement removal not observable
+ExecutableAdmission.cs|L102|Statement mutation|GAP-observable-side-effect|statement removal not observable
+ExecutableAdmission.cs|L103|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L114|Statement mutation|GAP-observable-side-effect|statement removal not observable
+ExecutableAdmission.cs|L115|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L120|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L132|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L139|Statement mutation|GAP-observable-side-effect|statement removal not observable
+ExecutableAdmission.cs|L140|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L145|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L164|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+ExecutableAdmission.cs|L166|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+ExecutableAdmission.cs|L184|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+ExecutableAdmission.cs|L256|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+ExecutableAdmission.cs|L320|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+ExecutableAdmission.cs|L320|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspaceAdmission.cs|L95|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspaceAdmission.cs|L109|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L128|Statement mutation|GAP-observable-side-effect|statement removal not observable
+WorkspaceAdmission.cs|L129|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L138|Statement mutation|GAP-observable-side-effect|statement removal not observable
+WorkspaceAdmission.cs|L139|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L232|Statement mutation|GAP-observable-side-effect|statement removal not observable
+WorkspaceAdmission.cs|L233|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L255|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L256|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L257|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspaceAdmission.cs|L265|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspaceAdmission.cs|L268|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspaceAdmission.cs|L272|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspaceAdmission.cs|L283|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspaceAdmission.cs|L283|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspaceAdmission.cs|L286|String mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspaceIdentity.cs|L21|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+WorkspaceIdentity.cs|L32|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspaceIdentity.cs|L39|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspaceIdentity.cs|L43|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspaceIdentity.cs|L43|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+WorkspaceIdentity.cs|L46|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspaceIdentity.cs|L47|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspaceIdentity.cs|L59|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspaceIdentity.cs|L66|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspaceIdentity.cs|L70|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspaceIdentity.cs|L70|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+WorkspaceIdentity.cs|L73|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspaceIdentity.cs|L74|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspaceIdentity.cs|L106|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspacePathResolution.cs|L41|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspacePathResolution.cs|L41|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspacePathResolution.cs|L59|Conditional (true) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspacePathResolution.cs|L59|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished
+WorkspacePathResolution.cs|L68|LogicalNotExpression to un-LogicalNotExpression mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L73|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspacePathResolution.cs|L73|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspacePathResolution.cs|L73|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspacePathResolution.cs|L74|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L77|Bitwise mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L80|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspacePathResolution.cs|L83|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspacePathResolution.cs|L86|Boolean mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L96|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspacePathResolution.cs|L170|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspacePathResolution.cs|L181|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+WorkspacePathResolution.cs|L181|Logical mutation|GAP-predicate-combination|logical operator change not distinguished
+WorkspacePathResolution.cs|L181|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspacePathResolution.cs|L181|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspacePathResolution.cs|L182|Block removal mutation|GAP-lifecycle-guard|guard block removal not observable
+WorkspacePathResolution.cs|L213|Equality mutation|GAP-comparison-boundary|comparison operator flip not distinguished
+WorkspacePathResolution.cs|L224|Statement mutation|GAP-observable-side-effect|statement removal not observable
+WorkspacePathResolution.cs|L228|Null coalescing mutation (left to right)|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L243|LogicalNotExpression to un-LogicalNotExpression mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L253|Statement mutation|GAP-observable-side-effect|statement removal not observable
+WorkspacePathResolution.cs|L266|String mutation|GAP-boundary-string-empty|empty-string boundary on a literal not asserted
+WorkspacePathResolution.cs|L274|Null coalescing mutation (remove left)|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L279|Arithmetic mutation|GAP-other-investigate|requires per-mutant investigation
+WorkspacePathResolution.cs|L304|Conditional (false) mutation|GAP-branch-observability|branch condition outcome not distinguished

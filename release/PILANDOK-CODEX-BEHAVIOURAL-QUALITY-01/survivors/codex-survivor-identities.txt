@@ -1,0 +1,248 @@
+﻿CodexEnvironmentPolicy.cs|24|String mutation|""
+CodexEnvironmentPolicy.cs|24|String mutation|""
+CodexEnvironmentPolicy.cs|24|String mutation|""
+CodexEnvironmentPolicy.cs|24|String mutation|""
+CodexEnvironmentPolicy.cs|24|String mutation|""
+CodexEnvironmentPolicy.cs|25|String mutation|""
+CodexEnvironmentPolicy.cs|25|String mutation|""
+CodexEnvironmentPolicy.cs|25|String mutation|""
+CodexEnvironmentPolicy.cs|25|String mutation|""
+CodexEnvironmentPolicy.cs|25|String mutation|""
+CodexEnvironmentPolicy.cs|25|String mutation|""
+CodexEnvironmentPolicy.cs|26|String mutation|""
+CodexEnvironmentPolicy.cs|26|String mutation|""
+CodexEnvironmentPolicy.cs|26|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|31|String mutation|""
+CodexEnvironmentPolicy.cs|40|Conditional (false) mutation|(false?StringComparer.OrdinalIgnoreCase
+:StringComparer.Ordinal)
+CodexEnvironmentPolicy.cs|44|Conditional (false) mutation|(false?WindowsRequired :LinuxRequired)
+CodexEnvironmentPolicy.cs|58|Equality mutation|pair.Key.IndexOf('=') > 0
+CodexEnvironmentPolicy.cs|58|Equality mutation|pair.Key.IndexOf('\0') > 0
+CodexEnvironmentPolicy.cs|65|Equality mutation|pair.Value.IndexOf('\0') > 0
+CodexExecAdapter.cs|91|Null coalescing mutation (remove left)|(static () => DateTimeOffset.UtcNow)
+CodexExecAdapter.cs|241|Statement mutation|;
+CodexExecAdapter.cs|241|String mutation|""
+CodexExecAdapter.cs|245|Boolean mutation|true
+CodexExecAdapter.cs|246|Conditional (false) mutation|(false?tracked.ProjectedState :ExternalOperationState.Running)
+CodexExecAdapter.cs|268|Statement mutation|;
+CodexExecAdapter.cs|271|Boolean mutation|true
+CodexExecAdapter.cs|272|Statement mutation|;
+CodexExecAdapter.cs|284|Boolean mutation|true
+CodexExecAdapter.cs|291|Statement mutation|;
+CodexExecAdapter.cs|298|Statement mutation|;
+CodexExecAdapter.cs|298|String mutation|$""
+CodexExecAdapter.cs|308|Statement mutation|;
+CodexExecAdapter.cs|315|Statement mutation|;
+CodexExecAdapter.cs|318|Statement mutation|;
+CodexExecAdapter.cs|376|Statement mutation|;
+CodexExecAdapter.cs|377|String mutation|""
+CodexExecAdapter.cs|378|String mutation|""
+CodexExecAdapter.cs|378|Boolean mutation|true
+CodexExecAdapter.cs|392|Conditional (true) mutation|(true?tracked.Failure
+:null)
+CodexExecAdapter.cs|414|Boolean mutation|true
+CodexExecAdapter.cs|417|String mutation|$""
+CodexExecAdapter.cs|423|Boolean mutation|true
+CodexExecAdapter.cs|427|String mutation|$""
+CodexExecAdapter.cs|432|String mutation|$""
+CodexExecAdapter.cs|455|Statement mutation|;
+CodexExecAdapter.cs|486|Boolean mutation|true
+CodexExecAdapter.cs|527|Statement mutation|;
+CodexExecAdapter.cs|540|Statement mutation|;
+CodexExecAdapter.cs|544|Statement mutation|;
+CodexExecAdapter.cs|560|Boolean mutation|true
+CodexExecAdapter.cs|561|Conditional (false) mutation|(false?tracked.ProjectedState :ExternalOperationState.Running)
+CodexExecAdapter.cs|642|Equality mutation|remaining < TimeSpan.Zero
+CodexExecAdapter.cs|644|Statement mutation|;
+CodexExecAdapter.cs|648|Equality mutation|remaining > MaximumTimerDelay
+CodexExecAdapter.cs|648|Equality mutation|remaining < MaximumTimerDelay
+CodexExecAdapter.cs|648|Negate expression|!(remaining <= MaximumTimerDelay)
+CodexExecAdapter.cs|652|Boolean mutation|true
+CodexExecAdapter.cs|655|Statement mutation|;
+CodexExecAdapter.cs|656|Statement mutation|;
+CodexExecAdapter.cs|659|Statement mutation|;
+CodexExecAdapter.cs|663|Boolean mutation|true
+CodexExecAdapter.cs|669|Statement mutation|;
+CodexExecAdapter.cs|673|Conditional (false) mutation|(false?"Codex operation was cancelled before reporting a thread identity."
+:"Codex ended before reporting a thread identity."
+)
+CodexExecAdapter.cs|674|String mutation|""
+CodexExecAdapter.cs|677|Boolean mutation|true
+CodexExecAdapter.cs|686|Statement mutation|;
+CodexExecAdapter.cs|729|Boolean mutation|true
+CodexExecAdapter.cs|733|Boolean mutation|true
+CodexExecAdapter.cs|748|Boolean mutation|true
+CodexExecAdapter.cs|751|Logical mutation|tracked.ExitObserved && tracked.ExitCode == 0 || tracked.Failure is null
+CodexExecAdapter.cs|751|Logical mutation|tracked.ExitObserved || tracked.ExitCode == 0
+CodexExecAdapter.cs|760|Boolean mutation|true
+CodexExecAdapter.cs|765|Statement mutation|;
+CodexExecAdapter.cs|774|Boolean mutation|true
+CodexExecAdapter.cs|783|Statement mutation|;
+CodexExecAdapter.cs|790|Equality mutation|stdoutDrain is null
+CodexExecAdapter.cs|792|Statement mutation|;
+CodexExecAdapter.cs|792|Boolean mutation|true
+CodexExecAdapter.cs|795|Equality mutation|stderrDrain is null
+CodexExecAdapter.cs|797|Statement mutation|;
+CodexExecAdapter.cs|797|Boolean mutation|true
+CodexExecAdapter.cs|800|Statement mutation|;
+CodexExecAdapter.cs|814|Statement mutation|;
+CodexExecAdapter.cs|814|Boolean mutation|true
+CodexExecAdapter.cs|815|Statement mutation|;
+CodexExecAdapter.cs|816|Boolean mutation|true
+CodexExecAdapter.cs|834|Statement mutation|;
+CodexExecAdapter.cs|840|Equality mutation|remaining < TimeSpan.Zero
+CodexExecAdapter.cs|847|Boolean mutation|true
+CodexExecAdapter.cs|849|Statement mutation|;
+CodexExecAdapter.cs|860|Statement mutation|;
+CodexExecAdapter.cs|863|Conditional (false) mutation|(false?MaximumTimerDelay :remaining)
+CodexExecAdapter.cs|863|Equality mutation|remaining >= MaximumTimerDelay
+CodexExecAdapter.cs|866|Boolean mutation|true
+CodexExecAdapter.cs|878|Boolean mutation|true
+CodexExecAdapter.cs|906|Statement mutation|;
+CodexExecAdapter.cs|906|PostIncrementExpression to PostDecrementExpression mutation|tracked.EventsObserved--
+CodexExecAdapter.cs|910|Statement mutation|;
+CodexExecAdapter.cs|910|PostIncrementExpression to PostDecrementExpression mutation|tracked.EventsObserved--
+CodexExecAdapter.cs|917|Statement mutation|;
+CodexExecAdapter.cs|917|PostIncrementExpression to PostDecrementExpression mutation|tracked.MalformedLines--
+CodexExecAdapter.cs|921|Boolean mutation|true
+CodexExecAdapter.cs|936|Boolean mutation|true
+CodexExecAdapter.cs|948|Statement mutation|;
+CodexExecAdapter.cs|948|Boolean mutation|true
+CodexExecAdapter.cs|960|Boolean mutation|true
+CodexExecAdapter.cs|982|Equality mutation|message.Length < 1_024
+CodexExecAdapter.cs|1151|Statement mutation|;
+CodexExecAdapter.cs|1154|CoalesceAssignmentExpression to SimpleAssignmentExpression mutation|ExpectedHandle = handle
+CodexExecAdapter.cs|1221|CoalesceAssignmentExpression to SimpleAssignmentExpression mutation|TerminalReceipt = new CodexTerminalReceipt(
+                completedAt,
+                ProjectedState,
+                Summary(),
+                ExitCode,
+                Usage,
+                ThreadId,
+                EventsObserved,
+                UnknownEvents,
+                Truncated,
+                StderrTruncated)
+CodexExecAdapter.cs|1268|Block removal mutation|{}
+CodexExecAdapter.cs|1302|String mutation|""
+CodexExecAdapter.cs|1320|Boolean mutation|true
+CodexExecAdapter.cs|1328|Boolean mutation|false
+CodexExecAdapter.cs|1349|Boolean mutation|true
+CodexExecAdapter.cs|1368|Block removal mutation|{}
+CodexExecAdapter.cs|1375|Boolean mutation|true
+CodexExecAdapter.cs|1409|Boolean mutation|true
+CodexExecAdapter.cs|1450|Equality mutation|Transcript.Count < tail
+CodexExecAdapter.cs|1457|Equality mutation|text.Length < 4_096
+CodexExecOptions.cs|131|Equality mutation|trimmed.IndexOf('\0') > 0
+CodexExecOptions.cs|214|Equality mutation|pair.Key.IndexOf('\0') > 0
+CodexExecOptions.cs|221|Equality mutation|pair.Value.IndexOf('\0') > 0
+CodexJsonlEvent.cs|92|String mutation|"Stryker was here!"
+CodexJsonlEvent.cs|110|String mutation|"Stryker was here!"
+CodexJsonlEvent.cs|115|String mutation|"Stryker was here!"
+CodexJsonlEvent.cs|124|String mutation|"Stryker was here!"
+CodexJsonlEvent.cs|166|Equality mutation|value.Length < 1_024
+CodexProcess.cs|110|Linq method mutation (Min() to Max())|Math.Max
+CodexProcess.cs|116|Boolean mutation|true
+CodexProcess.cs|124|Equality mutation|offset <= read
+CodexProcess.cs|130|Arithmetic mutation|end + offset
+CodexProcess.cs|137|Equality mutation|take >= 0
+CodexProcess.cs|139|Equality mutation|pendingCount + take >= pending.Length
+CodexProcess.cs|227|Statement mutation|;
+CodexProcess.cs|235|Boolean mutation|false
+CodexProcess.cs|254|String mutation|$""
+CodexProcess.cs|273|Boolean mutation|true
+CodexProcess.cs|274|Statement mutation|;
+CodexProcess.cs|274|Boolean mutation|true
+CodexProcess.cs|277|Equality mutation|exception is not IOException or InvalidOperationException or ObjectDisposedException
+CodexProcess.cs|277|Logical mutation|IOException or InvalidOperationException and ObjectDisposedException
+CodexProcess.cs|290|Equality mutation|exception is not IOException or InvalidOperationException or ObjectDisposedException
+CodexProcess.cs|290|Logical mutation|IOException or InvalidOperationException and ObjectDisposedException
+CodexProcess.cs|315|Boolean mutation|true
+CodexProcess.cs|349|Statement mutation|;
+CodexProcess.cs|350|Equality mutation|stdinWrite is null
+CodexProcess.cs|354|Statement mutation|;
+CodexProcess.cs|354|Boolean mutation|true
+CodexProcess.cs|362|Statement mutation|;
+CodexProcess.cs|363|Statement mutation|;
+ExecutableAdmission.cs|102|Statement mutation|;
+ExecutableAdmission.cs|103|String mutation|""
+ExecutableAdmission.cs|114|Statement mutation|;
+ExecutableAdmission.cs|115|String mutation|""
+ExecutableAdmission.cs|120|String mutation|""
+ExecutableAdmission.cs|132|String mutation|""
+ExecutableAdmission.cs|139|Statement mutation|;
+ExecutableAdmission.cs|140|String mutation|""
+ExecutableAdmission.cs|145|String mutation|""
+ExecutableAdmission.cs|164|Equality mutation|exception is not ArgumentException or IOException or UnauthorizedAccessException
+ExecutableAdmission.cs|166|String mutation|""
+ExecutableAdmission.cs|184|Logical mutation|cliIdentity is null && cliHash is null
+ExecutableAdmission.cs|256|Block removal mutation|{}
+ExecutableAdmission.cs|320|Conditional (true) mutation|(true?StringComparison.OrdinalIgnoreCase :StringComparison.Ordinal)
+ExecutableAdmission.cs|320|Conditional (false) mutation|(false?StringComparison.OrdinalIgnoreCase :StringComparison.Ordinal)
+WorkspaceAdmission.cs|95|Equality mutation|ancestorIdentities.Length >= 0
+WorkspaceAdmission.cs|109|String mutation|""
+WorkspaceAdmission.cs|128|Statement mutation|;
+WorkspaceAdmission.cs|129|String mutation|""
+WorkspaceAdmission.cs|138|Statement mutation|;
+WorkspaceAdmission.cs|139|String mutation|""
+WorkspaceAdmission.cs|232|Statement mutation|;
+WorkspaceAdmission.cs|233|String mutation|""
+WorkspaceAdmission.cs|255|String mutation|""
+WorkspaceAdmission.cs|256|String mutation|""
+WorkspaceAdmission.cs|257|String mutation|""
+WorkspaceAdmission.cs|265|Boolean mutation|true
+WorkspaceAdmission.cs|268|Equality mutation|index > left.Length
+WorkspaceAdmission.cs|272|Boolean mutation|true
+WorkspaceAdmission.cs|283|Conditional (true) mutation|(true?StringComparison.OrdinalIgnoreCase :StringComparison.Ordinal)
+WorkspaceAdmission.cs|283|Conditional (false) mutation|(false?StringComparison.OrdinalIgnoreCase :StringComparison.Ordinal)
+WorkspaceAdmission.cs|286|String mutation|$""
+WorkspaceIdentity.cs|21|Logical mutation|OperatingSystem.IsLinux() || IntPtr.Size == 8
+WorkspaceIdentity.cs|32|Block removal mutation|{}
+WorkspaceIdentity.cs|39|Block removal mutation|{}
+WorkspaceIdentity.cs|43|Conditional (true) mutation|(true?TryGetLinux(file) :null)
+WorkspaceIdentity.cs|43|Logical mutation|OperatingSystem.IsLinux() || IntPtr.Size == 8
+WorkspaceIdentity.cs|46|Equality mutation|exception is not DllNotFoundException or EntryPointNotFoundException or NotSupportedException
+WorkspaceIdentity.cs|47|Block removal mutation|{}
+WorkspaceIdentity.cs|59|Block removal mutation|{}
+WorkspaceIdentity.cs|66|Block removal mutation|{}
+WorkspaceIdentity.cs|70|Conditional (true) mutation|(true?TryGetLinux(directory) :null)
+WorkspaceIdentity.cs|70|Logical mutation|OperatingSystem.IsLinux() || IntPtr.Size == 8
+WorkspaceIdentity.cs|73|Equality mutation|exception is not DllNotFoundException or EntryPointNotFoundException or NotSupportedException
+WorkspaceIdentity.cs|74|Block removal mutation|{}
+WorkspaceIdentity.cs|106|Block removal mutation|{}
+WorkspacePathResolution.cs|41|Conditional (true) mutation|(true?new DirectoryInfo(path) :new FileInfo(path))
+WorkspacePathResolution.cs|41|Conditional (false) mutation|(false?new DirectoryInfo(path) :new FileInfo(path))
+WorkspacePathResolution.cs|59|Conditional (true) mutation|(true?new DirectoryInfo(path) :new FileInfo(path))
+WorkspacePathResolution.cs|59|Conditional (false) mutation|(false?new DirectoryInfo(path) :new FileInfo(path))
+WorkspacePathResolution.cs|68|LogicalNotExpression to un-LogicalNotExpression mutation|Directory.Exists(resolvedRoot)
+WorkspacePathResolution.cs|73|String mutation|""
+WorkspacePathResolution.cs|73|String mutation|""
+WorkspacePathResolution.cs|73|String mutation|""
+WorkspacePathResolution.cs|74|Boolean mutation|true
+WorkspacePathResolution.cs|77|Bitwise mutation|FileShare.ReadWrite & FileShare.Delete
+WorkspacePathResolution.cs|80|String mutation|""
+WorkspacePathResolution.cs|83|Equality mutation|exception is not IOException or UnauthorizedAccessException or NotSupportedException
+WorkspacePathResolution.cs|86|Boolean mutation|false
+WorkspacePathResolution.cs|96|Equality mutation|exception is not IOException or UnauthorizedAccessException
+WorkspacePathResolution.cs|170|Equality mutation|Path.AltDirectorySeparatorChar == Path.DirectorySeparatorChar
+WorkspacePathResolution.cs|181|Logical mutation|trimmed.Length == 2 && trimmed[1] == ':' || char.IsAsciiLetter(trimmed[0])
+WorkspacePathResolution.cs|181|Logical mutation|trimmed.Length == 2 || trimmed[1] == ':'
+WorkspacePathResolution.cs|181|Equality mutation|trimmed.Length != 2
+WorkspacePathResolution.cs|181|Equality mutation|trimmed[1] != ':'
+WorkspacePathResolution.cs|182|Block removal mutation|{}
+WorkspacePathResolution.cs|213|Equality mutation|budget-- < 0
+WorkspacePathResolution.cs|224|Statement mutation|;
+WorkspacePathResolution.cs|228|Null coalescing mutation (left to right)|fileSystem.GetFinalTarget(candidate)?? fileSystem.GetLinkTarget(candidate)
+WorkspacePathResolution.cs|243|LogicalNotExpression to un-LogicalNotExpression mutation|fileSystem.FileExists(candidate)
+WorkspacePathResolution.cs|253|Statement mutation|;
+WorkspacePathResolution.cs|266|String mutation|""
+WorkspacePathResolution.cs|274|Null coalescing mutation (remove left)|Path.DirectorySeparatorChar.ToString()
+WorkspacePathResolution.cs|279|Arithmetic mutation|segments.Length - 1
+WorkspacePathResolution.cs|304|Conditional (false) mutation|(false?linkTarget
+:Path.Combine(Path.GetDirectoryName(current) ?? current, linkTarget))
