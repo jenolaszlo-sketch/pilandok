@@ -69,4 +69,4 @@ failed the governed baseline-regression gate with `population drift 170 ->
 re-baseline was performed and recorded in
 `quality/component-quality-baseline.json` (`populationHistory`), W5 was
 re-validated green, and the round was re-dispatched for a clean reconcile
-(D-TDS23).
+(D-TDS25, section 2, round D2 49522911688).

@@ -58,14 +58,22 @@ computed by the retention step.
 
 ## 5a. Status note (terminal review, finding M1)
 
+**Status note (historical record, terminal-review finding M1 — now resolved).**
 At the time the independent terminal review read this tree, the closure
-deliverables **D-TDS22, D-TDS23, D-TDS24, D-TDS30 and D-TDS35 did not yet
-exist**, and the two final full campaigns (F1 Linux `49533562432`, F1 Windows
-`49529174862`) were still running; this document therefore recorded the
-per-round reconciliation of the measured cells only. The terminal report that
-reviewed the in-progress package (D-TDS30) is filed alongside this document,
-and the acceptance matrix quotes the conservative per-round measurements
-rather than the full-suite qualification cells, which complete at closure.
+deliverables had not yet been produced and the two final full campaigns were
+still running; this document therefore recorded the per-round reconciliation
+of the measured cells only. All are now produced and this note is retained as
+the record of that intermediate state: D-TDS22 (Linux full campaign),
+D-TQR23 (Windows cell), D-TDS24 (seven-component requalification), D-TDS30
+(terminal review), D-TDS34 (owner review), D-TDS35 (evidence index) and
+`closure-reconciliation-record.md` (governance and manifest state).
+
+The authoritative qualification measurement is the F1 Linux full campaign
+`49533562432` at `11c17c0`, reconciled RECONCILE-OK with 0 missing and
+0 unknown components; its reconciliation appears in the table above. The F1
+Windows cell (`49661890042` at `622b7c3`) passed its ordinary-test gate but
+its mutation campaign was terminated without a conclusion and is recorded in
+D-TQR23 as not established.
 The evidence mirror to `D:\projects\pilandok\release` and the append-only
 `INTEGRITY-MANIFEST.md` extension are executed by the closure deliverable
 (D-TDS35) and are verified there by full re-hash.
