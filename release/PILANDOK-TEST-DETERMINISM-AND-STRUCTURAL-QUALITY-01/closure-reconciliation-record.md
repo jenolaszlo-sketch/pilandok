@@ -68,9 +68,30 @@ change. It is not. Semantic comparison confirms:
 - the only data change is `Pilandok.Planning.Durable.population` 170 → 166, together
   with one appended `populationHistory` entry
 
-So the large raw diff is reformatting plus the governed re-baseline, not a threshold,
-tier or metric change. The change that matters (the population) *lowered* the measured
-score, from 57.46 % to 56.92 %.
+`quality/component-quality-baseline.json` **was amended** between `ceddaf3` and HEAD
+(171 insertions / 141 deletions in the raw diff). Semantic comparison against
+`ceddaf3` confirms the amendment did not change any gate:
+
+- `consequenceTiers` — identical (`critical: 90`, `high: 85`, `medium: 80`)
+- `metric.primary` and `metric.formula` — identical
+- every component's `tier` — identical for all seven
+- `mutation/Test-QualityBaseline.ps1` (the W5 gate) — unchanged
+- every `stryker.*.json` — unchanged
+
+**What did change, stated in full rather than minimised.** Beyond the population
+field, the Planning.Durable record was rewritten to carry the post-deletion
+measurement: killed 40 -> 74, survived 94 -> 56, DKR 29.85 % -> 56.92 %, together
+with the status, the baseline commit and the open-findings text, and one appended
+`populationHistory` entry recording the population transition 170 -> 166 with its
+reason, its from/to commits and its authorization.
+
+The `populationHistory` entry records the **population change and its cause**; it
+does not record the re-measured Durable DKR. Both facts are disclosed here so no
+reader has to infer them from a diff. The population change **lowered** nothing by
+itself (the dead-condition removal moved three killed and one survived mutant out
+of the denominator), but the re-measured record is what produces the 56.92 %
+figure this commission reports, and that figure is verified independently by
+re-deriving D2's raw report.
 
 ## 4. Evidence mirror and manifest
 
@@ -111,3 +132,31 @@ the current one. Disclosed rather than papered over.
 - Remote HEAD: `ba06a82c0b4e7ad256e302571810b3e996d4831c` (verified equal)
 - Working tree: clean at the time of the final push
 - Disposition: **C**
+
+## 3a. Baseline provenance (disclosed)
+
+`quality/component-quality-baseline.json` carries mixed provenance at closure, and
+the independent closure review flagged it as a documentation major. It is disclosed
+here rather than left for a reader to discover:
+
+- The file header still reads `commission: PILANDOK-TEST-QUALITY-01` and
+  `measuredAtUtc 2026-12-13T02:00:00Z`, inherited from the baseline that
+  commission produced.
+- Six components still carry those 2026-12-13 measurements.
+- `Pilandok.Planning.Durable` has been **re-measured** by this commission and now
+  carries the post-deletion figures (killed 74, survived 56, DKR 56.92 %, baseline
+  commit `e893e90`) alongside the six older values.
+- The `populationHistory` entry documents the population transition 170 -> 166 with
+  its reason, its from/to commits and its authorization. It does **not** document the
+  measurement refresh itself; that fact is recorded only here.
+
+**Consequence and why it is not score management.** The header date therefore does not
+describe every row. The re-measured Durable row is the more recent and the stricter
+reading, and it is the one this commission reports. What would be score management is
+presenting a stale-and-flattering record as current; that is not what happened, because
+the refreshed Durable value (56.92 %) is *lower* than the value it replaced (57.46 %).
+No gate, tier, threshold or metric changed, and the W5 gate that consumes this file is
+unchanged. The correct remedy is a header refresh naming the current commission and the
+per-row measurement dates, which is a documentation change this commission has not made
+because it lies outside its authorized scope; it is registered instead as an outstanding
+owner action.

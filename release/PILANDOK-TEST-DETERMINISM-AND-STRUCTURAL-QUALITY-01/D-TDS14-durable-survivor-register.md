@@ -35,7 +35,7 @@ fail-closed backstop for an engine contract change, and removing them would
 weaken the exact boundary this component exists to uphold. The independent
 reviewer's concurrence is recorded in D-TDS10.
 
-### 3b. Admission-failure branch (lines 220, 231, 233, 234, 235) — 5 mutants, **reclassified: reachable with a catalogue fixture**
+### 3b. Admission-failure branch (lines 231, 233, 234, 234, 235) - 5 mutants, **reclassified: reachable with an admission-failure fixture** (the compile-failure guard at line 220 is a sixth E2 row in the same method but needs a *compile*-failure DSL, a different fixture - see section 5.8) - 5 mutants, **reclassified: reachable with a catalogue fixture**
 
 The host compiles planning DSLs with
 `new WorkflowAdmissionService(new WorkflowCompiler(catalogue, capabilityPolicy: new CapabilityGrantPolicy("policy/1", [])))`.
@@ -224,3 +224,22 @@ the 3b branch; (d) a synchronization-context-bearing caller makes a
 `ConfigureAwait` flip observable; or (e) the population changes, which moves the
 denominator. No production restructuring was performed to raise these ceilings,
 and none is proposed.
+
+### 5.8 The E-DUR-A count: 5, and why a sixth row is not part of it
+
+Two independent reviewers disagreed on the size of the E-DUR-A set (5 versus 6),
+because the admission-failure method contains **six** E2 rows and the documents
+did not separate them. The register resolves it:
+
+| Line | Mutator | In the E-DUR-A set? | Fixture required |
+|------|---------|---------------------|------------------|
+| 220 | Logical mutation on `!compiled.Succeeded \|\| compiled.Plan is null` | **no** | a DSL that fails to *compile* |
+| 231 | Logical mutation on `!admission.Succeeded \|\| admission.Receipt is null` | yes | a DSL that compiles but fails *admission* |
+| 233 | Statement mutation on the `throw` | yes | admission failure |
+| 234 (a) | String mutation | yes | admission failure |
+| 234 (b) | String mutation | yes | admission failure |
+| 235 | String mutation on the diagnostic format | yes | admission failure |
+
+E-DUR-A is therefore **5 mutants**, exactly as section 2 records (31 E2 - 26
+retained = 5). The six-row count is the size of the *method*, not the size of the
+*fixture set*. The ceilings in 5.4 use 5 and are unaffected.

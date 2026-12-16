@@ -46,7 +46,7 @@ campaign `49533562432` (D-TDS22), which is complete, reconciled with zero
 missing components and zero unknown statuses, and which ran on byte-identical
 source. Codex requires ≥1 of the 7 components measured at a critical/90 gate on
 a deterministic basis, and the determinism claim rests on four comparable
-samples of which three are Linux and one is Linux — so the Windows cell adds a
+samples of which all four are Linux-hosted samples — so the Windows cell adds a
 cross-platform *confidence* datum, not a required input. Nothing in D-TDS24's
 verdict table and nothing in `acceptance-matrix.json` changes.
 

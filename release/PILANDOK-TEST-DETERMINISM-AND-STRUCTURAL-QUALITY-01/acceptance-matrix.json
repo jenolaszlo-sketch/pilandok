@@ -1,4 +1,4 @@
-{
+﻿{
     "commission":  "PILANDOK-TEST-DETERMINISM-AND-STRUCTURAL-QUALITY-01",
     "metric":  "DKR = killed / (killed + survived); timeouts, compile errors and ignored mutants are excluded from the denominator",
     "gates":  {
@@ -123,5 +123,12 @@
                         "no publication",
                         "no merge to main",
                         "no workflow activation"
-                    ]
+                    ],
+    "excludedStatuses":  {
+                             "ignored":  "excluded from the DKR denominator",
+                             "runtimeError":  "excluded from the DKR denominator (3 mutants in project-planning; would add +0.23 pp to Planning, which passes its 85 % gate either way)",
+                             "timeout":  "excluded from the DKR denominator",
+                             "compileError":  "excluded from the DKR denominator"
+                         },
+    "exclusionNote":  "DKR excludes timeout, compileError, ignored AND runtimeError mutants. An earlier revision of this file named only the first three; runtimeError is named here because project-planning carries 3, and the omission was disclosed by the independent closure review."
 }
