@@ -66,7 +66,7 @@ recorded in `D:\projects\pilandok\INTEGRITY-MANIFEST.md`.
 
 ## 4. Evidence preservation inventory
 
-The evidence tree holds ' + ($rows.Count + 1) + ' files at closure (including this index): all 34
+The evidence tree holds 98 files at closure (including this index): all 35
 D-TDS/D-TQR narrative deliverables, `acceptance-matrix.json`,
 `durable-ceiling-calculation.json`, `closure-reconciliation-record.md`, and the
 `logs/` and `survivors/` trees including seven mirrored campaign rounds with their
@@ -210,7 +210,7 @@ and was then re-verified against the files on disk.
   0 missing — INDEX-VERIFY-OK.**
 - **`D:\projects\pilandok\INTEGRITY-MANIFEST.md`: 895 distinct paths checked,
   0 mismatches, 0 missing — INTEGRITY-VERIFY-OK.**
-- Manifest section 2 retains 10 superseded rows as the audit trail.
+- Manifest section 2 retains 11 superseded rows as the audit trail.
 - Mirror: all 98 commission files byte-identical to the repository (0 differences);
   797 predecessor files re-hashed and matching.
 
