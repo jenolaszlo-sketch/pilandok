@@ -1,51 +1,135 @@
 ﻿{
-    "commission":  "PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01",
-    "branch":  "commission/pilandok-codex-determinism-and-behavioural-closure-01",
-    "predecessor":  "4637f4bce6e8e0a7cca24f5244d054536279e282",
-    "determinismDefect":  {
-                              "name":  "CodexWorkspaceTests.Relative_paths_survive_current_directory_change",
-                              "rootCause":  "process-wide Environment.CurrentDirectory mutation in the only mutating Codex test class outside the CodexHostState collection",
-                              "remediation":  "one [Collection(\"CodexHostState\")] attribute",
-                              "before":  "2 of 12 full-suite runs failed",
-                              "after":  "0 of 12 full-suite runs failed",
-                              "qualificationDebt":  "mandate default is 30 runs per platform; 12 executed"
-                          },
-    "codex":  {
-                  "killed":  641,
-                  "survived":  230,
-                  "executed":  871,
-                  "dkr":  73.59,
-                  "gate":  90,
-                  "gateMet":  false,
-                  "margin":  -16.41,
-                  "killsRequired":  143,
-                  "run":  50088923397,
-                  "commit":  "7e10a6b6"
-              },
-    "attribution":  {
-                        "batch1ContractKills":  3,
-                        "batch2Witnesses":  4,
-                        "batch2KillVerified":  3,
-                        "totalTestsAdded":  8,
-                        "note":  "Batch 1 (predecessor): 3 retryability kills. Batch 2 (this commission): 4 malformed-line witnesses, 3 of which detect the silenced contract."
-                    },
-    "seriesStatus":  "1 of 3 minimum like-for-like campaigns for the frozen candidate",
-    "windowsMutation":  "PENDING - run 50097967154 mutating at document time; ordinary-test gate passed 280/280",
-    "crossPlatformEquivalence":  "NOT ESTABLISHED",
-    "independentReview":  "NOT PERFORMED - assurance explicitly withheld",
-    "maximumAddressableOnLinux":  193,
-    "ceilingAtFullConversion":  95.75,
-    "ceilingCaveat":  "assumes all 193 addressable survivors are killable; 13 K-6 statements are proven compile-equivalent, so the true figure is lower",
-    "disposition":  "C",
-    "notProposed":  [
-                        "no gate change",
-                        "no tier change",
-                        "no metric redefinition",
-                        "no operator disabled",
-                        "no mutant excluded",
-                        "no assertion weakened",
-                        "no test removed",
-                        "no publication",
-                        "no merge to main"
-                    ]
+  "commission": "PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01",
+  "branch": "commission/pilandok-codex-determinism-and-behavioural-closure-01",
+  "predecessor": "4637f4bce6e8e0a7cca24f5244d054536279e282",
+  "canonicalCheckout": "D:\\temp\\pilandok-pub01-clone",
+  "canonicalCheckoutIsRegisteredRepository": true,
+  "terminalCandidate": "7522dbdfd326557e7c376f1a1aabad181b2ba1c8",
+  "remoteVerifiedEqualToLocal": true,
+  "disposition": "C",
+  "governingMetric": {
+    "formula": "DKR = killed / (killed + survived)",
+    "excludedFromDenominator": ["timeout", "compileError", "ignored"],
+    "note": "timeout outcomes remain visible and are never counted as behavioural improvement"
+  },
+  "determinismDefect": {
+    "name": "CodexWorkspaceTests.Relative_paths_survive_current_directory_change",
+    "rootCause": "process-wide Environment.CurrentDirectory mutation in the only mutating Codex test class outside the CodexHostState collection, so it ran in parallel with the serialised host-state classes",
+    "remediation": "one [Collection(\"CodexHostState\")] attribute",
+    "before": "2 of 12 full-suite runs failed",
+    "after": "0 of 12 full-suite runs failed",
+    "qualificationDebtRuns": 12,
+    "mandateDefaultRuns": 30,
+    "closureStatisticallyProven": false,
+    "oneSided95UpperBoundAtZeroOfTwelve": 0.223
+  },
+  "codex": {
+    "killed": 641,
+    "survived": 230,
+    "executed": 871,
+    "timeout": 30,
+    "compileError": 243,
+    "ignored": 209,
+    "dkrPercent": 73.59,
+    "gatePercent": 90,
+    "gateMet": false,
+    "marginPercent": -16.41,
+    "killsRequired": 143,
+    "run": 50088923397,
+    "commit": "7e10a6b6",
+    "reconciliation": "RECONCILE-OK (unknown=0, missing=0)"
+  },
+  "campaignStability": {
+    "series": [
+      { "label": "F1 terminal", "commit": "11c17c0", "killed": 638, "survived": 233, "executed": 871, "timeout": 30, "dkrPercent": 73.25 },
+      { "label": "CBQ1", "commit": "2b90f60e", "killed": 646, "survived": 230, "executed": 876, "timeout": 25, "dkrPercent": 73.74 },
+      { "label": "CDC1", "commit": "7e10a6b6", "killed": 641, "survived": 230, "executed": 871, "timeout": 30, "dkrPercent": 73.59 }
+    ],
+    "cbq1ToCdc1Transitions": { "survivedToKilled": 0, "killedToSurvived": 0, "killedToTimeout": 6, "timeoutToKilled": 1 },
+    "interpretation": "the entire -0.15pp is timeout reclassification between near-identical source; it carries no behavioural signal",
+    "likeForLikeCampaignsCompleted": 1,
+    "likeForLikeCampaignsRequired": 3
+  },
+  "attribution": {
+    "predecessorBatch1": { "contractKills": 3, "sites": ["L271", "L677", "L774"], "contract": "C-08 retryability" },
+    "thisCommissionBatch2": {
+      "witnesses": 4,
+      "killVerifiedDetections": 3,
+      "contract": "C-05 output accounting / malformed-stdout-line classification of the adapter JSONL decode loop"
+    },
+    "testsAddedByThisCommission": 4,
+    "testsAtAdmission": 280,
+    "testsAtClose": 284,
+    "noiseExcludedFromEffectiveness": ["timeout reclassification", "executed-population inventory shift", "infrastructure failures"]
+  },
+  "addressability": {
+    "totalSurvivors": 230,
+    "configureAwaitE1": 23,
+    "platformUnreachableOnLinux": 14,
+    "maximumAddressableOnLinux": 193,
+    "k6LoadBearing": 35,
+    "k6CompileEquivalent": 13,
+    "k11UnresolvedRows": 15,
+    "requiredConversionRate": 74.1,
+    "ceilingAtFullConversionPercent": 95.75,
+    "honestWorkingRangePercent": [84, 95]
+  },
+  "architecturalTestabilityLimitation": "TrackedOperation.MalformedLines is written once and exposed on no public surface; a full src/ search confirms it is unreachable from any test",
+  "windowsMutation": {
+    "run": 50097967154,
+    "os": "windows-latest",
+    "ordinaryTestGate": "passed (284 tests)",
+    "campaignOutcome": "PENDING at this record's creation time - campaign in the mutation phase",
+    "windowsDkrReported": false,
+    "capabilityNote": "the run progressed past the ordinary-test gate into mutation, further than any earlier Windows cell in this repository's history, which were terminated at or before the mutation phase",
+    "seriesEstablished": false
+  },
+  "crossPlatformEquivalence": "NOT ESTABLISHED",
+  "crossPlatformAggregationRule": "none defined by policy; this commission did not invent one and reported platforms independently",
+  "independentReview": {
+    "performed": false,
+    "assurance": "EXPLICITLY WITHHELD",
+    "predecessorReviewClaim": "reported complete, but no reviewer artifact exists in the predecessor evidence directory - treated as outstanding (errata E-3)"
+  },
+  "fullComponentRegression": {
+    "ordinaryTests": "complete and green, 284/284 codex per framework, solution exit 0",
+    "mutationRegression": "NOT PERFORMED - all non-Codex gates are inherited, not freshly established"
+  },
+  "publicApi": {
+    "publicApiDiffFromTag": "empty (14 files, 0 removals, 0 additions)",
+    "srcDiffFromPredecessor": "empty - no production change at all"
+  },
+  "preservation": {
+    "noMergeToMain": true,
+    "noTagChange": true,
+    "noPublication": true,
+    "noWorktreeOrCloneCreated": true,
+    "worktreeCount": 1,
+    "noHistoricalEvidenceModified": true,
+    "noDuplicateCampaignDispatch": true,
+    "correctionsRecordedAsSuccessorEvidence": ["errata E-1", "errata E-2", "errata E-3", "errata E-4"]
+  },
+  "notProposed": [
+    "no gate change",
+    "no tier change",
+    "no DKR definition change",
+    "no coverage target change",
+    "no operator disabled",
+    "no mutant excluded",
+    "no assertion weakened",
+    "no test removed, renamed, disabled or skipped",
+    "no production change",
+    "no publication",
+    "no merge to main",
+    "no tag",
+    "no main integration"
+  ],
+  "errata": [
+    { "id": "E-1", "defect": "D-CDC01 named a canonical checkout path that never existed", "correctValue": "D:\\temp\\pilandok-pub01-clone (the registered pilandok repository)" },
+    { "id": "E-2", "defect": "batch-2 contract label called C-14 'protocol decoding'; C-14 is 'Thread identity'" },
+    { "id": "E-3", "defect": "predecessor independent closure review reported complete but never performed" },
+    { "id": "E-4", "defect": "terminal record claimed 8 tests added; this commission added 4" }
+  ],
+  "deliverableTitleCaveat": "titles for D-CDC06, D-CDC15, D-CDC17 and D-CDC18 are reconstructed; the commissioning prompt's authoritative deliverable list was not recoverable in the working context and must be confirmed by a reviewer",
+  "recommendedNextCommission": "PILANDOK-CODEX-SURVIVOR-TRIAGE-AND-WINDOWS-MUTATION-01"
 }
