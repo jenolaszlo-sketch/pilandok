@@ -7,6 +7,11 @@ namespace Pilandok.Execution.Codex.Tests;
 /// fake filesystem plus real temp-directory integration (symlinks where the
 /// OS permits; privileged cases skip with a report instead of counting).
 /// </summary>
+/// <para>
+/// The current-directory mutations in this class are process-wide, so it is
+/// serialised with the other host-state classes (see <see cref="TestCollections"/>).
+/// </para>
+[Collection("CodexHostState")]
 public sealed class CodexWorkspaceTests
 {
     [Fact]
