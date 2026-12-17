@@ -9,7 +9,8 @@ namespace Pilandok.Execution.Codex.Tests;
 /// loop.
 ///
 /// <para>
-/// <b>Contracts under test (C-05 output bounds, C-14 protocol decoding):</b>
+/// <b>Contracts under test (C-05 output bounds; C-14 thread identity is
+/// produced by the same JSONL decode path this file pins):</b>
 /// </para>
 /// <list type="bullet">
 /// <item>a stdout line the adapter cannot parse as a well-formed JSONL event is

@@ -1,0 +1,51 @@
+﻿{
+    "commission":  "PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01",
+    "branch":  "commission/pilandok-codex-determinism-and-behavioural-closure-01",
+    "predecessor":  "4637f4bce6e8e0a7cca24f5244d054536279e282",
+    "determinismDefect":  {
+                              "name":  "CodexWorkspaceTests.Relative_paths_survive_current_directory_change",
+                              "rootCause":  "process-wide Environment.CurrentDirectory mutation in the only mutating Codex test class outside the CodexHostState collection",
+                              "remediation":  "one [Collection(\"CodexHostState\")] attribute",
+                              "before":  "2 of 12 full-suite runs failed",
+                              "after":  "0 of 12 full-suite runs failed",
+                              "qualificationDebt":  "mandate default is 30 runs per platform; 12 executed"
+                          },
+    "codex":  {
+                  "killed":  641,
+                  "survived":  230,
+                  "executed":  871,
+                  "dkr":  73.59,
+                  "gate":  90,
+                  "gateMet":  false,
+                  "margin":  -16.41,
+                  "killsRequired":  143,
+                  "run":  50088923397,
+                  "commit":  "7e10a6b6"
+              },
+    "attribution":  {
+                        "batch1ContractKills":  3,
+                        "batch2Witnesses":  4,
+                        "batch2KillVerified":  3,
+                        "totalTestsAdded":  8,
+                        "note":  "Batch 1 (predecessor): 3 retryability kills. Batch 2 (this commission): 4 malformed-line witnesses, 3 of which detect the silenced contract."
+                    },
+    "seriesStatus":  "1 of 3 minimum like-for-like campaigns for the frozen candidate",
+    "windowsMutation":  "PENDING - run 50097967154 mutating at document time; ordinary-test gate passed 280/280",
+    "crossPlatformEquivalence":  "NOT ESTABLISHED",
+    "independentReview":  "NOT PERFORMED - assurance explicitly withheld",
+    "maximumAddressableOnLinux":  193,
+    "ceilingAtFullConversion":  95.75,
+    "ceilingCaveat":  "assumes all 193 addressable survivors are killable; 13 K-6 statements are proven compile-equivalent, so the true figure is lower",
+    "disposition":  "C",
+    "notProposed":  [
+                        "no gate change",
+                        "no tier change",
+                        "no metric redefinition",
+                        "no operator disabled",
+                        "no mutant excluded",
+                        "no assertion weakened",
+                        "no test removed",
+                        "no publication",
+                        "no merge to main"
+                    ]
+}
