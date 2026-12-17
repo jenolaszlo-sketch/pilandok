@@ -38,7 +38,7 @@ assurance cannot be reclassified as non-blocking limitations.
 | | |
 |---|---|
 | Predecessor | `4637f4bce6e8e0a7cca24f5244d054536279e282` |
-| **Final candidate** | `7522dbdfd326557e7c376f1a1aabad181b2ba1c8` |
+| Current candidate (final at this document's commit) | `e0cb76515bff4e8d6538ec23e1c28d403ea945b3` |
 | Approved remote | `https://github.com/jenolaszlo-sketch/pilandok.git` |
 | Remote vs local | **verified equal** via `git ls-remote` |
 | Working tree | clean |
@@ -104,18 +104,34 @@ Three of the four new witnesses detect the silenced contract.
 | Linux | 284 per framework, both TFMs, exit 0 | **641 / 871 = 73.59 %**, RECONCILE-OK | **measured (CDC1, run 50088923397)** |
 | Windows | **passed** — run `50097967154` on `windows-latest`, 284 tests | campaign **in progress** in the mutation phase at document time | **PENDING — no Windows figure asserted** |
 
-**Infrastructure capability was partially established.** Every earlier Windows
-cell in this repository's history was terminated at or before the mutation
-phase. This run progressed past the ordinary-test gate and **entered** the
-mutation phase, which is further than any predecessor cell. That is a real
-finding, but it is **not** a completed measurement: the run had not finished
-when this report was written, so the Windows DKR is **not** reported here and no
-Windows figure appears anywhere in this commission's evidence.
+**Infrastructure capability was partially established, and the basis is now
+verified rather than asserted.** Classifying all 148 `mutation-ci.yml` runs by
+the platform-provisioning step (`Scratch dir (Linux)` / `Scratch dir (Windows)`):
 
-When the campaign terminates, its outcome is to be recorded in D-CDC10 and
-D-CDC11 and appended to this section by a follow-up commit. If it is terminated
-or times out, that must be recorded as an infrastructure limitation and must
-**not** be presented as a platform result.
+| Platform | Classifiable cells | Reached the mutation phase |
+|----------|--------------------|----------------------------|
+| Linux | **58** | many completed `security-codex` campaigns successfully |
+| Windows | **8** (7 before this commission) | **none completed** |
+| Unclassified | 81 | never reached platform provisioning (failed or cancelled earlier) |
+
+Of the 7 pre-existing Windows cells: **2 cancelled while the mutation step was
+running, 1 terminated with the mutation step still `in_progress`, and 4 failed
+before mutation** (step skipped). Not one Windows cell has ever completed a
+mutation campaign in this repository. (An earlier draft of this section
+over-generalised from a single example; the classification above was produced
+after the first attempt at it was found to mislabel skipped steps as
+platform-provisioning steps.)
+
+This commission's run `50097967154` therefore went **further than any Windows
+cell before it**: past the ordinary-test gate and into the mutation phase. That
+is a real finding, but it is **not** a completed measurement — the run had not
+terminated when this report was written, so the Windows DKR is **not** reported
+here and no Windows figure appears anywhere in this commission's evidence.
+
+When the run terminates, its outcome is to be recorded in D-CDC10 and D-CDC11 and
+appended to this section by a follow-up commit. If it is terminated or times
+out, that must be recorded as an infrastructure limitation and must **not** be
+presented as a platform result.
 
 ## 7. Repeated campaign stability
 

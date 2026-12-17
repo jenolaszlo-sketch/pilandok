@@ -40,3 +40,42 @@ are unreachable on Linux. A Windows campaign would measure whether legitimate
 behavioural witnesses can kill them â€” the predecessor already proved by rehearsal
 that the equivalent mutation on the array the platform reads **is** detected by
 three existing witnesses.
+
+## 2A. Windows history â€” verified classification (added after the fact)
+
+Section 2 above was written while the run was early in its mutation phase and
+relied on a remembered predecessor observation. The full run history has since
+been classified directly, and it **confirms** the narrative: every
+`mutation-ci.yml` run was classified by its platform-provisioning step
+(`Scratch dir (Linux)` / `Scratch dir (Windows)`). A *skipped* step reports
+`status=completed` with `conclusion=skipped`, so classification used the step
+**conclusion** â€” an earlier attempt at this classification used `status` and
+mislabelled every run as Windows.
+
+| Platform | Classifiable runs | Mutation phase |
+|----------|-------------------|----------------|
+| Linux | 58 | many `security-codex` campaigns completed successfully |
+| Windows | 8 (7 before this commission) | **none ever completed** |
+| Unclassified | 81 | never reached platform provisioning |
+
+Of the 7 prior Windows cells:
+
+| Run | Outcome | Mutation step |
+|-----|---------|---------------|
+| `49661890042` | failure | terminated with the step still `in_progress` |
+| `49529174862` | cancelled | `cancelled` while running |
+| `49152301586` | cancelled | `cancelled` while running |
+| `49050538965` | cancelled | `cancelled` while running |
+| `49437364530` | failure | skipped â€” failed before mutation |
+| `49436120787` | failure | skipped â€” failed before mutation |
+| `49420258868` | failure | skipped â€” failed before mutation |
+
+**No Windows cell has completed a mutation campaign in this repository.** The
+Linux side has completed `security-codex` campaigns many times, so the
+Windows outcome is a platform-specific infrastructure limitation, not a
+general one.
+
+This is the substantive basis for treating Windows mutation qualification as a
+material requirement: without it, the 14 `WindowsRequired` survivors cannot be
+measured at all, and under owner decision A-2 that makes the Codex gate
+**unprovable on Linux alone**.
