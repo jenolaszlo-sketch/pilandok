@@ -79,3 +79,95 @@ This is the substantive basis for treating Windows mutation qualification as a
 material requirement: without it, the 14 `WindowsRequired` survivors cannot be
 measured at all, and under owner decision A-2 that makes the Codex gate
 **unprovable on Linux alone**.
+
+## 3. OUTCOME â€” recorded 2026-12-18
+
+### 3.1 What actually happened
+
+| Property | Verified value |
+|----------|----------------|
+| Run | `50097967154` |
+| Ordinary-test gate | **success** â€” 280 tests, both TFMs |
+| Mutation phase | **entered at 16:15:50Z** |
+| Engine completed | **16:53:00Z**, elapsed `00:37:09` |
+| Engine result | Killed 706, Survived 174, Timeout 21, Errors 0 |
+| Engine raw score | **80.69 %** (timeout counted as a kill) |
+| Step conclusion | **cancelled** |
+| Job conclusion | **cancelled** at `22:13:33Z` â€” the GitHub Actions **six-hour job limit** (`##[error]The operation was canceled.`) |
+| Independent reconciliation step | **skipped** â€” never ran |
+| Quality baseline regression step | **skipped** â€” never ran |
+
+### 3.2 The five-hour gap, stated plainly
+
+The mutation engine finished at **16:53:00Z**, but the step did not return. The
+campaign job log contains **no output whatsoever between 16:15:49Z and
+22:13:33Z** â€” five hours and fifty-eight minutes of silence, terminated by the
+runner's job limit.
+
+**This commission does not know why the step hung after the engine finished.**
+The engine's own log and the hash-verified report prove the mutation run itself
+completed; what occupied the remaining time is unverified and is recorded as an
+open infrastructure defect, not explained away.
+
+### 3.3 The Windows figure
+
+| Quantity | Value |
+|----------|-------|
+| Total mutants | 1353 |
+| CompileError | 243 |
+| Ignored | 209 |
+| Timeout | 21 |
+| **Executed** (Killed + Survived) | **880** |
+| Killed | 706 |
+| Survived | 174 |
+| **Governing DKR** (`K/(K+S)`) | **80.23 %** |
+| Engine raw score (Timeout as kill) | 80.69 % |
+
+Cross-check: the engine reported **80.69 %**; recomputing
+`(706+21)/(706+174+21) = 727/901 = 80.69 %` reproduces it exactly, which
+confirms the recount.
+
+### 3.4 Evidence chain
+
+| Artifact | Bytes | SHA-256 |
+|----------|-------|---------|
+| `mutation-campaign-scratch-50097967154` (contains the report) | 530365 | `f9641e168f48dec1c0ae3d66010bbc6c4ebae7cc8c1204f929127b8ffce4bae2` â€” **verified against the digest printed in the campaign job log** |
+| `mutation-campaign-security-codex-50097967154` (engine logs + mirrored rounds) | 9506581 | recorded in `raw/.../manifest.json` |
+
+The report was parsed **by this commission from the mirrored JSON**, not taken
+from a workflow reconciliation, because the reconciliation step was skipped. The
+parse reproduces the engine's own raw score exactly and the per-file sums
+reconcile to 1353 mutants with `unknown=0`.
+
+### 3.5 What is and is not established
+
+**Established:**
+- Windows mutation **executes and completes** â€” for the first time in this
+  repository's history, with a hash-verified report.
+- The inventory is identical to Linux (1353 mutants, 243 CE, 209 IG).
+- The per-file platform split is measured (D-CDC11 Â§3).
+- The Codex 90 % gate is **not met on Windows either** (80.23 % < 90 %).
+
+**Not established:**
+- **One campaign only.** No repeat, so no stability estimate.
+- **No independent reconciliation** â€” the step was skipped.
+- **No Windows baseline-regression check.**
+- The cause of the post-engine hang.
+
+**Therefore no Windows qualification is claimed and no Windows DKR is used as a
+gate verdict.** The 80.23 % is a **measured observation from a single,
+hash-verified campaign whose normal reconciliation never ran.**
+
+### 3.6 The prior claim, corrected
+
+Â§2 above states that no Windows cell has ever completed a mutation campaign.
+That is imprecise in this run's case: this cell **completed the mutation run**
+and produced a report; what it failed to complete was the *post-processing*
+(reconciliation and regression), because the job hit the six-hour limit. The
+accurate statement is:
+
+> **No Windows cell has ever completed the full qualification pipeline
+> (mutation + reconciliation + regression). This one completed the mutation
+> phase for the first time.**
+
+Recorded as erratum E-5.

@@ -46,3 +46,15 @@ not as a closed defect.
 Cross-platform mutation equivalence is **unestablished**. If owner decision A-2
 resolves as interpretation 1, this becomes a **blocking** limitation rather
 than a residual one.
+
+## 6. CORRECTION â€” appended after the paired cross-platform measurement
+
+Additional residual risks now on the record:
+
+| # | Risk | Position |
+|---|------|----------|
+| R-6 | Windows DKR is **single-campaign, unreconciled and cancelled** | 80.23 % measured but the reconciliation step was skipped and no repeat exists; **not** a stability claim |
+| R-7 | The Windows job **hung 5 h 58 m** after the engine finished | cause unverified; any future Windows campaign will hit the same six-hour limit unless this is fixed |
+| R-8 | The addressability budget rests on an **unverified equivalence class** | the 23-ConfigureAwait claim is unreproduced and partly refuted; no forecast relies on it |
+| R-9 | Which platform qualifies the component is **an owner decision** | no aggregation rule exists; one commit has two measured DKRs |
+| R-10 | Three bugs were found and fixed in **this commission's own analysis tooling** before any figure was published | each was caught only because figures were cross-checked against the engine's own reported score, which reproduces exactly |

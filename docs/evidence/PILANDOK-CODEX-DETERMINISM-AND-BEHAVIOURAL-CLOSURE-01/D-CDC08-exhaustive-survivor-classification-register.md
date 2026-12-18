@@ -59,3 +59,43 @@ predecessor's batch 1 and are already recorded in its D-CBQ18.
 - **ConfigureAwait E1 (23 rows):** inherited equivalence from the predecessor's
   independent review; **not re-adjudicated here**, because re-adjudicating it
   would reopen a decision already taken with independent evidence.
+
+## 5. CORRECTION â€” appended after the paired cross-platform measurement
+
+Two classes in the inherited register were tested against the raw engine reports
+and could not be sustained as written.
+
+### 5.1 `E1-libconv-ConfigureAwait` (23 rows) â€” NOT REPRODUCED, PARTLY REFUTED
+
+| Check | Linux | Windows |
+|-------|-------|---------|
+| Mutator named `ConfigureAwait` anywhere in the 1353-mutant inventory | 0 | 0 |
+| Distinct mutator types | 27 | 27 |
+| Mutants on a line containing a `ConfigureAwait` call | 42 | 42 |
+| Those, status Survived | **29** | **23** |
+| Those, status Killed | **7** | **13** |
+
+- The engine never mutates `ConfigureAwait`; the class is a source-location
+  classification, not a mutator class.
+- The register's 23 matches the **Windows** count, not the Linux one (29), so the
+  Linux baseline register does not reproduce from the Linux raw report.
+- **7 of 42 are killed on Linux and 13 on Windows** â€” the claim "not legitimately
+  killable" is empirically refuted for those.
+- This commission did **not** complete per-mutant source analysis to decide
+  whether any of the remainder is genuinely equivalent. Deferred; it is now the
+  highest-value open evidence.
+
+### 5.2 `PLATFORM-UNREACHABLE-linux` (14 rows) â€” SUPERSEDED BY MEASUREMENT
+
+`CodexEnvironmentPolicy.cs` scores **40.91 % on Linux (26 survivors)** and
+**100.00 % on Windows (0 survivors)**, on identical source and identical tests.
+All 26 Linux policy survivors are killed on Windows. The unreachable set is
+therefore **at least 26 on Linux and 0 on Windows**, and the register's split of
+14 `WindowsRequired` + 7 `LinuxRequired` was an inference that the measurement
+does not support as stated.
+
+### 5.3 Net effect on the register
+
+The register remains the machine-readable record of record and was **not
+edited**. Its two equivalence/unreachability classes are now flagged as
+**unverified**. See erratum E-5.

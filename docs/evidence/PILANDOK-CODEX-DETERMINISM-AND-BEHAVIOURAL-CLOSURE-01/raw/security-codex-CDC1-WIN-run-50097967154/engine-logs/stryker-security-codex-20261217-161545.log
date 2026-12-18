@@ -1,0 +1,4 @@
+mode=security-codex since= started=2026-12-17T16:15:45.4799766+00:00
+Tool 'dotnet-stryker' (version '5.2.0') was restored. Available commands: dotnet-stryker
+
+Restore was successful.

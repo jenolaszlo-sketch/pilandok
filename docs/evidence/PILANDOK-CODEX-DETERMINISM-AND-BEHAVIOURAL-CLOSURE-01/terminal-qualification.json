@@ -4,49 +4,92 @@
   "predecessor": "4637f4bce6e8e0a7cca24f5244d054536279e282",
   "canonicalCheckout": "D:\\temp\\pilandok-pub01-clone",
   "canonicalCheckoutIsRegisteredRepository": true,
-  "terminalCandidate": "7522dbdfd326557e7c376f1a1aabad181b2ba1c8",
-  "remoteVerifiedEqualToLocal": true,
   "disposition": "C",
   "governingMetric": {
     "formula": "DKR = killed / (killed + survived)",
     "excludedFromDenominator": ["timeout", "compileError", "ignored"],
     "note": "timeout outcomes remain visible and are never counted as behavioural improvement"
   },
-  "determinismDefect": {
-    "name": "CodexWorkspaceTests.Relative_paths_survive_current_directory_change",
-    "rootCause": "process-wide Environment.CurrentDirectory mutation in the only mutating Codex test class outside the CodexHostState collection, so it ran in parallel with the serialised host-state classes",
-    "remediation": "one [Collection(\"CodexHostState\")] attribute",
-    "before": "2 of 12 full-suite runs failed",
-    "after": "0 of 12 full-suite runs failed",
-    "qualificationDebtRuns": 12,
-    "mandateDefaultRuns": 30,
-    "closureStatisticallyProven": false,
-    "oneSided95UpperBoundAtZeroOfTwelve": 0.223
+  "platforms": {
+    "linux": {
+      "run": 50088923397,
+      "commit": "7e10a6b6da2fc832aa3a30932461a64679b8a1c8",
+      "killed": 641,
+      "survived": 230,
+      "executed": 871,
+      "timeout": 30,
+      "compileError": 243,
+      "ignored": 209,
+      "dkrPercent": 73.59,
+      "gatePercent": 90,
+      "gateMet": false,
+      "marginPercent": -16.41,
+      "killsRequired": 143,
+      "reconciliation": "RECONCILE-OK, unknown=0, missing=0, complete=true",
+      "reconciliationStepRan": true
+    },
+    "windows": {
+      "run": 50097967154,
+      "commit": "7e10a6b6da2fc832aa3a30932461a64679b8a1c8",
+      "commitIsSameAsLinux": true,
+      "testsRun": 280,
+      "killed": 706,
+      "survived": 174,
+      "executed": 880,
+      "timeout": 21,
+      "compileError": 243,
+      "ignored": 209,
+      "dkrPercent": 80.23,
+      "engineRawScorePercent": 80.69,
+      "gatePercent": 90,
+      "gateMet": false,
+      "marginPercent": -9.77,
+      "killsRequired": 86,
+      "reconciliationStepRan": false,
+      "reconciliationStepResult": "skipped - the job was cancelled at the GitHub Actions six-hour limit",
+      "campaignsCompleted": 1,
+      "figureVerified": true,
+      "verificationNote": "recomputed by this commission from the SHA-256-verified engine report; reproduces the engine's own raw score exactly, so the arithmetic is verified even though the workflow reconciliation step did not run",
+      "stability": "unknown - single campaign"
+    }
   },
-  "codex": {
-    "killed": 641,
-    "survived": 230,
-    "executed": 871,
-    "timeout": 30,
-    "compileError": 243,
-    "ignored": 209,
-    "dkrPercent": 73.59,
-    "gatePercent": 90,
-    "gateMet": false,
-    "marginPercent": -16.41,
-    "killsRequired": 143,
-    "run": 50088923397,
-    "commit": "7e10a6b6",
-    "reconciliation": "RECONCILE-OK (unknown=0, missing=0)"
+  "likeForLikePair": {
+    "established": true,
+    "note": "first in this repository's history: same commit, same 280-test suite, same 1353-mutant inventory, only the OS differs",
+    "perFileSplit": [
+      { "file": "CodexEnvironmentPolicy.cs", "linuxKilled": 18, "linuxSurvived": 26, "windowsKilled": 44, "windowsSurvived": 0, "deltaKilled": 26 },
+      { "file": "CodexExecAdapter.cs", "linuxKilled": 287, "linuxSurvived": 98, "windowsKilled": 334, "windowsSurvived": 60, "deltaKilled": 47 },
+      { "file": "WorkspacePathResolution.cs", "linuxKilled": 57, "linuxSurvived": 29, "windowsKilled": 66, "windowsSurvived": 21, "deltaKilled": 9 },
+      { "file": "WorkspaceAdmission.cs", "linuxKilled": 36, "linuxSurvived": 17, "windowsKilled": 26, "windowsSurvived": 27, "deltaKilled": -10 },
+      { "file": "WorkspaceIdentity.cs", "linuxKilled": 12, "linuxSurvived": 14, "windowsKilled": 7, "windowsSurvived": 19, "deltaKilled": -5 },
+      { "file": "CodexProcess.cs", "linuxKilled": 83, "linuxSurvived": 23, "windowsKilled": 81, "windowsSurvived": 24, "deltaKilled": -2 },
+      { "file": "CodexExecOptions.cs", "linuxKilled": 51, "linuxSurvived": 3, "windowsKilled": 51, "windowsSurvived": 3, "deltaKilled": 0 },
+      { "file": "CodexJsonlEvent.cs", "linuxKilled": 48, "linuxSurvived": 5, "windowsKilled": 48, "windowsSurvived": 5, "deltaKilled": 0 },
+      { "file": "ExecutableAdmission.cs", "linuxKilled": 49, "linuxSurvived": 15, "windowsKilled": 49, "windowsSurvived": 15, "deltaKilled": 0 }
+    ],
+    "interpretation": "the environment-policy contract scores 100 percent on Windows and 40.91 percent on Linux; workspace-admission and workspace-identity are worse on Windows. Neither platform dominates - each leaves a different residual set. The platform delta is NOT a test-effectiveness gain: nothing changed between the two campaigns."
+  },
+  "windowsInfrastructure": {
+    "firstCompletedMutationCampaign": true,
+    "stepConclusion": "cancelled",
+    "cancelledAtUtc": "2026-12-17T22:13:33Z",
+    "cancelCause": "GitHub Actions six-hour job limit; job log records ##[error]The operation was canceled.",
+    "mutationEngineCompletedAtUtc": "2026-12-17T16:53:00Z",
+    "engineElapsed": "00:37:09",
+    "postEngineHang": "5h58m40s of no output in the campaign job log; cause unverified and recorded as an open infrastructure defect",
+    "priorWindowsCells": 7,
+    "priorWindowsCellsThatCompletedAnyMutationPhase": 0,
+    "classificationMethod": "all 148 mutation-ci.yml runs classified by the conclusion of the platform-provisioning step; 58 classifiable Linux cells, 8 Windows cells, 81 never reached provisioning"
   },
   "campaignStability": {
     "series": [
       { "label": "F1 terminal", "commit": "11c17c0", "killed": 638, "survived": 233, "executed": 871, "timeout": 30, "dkrPercent": 73.25 },
       { "label": "CBQ1", "commit": "2b90f60e", "killed": 646, "survived": 230, "executed": 876, "timeout": 25, "dkrPercent": 73.74 },
-      { "label": "CDC1", "commit": "7e10a6b6", "killed": 641, "survived": 230, "executed": 871, "timeout": 30, "dkrPercent": 73.59 }
+      { "label": "CDC1 linux", "commit": "7e10a6b6", "killed": 641, "survived": 230, "executed": 871, "timeout": 30, "dkrPercent": 73.59 },
+      { "label": "CDC1 windows", "commit": "7e10a6b6", "killed": 706, "survived": 174, "executed": 880, "timeout": 21, "dkrPercent": 80.23 }
     ],
-    "cbq1ToCdc1Transitions": { "survivedToKilled": 0, "killedToSurvived": 0, "killedToTimeout": 6, "timeoutToKilled": 1 },
-    "interpretation": "the entire -0.15pp is timeout reclassification between near-identical source; it carries no behavioural signal",
+    "cbq1ToCdc1LinuxTransitions": { "survivedToKilled": 0, "killedToSurvived": 0, "killedToTimeout": 6, "timeoutToKilled": 1 },
+    "interpretation": "the entire -0.15pp between CBQ1 and CDC1-linux is timeout reclassification between near-identical source; it carries no behavioural signal",
     "likeForLikeCampaignsCompleted": 1,
     "likeForLikeCampaignsRequired": 3
   },
@@ -60,32 +103,32 @@
     "testsAddedByThisCommission": 4,
     "testsAtAdmission": 280,
     "testsAtClose": 284,
+    "platformDeltaIsNotTestEffectiveness": true,
     "noiseExcludedFromEffectiveness": ["timeout reclassification", "executed-population inventory shift", "infrastructure failures"]
   },
   "addressability": {
-    "totalSurvivors": 230,
-    "configureAwaitE1": 23,
-    "platformUnreachableOnLinux": 14,
-    "maximumAddressableOnLinux": 193,
-    "k6LoadBearing": 35,
-    "k6CompileEquivalent": 13,
-    "k11UnresolvedRows": 15,
-    "requiredConversionRate": 74.1,
-    "ceilingAtFullConversionPercent": 95.75,
-    "honestWorkingRangePercent": [84, 95]
+    "status": "LESS RELIABLE AFTER THIS COMMISSION, NOT MORE",
+    "linuxSurvivors": 230,
+    "windowsSurvivors": 174,
+    "configureAwaitMutatorsInInventory": 0,
+    "mutantsLocatedOnConfigureAwaitLines": 42,
+    "linuxSurvivorsOnConfigureAwaitLines": 29,
+    "windowsSurvivorsOnConfigureAwaitLines": 23,
+    "linuxKilledOnConfigureAwaitLines": 7,
+    "windowsKilledOnConfigureAwaitLines": 13,
+    "predecessorEquivalenceClaim": "23 ConfigureAwait survivors not legitimately killable",
+    "predecessorClaimReproduced": false,
+    "predecessorClaimRefuted": "partly - 7 of the 42 are killed on Linux and 13 on Windows, so the existing suite already kills some of them on both platforms",
+    "environmentPolicyLinuxSurvivors": 26,
+    "environmentPolicyWindowsSurvivors": 0,
+    "formerPredecessorMaximumAddressable": 196,
+    "formerThisCommissionRevision": 193,
+    "note": "the predecessor's budgets excluded an equivalence class that this commission could not reproduce and partly refuted; the true addressable set is larger than assumed, which is favourable to the gate, and no expected-kill figure in this commission relies on it",
+    "forecastOffered": false
   },
   "architecturalTestabilityLimitation": "TrackedOperation.MalformedLines is written once and exposed on no public surface; a full src/ search confirms it is unreachable from any test",
-  "windowsMutation": {
-    "run": 50097967154,
-    "os": "windows-latest",
-    "ordinaryTestGate": "passed (284 tests)",
-    "campaignOutcome": "PENDING at this record's creation time - campaign in the mutation phase",
-    "windowsDkrReported": false,
-    "capabilityNote": "the run progressed past the ordinary-test gate into mutation, further than any earlier Windows cell in this repository's history, which were terminated at or before the mutation phase",
-    "seriesEstablished": false
-  },
-  "crossPlatformEquivalence": "NOT ESTABLISHED",
-  "crossPlatformAggregationRule": "none defined by policy; this commission did not invent one and reported platforms independently",
+  "crossPlatformEquivalence": "NOT ESTABLISHED and demonstrably false as an assumption - the two platforms measure different DKRs for the same commit",
+  "crossPlatformAggregationRule": "none defined by policy; this commission did not invent one and reported platforms independently; which platform qualifies the component is now an owner decision",
   "independentReview": {
     "performed": false,
     "assurance": "EXPLICITLY WITHHELD",
@@ -107,13 +150,14 @@
     "worktreeCount": 1,
     "noHistoricalEvidenceModified": true,
     "noDuplicateCampaignDispatch": true,
-    "correctionsRecordedAsSuccessorEvidence": ["errata E-1", "errata E-2", "errata E-3", "errata E-4"]
+    "correctionsRecordedAsSuccessorEvidence": ["errata E-1", "errata E-2", "errata E-3", "errata E-4", "errata E-5"]
   },
   "notProposed": [
     "no gate change",
     "no tier change",
     "no DKR definition change",
     "no coverage target change",
+    "no cross-platform aggregation rule invented",
     "no operator disabled",
     "no mutant excluded",
     "no assertion weakened",
@@ -128,7 +172,13 @@
     { "id": "E-1", "defect": "D-CDC01 named a canonical checkout path that never existed", "correctValue": "D:\\temp\\pilandok-pub01-clone (the registered pilandok repository)" },
     { "id": "E-2", "defect": "batch-2 contract label called C-14 'protocol decoding'; C-14 is 'Thread identity'" },
     { "id": "E-3", "defect": "predecessor independent closure review reported complete but never performed" },
-    { "id": "E-4", "defect": "terminal record claimed 8 tests added; this commission added 4" }
+    { "id": "E-4", "defect": "terminal record claimed 8 tests added; this commission added 4" },
+    { "id": "E-5", "defect": "the predecessor's 23-survivor ConfigureAwait equivalence class could not be reproduced from the raw Linux report and is partly refuted" }
+  ],
+  "analysisToolingBugsFoundAndFixedBeforeUse": [
+    "platform classifier treated skipped steps as platform-provisioning steps and mislabelled all 148 runs as Windows",
+    "mutant map keyed on a per-file id that is only unique within one file",
+    "basename extractor silently produced an empty source lookup for the Linux report's forward-slash paths"
   ],
   "deliverableTitleCaveat": "titles for D-CDC06, D-CDC15, D-CDC17 and D-CDC18 are reconstructed; the commissioning prompt's authoritative deliverable list was not recoverable in the working context and must be confirmed by a reviewer",
   "recommendedNextCommission": "PILANDOK-CODEX-SURVIVOR-TRIAGE-AND-WINDOWS-MUTATION-01"

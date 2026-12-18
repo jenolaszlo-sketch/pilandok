@@ -1,0 +1,27 @@
+﻿{
+    "commission":  "PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01",
+    "run":  50097967154,
+    "platform":  "windows-latest",
+    "commit":  "7e10a6b6da2fc832aa3a30932461a64679b8a1c8",
+    "commitIsSameAsCdc1Linux":  true,
+    "testsRun":  280,
+    "tool":  "dotnet-stryker 5.2.0",
+    "artifacts":  [
+                      {
+                          "artifact":  "mutation-campaign-scratch-50097967154",
+                          "sha256":  "f9641e168f48dec1c0ae3d66010bbc6c4ebae7cc8c1204f929127b8ffce4bae2",
+                          "bytes":  530365,
+                          "note":  "SHA256 verified against the value printed in the campaign job log"
+                      },
+                      {
+                          "artifact":  "mutation-campaign-security-codex-50097967154",
+                          "sha256":  "f8b5c9621f2c649ca91d96d60b96a1928e295b25ed9ecb8a3e430dae3fb3ee8b",
+                          "bytes":  9506581,
+                          "note":  "engine logs + mirrored rounds history"
+                      }
+                  ],
+    "reportJsonSha256":  "a15ee916e12e8fb42ab8d1b74eeb70fe5110d98f75a3a0170b21781a71685eec",
+    "reportMdSha256":  "f15fb87d56d0c1074f758defd173454739ddb60966f580c3a6d93258670e58b9",
+    "reportHtmlSha256":  "1cc396b9b7bc2048705f300af26bc85ff1e495fcdf2a9f28cf3bc4bb2056ec78",
+    "reportHtmlNote":  "present in the artifact but not mirrored here, to keep the Linux mirroring convention; its SHA256 is recorded instead"
+}
