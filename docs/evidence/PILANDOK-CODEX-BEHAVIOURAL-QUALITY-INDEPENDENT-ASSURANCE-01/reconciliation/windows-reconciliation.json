@@ -1,0 +1,185 @@
+﻿{
+    "platform":  "windows",
+    "reportPath":  "D:\\temp\\pilandok-pub01-clone\\docs\\evidence\\PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01\\raw\\security-codex-CDC1-WIN-run-50097967154\\reports-security-codex\\reports\\mutation-report.json",
+    "ok":  false,
+    "totalMutantsParsed":  1353,
+    "statuses":  {
+                     "Killed":  706,
+                     "Survived":  174,
+                     "Timeout":  21,
+                     "NoCoverage":  0,
+                     "Ignored":  209,
+                     "CompileError":  243,
+                     "RuntimeError":  0
+                 },
+    "executed":  880,
+    "denominators":  {
+                         "governing":  "killed + survived",
+                         "framework":  "killed + timeout + survived",
+                         "governingExecuted":  880,
+                         "frameworkExecuted":  901
+                     },
+    "governingDkr":  80.23,
+    "frameworkScore":  80.69,
+    "uniqueIdentities":  1353,
+    "duplicateIdentities":  0,
+    "malformedRecords":  0,
+    "unrecognisedStatuses":  0,
+    "emptyFileEntries":  [
+                             "CodexSandboxMode.cs",
+                             "CodexTerminationReport.cs"
+                         ],
+    "populationNote":  "",
+    "manifest":  null,
+    "perFile":  [
+                    {
+                        "file":  "CodexEnvironmentPolicy.cs",
+                        "killed":  44,
+                        "survived":  0,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  6,
+                        "compileError":  0,
+                        "runtimeError":  0,
+                        "totalMutants":  50,
+                        "executed":  44,
+                        "dkr":  100
+                    },
+                    {
+                        "file":  "CodexExecAdapter.cs",
+                        "killed":  334,
+                        "survived":  60,
+                        "timeout":  15,
+                        "noCoverage":  0,
+                        "ignored":  92,
+                        "compileError":  101,
+                        "runtimeError":  0,
+                        "totalMutants":  602,
+                        "executed":  394,
+                        "dkr":  84.77
+                    },
+                    {
+                        "file":  "CodexExecOptions.cs",
+                        "killed":  51,
+                        "survived":  3,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  14,
+                        "compileError":  0,
+                        "runtimeError":  0,
+                        "totalMutants":  68,
+                        "executed":  54,
+                        "dkr":  94.44
+                    },
+                    {
+                        "file":  "CodexJsonlEvent.cs",
+                        "killed":  48,
+                        "survived":  5,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  1,
+                        "compileError":  23,
+                        "runtimeError":  0,
+                        "totalMutants":  77,
+                        "executed":  53,
+                        "dkr":  90.57
+                    },
+                    {
+                        "file":  "CodexProcess.cs",
+                        "killed":  81,
+                        "survived":  24,
+                        "timeout":  5,
+                        "noCoverage":  0,
+                        "ignored":  28,
+                        "compileError":  7,
+                        "runtimeError":  0,
+                        "totalMutants":  145,
+                        "executed":  105,
+                        "dkr":  77.14
+                    },
+                    {
+                        "file":  "CodexSandboxMode.cs",
+                        "killed":  0,
+                        "survived":  0,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  0,
+                        "compileError":  0,
+                        "runtimeError":  0,
+                        "totalMutants":  0,
+                        "executed":  0,
+                        "dkr":  null
+                    },
+                    {
+                        "file":  "CodexTerminationReport.cs",
+                        "killed":  0,
+                        "survived":  0,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  0,
+                        "compileError":  0,
+                        "runtimeError":  0,
+                        "totalMutants":  0,
+                        "executed":  0,
+                        "dkr":  null
+                    },
+                    {
+                        "file":  "ExecutableAdmission.cs",
+                        "killed":  49,
+                        "survived":  15,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  21,
+                        "compileError":  42,
+                        "runtimeError":  0,
+                        "totalMutants":  127,
+                        "executed":  64,
+                        "dkr":  76.56
+                    },
+                    {
+                        "file":  "WorkspaceAdmission.cs",
+                        "killed":  26,
+                        "survived":  27,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  15,
+                        "compileError":  41,
+                        "runtimeError":  0,
+                        "totalMutants":  109,
+                        "executed":  53,
+                        "dkr":  49.06
+                    },
+                    {
+                        "file":  "WorkspaceIdentity.cs",
+                        "killed":  7,
+                        "survived":  19,
+                        "timeout":  0,
+                        "noCoverage":  0,
+                        "ignored":  5,
+                        "compileError":  13,
+                        "runtimeError":  0,
+                        "totalMutants":  44,
+                        "executed":  26,
+                        "dkr":  26.92
+                    },
+                    {
+                        "file":  "WorkspacePathResolution.cs",
+                        "killed":  66,
+                        "survived":  21,
+                        "timeout":  1,
+                        "noCoverage":  0,
+                        "ignored":  27,
+                        "compileError":  16,
+                        "runtimeError":  0,
+                        "totalMutants":  131,
+                        "executed":  87,
+                        "dkr":  75.86
+                    }
+                ],
+    "errors":  [
+                   "manifest is not valid JSON: The property \u0027reports\u0027 cannot be found on this object. Verify that the property exists."
+               ],
+    "notes":  [
+
+              ]
+}

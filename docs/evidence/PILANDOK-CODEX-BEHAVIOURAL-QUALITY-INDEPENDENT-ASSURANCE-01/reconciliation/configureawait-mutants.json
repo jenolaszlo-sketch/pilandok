@@ -1,0 +1,422 @@
+﻿[
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  201,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "CompileError",
+        "windowsStatus":  "CompileError",
+        "sourceLine":  "return await CaptureAttachedAsync(request, attached, handleSink, cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  866,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await Task.Delay(delay, cancellation.Token).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  284,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "var threadId = await WaitForThreadAsync(tracked, process, request.Deadline, CancellationToken.None).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  414,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await tracked.Completion.Task.WaitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  814,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await SettleDrainAsync(deadlineWatch).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  486,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await tracked.Completion.Task.WaitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  652,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "var raced = await Task.WhenAny(threadOrCompletion, delay).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  486,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await tracked.Completion.Task.WaitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  792,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await SettleDrainAsync(stdoutDrain).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  354,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await stdinWrite.ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  960,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await drain.ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  274,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await process.StandardInput.FlushAsync().ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  354,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await stdinWrite.ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  315,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  663,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "var winner = await threadOrCompletion.WaitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  315,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  816,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await tracked.Process.DisposeAsync().ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  729,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await Task.WhenAll(stdoutDrain, stderrDrain).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  878,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await foreach (var line in tracked.Process.ReadLinesAsync(runToken).ConfigureAwait(false))",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  948,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await drain.ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  792,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await SettleDrainAsync(stdoutDrain).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  816,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await tracked.Process.DisposeAsync().ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  116,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "var read = await stream.ReadAsync(chunk.AsMemory(), cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  414,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await tracked.Completion.Task.WaitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  729,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await Task.WhenAll(stdoutDrain, stderrDrain).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  936,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await foreach (var line in tracked.Process.ReadErrorLinesAsync(runToken).ConfigureAwait(false))",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  948,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await drain.ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  209,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "CompileError",
+        "windowsStatus":  "CompileError",
+        "sourceLine":  ".ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  560,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "new ExternalOperationHandleCapture(request.Handle, now()), cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  733,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "var exit = await tracked.Process.WaitForExitAsync(runToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  797,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await SettleDrainAsync(stderrDrain).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  960,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await drain.ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  866,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Timeout",
+        "windowsStatus":  "Timeout",
+        "sourceLine":  "await Task.Delay(delay, cancellation.Token).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  170,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "CompileError",
+        "windowsStatus":  "CompileError",
+        "sourceLine":  "return await CaptureAttachedAsync(request, bound, handleSink, cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  814,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await SettleDrainAsync(deadlineWatch).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  797,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await SettleDrainAsync(stderrDrain).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  245,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "new ExternalOperationHandleCapture(attachedHandle, now()), cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  273,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await process.StandardInput.WriteAsync(prompt).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  274,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Survived",
+        "windowsStatus":  "Survived",
+        "sourceLine":  "await process.StandardInput.FlushAsync().ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexProcess.cs",
+        "line":  273,
+        "mutator":  "Statement mutation",
+        "replacement":  ";",
+        "linuxStatus":  "Killed",
+        "windowsStatus":  "Killed",
+        "sourceLine":  "await process.StandardInput.WriteAsync(prompt).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  206,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "CompileError",
+        "windowsStatus":  "CompileError",
+        "sourceLine":  "var tracked = await RunStartAsync(request, slot).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    },
+    {
+        "file":  "CodexExecAdapter.cs",
+        "line":  200,
+        "mutator":  "Boolean mutation",
+        "replacement":  "true",
+        "linuxStatus":  "CompileError",
+        "windowsStatus":  "CompileError",
+        "sourceLine":  "var attached = await slot.Slot.Task.WaitAsync(cancellationToken).ConfigureAwait(false);",
+        "isConfigureAwaitTarget":  false
+    }
+]

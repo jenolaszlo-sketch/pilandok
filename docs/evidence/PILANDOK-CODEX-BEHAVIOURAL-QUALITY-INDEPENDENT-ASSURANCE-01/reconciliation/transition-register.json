@@ -1,0 +1,99 @@
+﻿{
+    "baseline":  {
+                     "platform":  "linux",
+                     "report":  "D:\\temp\\pilandok-pub01-clone\\docs\\evidence\\PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01\\raw\\security-codex-CDC1-run-50088923397\\reports-security-codex\\reports\\mutation-report.json",
+                     "mutants":  1353,
+                     "problems":  [
+
+                                  ]
+                 },
+    "comparison":  {
+                       "platform":  "windows",
+                       "report":  "D:\\temp\\pilandok-pub01-clone\\docs\\evidence\\PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01\\raw\\security-codex-CDC1-WIN-run-50097967154\\reports-security-codex\\reports\\mutation-report.json",
+                       "mutants":  1353,
+                       "problems":  [
+
+                                    ]
+                   },
+    "joinKey":  "file | mutator | replacement | start-line:col - end-line:col",
+    "matched":  1353,
+    "unchangedStatus":  1236,
+    "changedStatus":  117,
+    "baselineOnly":  [
+
+                     ],
+    "comparisonOnly":  [
+
+                       ],
+    "perFileKillDeltas":  [
+                              {
+                                  "file":  "CodexEnvironmentPolicy.cs",
+                                  "gainedKills":  26,
+                                  "lostKills":  0
+                              },
+                              {
+                                  "file":  "CodexExecAdapter.cs",
+                                  "gainedKills":  52,
+                                  "lostKills":  5
+                              },
+                              {
+                                  "file":  "CodexProcess.cs",
+                                  "gainedKills":  1,
+                                  "lostKills":  3
+                              },
+                              {
+                                  "file":  "WorkspaceAdmission.cs",
+                                  "gainedKills":  0,
+                                  "lostKills":  10
+                              },
+                              {
+                                  "file":  "WorkspaceIdentity.cs",
+                                  "gainedKills":  2,
+                                  "lostKills":  7
+                              },
+                              {
+                                  "file":  "WorkspacePathResolution.cs",
+                                  "gainedKills":  10,
+                                  "lostKills":  1
+                              }
+                          ],
+    "transitions":  [
+                        {
+                            "transition":  "CompileError -\u003e CompileError",
+                            "count":  243
+                        },
+                        {
+                            "transition":  "Ignored -\u003e Ignored",
+                            "count":  209
+                        },
+                        {
+                            "transition":  "Killed -\u003e Killed",
+                            "count":  615
+                        },
+                        {
+                            "transition":  "Killed -\u003e Survived",
+                            "count":  19
+                        },
+                        {
+                            "transition":  "Killed -\u003e Timeout",
+                            "count":  7
+                        },
+                        {
+                            "transition":  "Survived -\u003e Killed",
+                            "count":  75
+                        },
+                        {
+                            "transition":  "Survived -\u003e Survived",
+                            "count":  155
+                        },
+                        {
+                            "transition":  "Timeout -\u003e Killed",
+                            "count":  16
+                        },
+                        {
+                            "transition":  "Timeout -\u003e Timeout",
+                            "count":  14
+                        }
+                    ],
+    "ok":  true
+}
