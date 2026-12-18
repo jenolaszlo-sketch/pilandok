@@ -74,8 +74,16 @@ function Invoke-Engine {
 
     try {
         while ($true) {
-            $waited = Wait-Process -Id $proc.Id -Timeout (New-TimeSpan -Seconds $pollIntervalSeconds) -ErrorAction SilentlyContinue
-            if ($waited) {
+            # Check if process has exited using HasExited (more reliable than Wait-Process)
+            $proc.Refresh()
+            if ($proc.HasExited) {
+                $engineExit = $proc.ExitCode
+                break
+            }
+            # Wait with timeout, but also check HasExited after wait returns
+            $waited = Wait-Process -Id $proc.Id -Timeout ($pollIntervalSeconds * 1000) -ErrorAction SilentlyContinue
+            $proc.Refresh()
+            if ($proc.HasExited) {
                 $engineExit = $proc.ExitCode
                 break
             }
