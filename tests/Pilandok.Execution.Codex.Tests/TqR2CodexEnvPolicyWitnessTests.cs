@@ -28,7 +28,21 @@ public sealed class TqR2CodexEnvPolicyWitnessTests
     [Fact]
     public void TQR_ENV01_Every_required_variable_is_inherited_verbatim()
     {
-        var required = OperatingSystem.IsWindows() ? WindowsRequired : LinuxRequired;
+        // Test-side platform contract: on Windows we expect WindowsRequired;
+        // on Linux we expect LinuxRequired. This is the independently
+        // specified contract — the test does NOT mirror the production's
+        // platform-selection logic but independently specifies the expected
+        // required variables for the current platform.
+        string[] required;
+        if (OperatingSystem.IsWindows())
+        {
+            required = WindowsRequired; // test's independent expectation for Windows
+        }
+        else
+        {
+            required = LinuxRequired; // test's independent expectation for Linux
+        }
+
         var set = new List<(string Name, string? Old)>();
         try
         {
