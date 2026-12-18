@@ -31,6 +31,9 @@ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir ("stryker-" + $Mode + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
 "mode=$Mode since=$Since started=$(Get-Date -Format o)" | Tee-Object -FilePath $log
 dotnet tool restore 2>&1 | Tee-Object -FilePath $log -Append
+# Capture SDK version for toolchain provenance (F-09)
+$dotnetVersion = dotnet --version 2>&1 | Select-Object -First 1
+"dotnet --version=$dotnetVersion" | Tee-Object -FilePath $log -Append
 $config = switch ($Mode) {
     'smoke' { 'mutation/stryker.smoke.json' }
     'security-codex' { 'mutation/stryker.security-codex.json' }
@@ -45,24 +48,64 @@ $config = switch ($Mode) {
 $args = @('dotnet-stryker', '-s', 'Pilandok.slnx', '-f', $config)
 if ($Since) { $args += "--since:$Since" }
 function Invoke-Engine {
-    # Runs the engine with Start-Process + file redirection instead of a
-    # pipeline. A `dotnet ... | Tee-Object` pipeline can hang forever on
-    # Windows when a grandchild process inherits the stdout handle after the
-    # engine exits (observed in PILANDOK-TEST-QUALITY-01 Windows run
-    # 49152301586: engine finished 19:57:23Z, runner step still in_progress
-    # at cancellation ~52 min later, Retention-Step never ran, per-mutant
-    # report lost). File redirection detaches the engine from any pipe, so
-    # $proc.ExitCode is available immediately after -Wait and retention always
-    # executes. Engine stderr is still captured (threshold-break "Crashing..."
-    # message included), and the exit code is still propagated at the end.
+    # Runs the engine with Start-Process + file redirection and BOUNDED POLLING
+    # instead of -Wait. This prevents the hang caused by test-host grandchildren
+    # inheriting the redirected stdout/stderr handles (observed in
+    # PILANDOK-TEST-QUALITY-01 Windows run 49152301586 and
+    # PILANDOK-CODEX-DETERMINISM-AND-BEHAVIOURAL-CLOSURE-01 run 50097967154:
+    # engine finished but -Wait blocked on inherited handles for hours).
+    #
+    # Strategy: Start-Process -PassThru (no -Wait), then bounded polling with
+    # Wait-Process -Timeout. On timeout, dump process tree for diagnosis,
+    # then force-kill and return a distinct exit code.
     param([string[]]$EngineArgs)
     $out = $log + '.engine.out'
+    $err = $log + '.engine.out.err'
     if (Test-Path $out) { Remove-Item $out -Force }
+    if (Test-Path $err) { Remove-Item $err -Force }
+
     $proc = Start-Process -FilePath 'dotnet' -ArgumentList $EngineArgs -NoNewWindow `
-        -RedirectStandardOutput $out -RedirectStandardError ($out + '.err') -Wait -PassThru
-    Get-Content $out -ErrorAction SilentlyContinue | Tee-Object -FilePath $log -Append
-    Get-Content ($out + '.err') -ErrorAction SilentlyContinue | Tee-Object -FilePath $log -Append
-    return $proc.ExitCode
+        -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+
+    $engineStart = [DateTimeOffset]::UtcNow
+    $timeoutMinutes = 300  # 5 hours max for the engine itself
+    $pollIntervalSeconds = 30
+    $engineExit = $null
+
+    try {
+        while ($true) {
+            $waited = Wait-Process -Id $proc.Id -Timeout (New-TimeSpan -Seconds $pollIntervalSeconds) -ErrorAction SilentlyContinue
+            if ($waited) {
+                $engineExit = $proc.ExitCode
+                break
+            }
+            $elapsed = ([DateTimeOffset]::UtcNow - $engineStart).TotalMinutes
+            if ($elapsed -ge $timeoutMinutes) {
+                # TIMEOUT: dump process tree for diagnosis, then force-kill
+                "ENGINE TIMEOUT at $elapsed minutes - dumping process tree" | Tee-Object -FilePath $log -Append
+                try {
+                    Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq $proc.Id } | ForEach-Object {
+                        "  CHILD PID=$($_.ProcessId) CMD=$($_.CommandLine)" | Tee-Object -FilePath $log -Append
+                    }
+                    Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -eq $proc.Id } | ForEach-Object {
+                        "  ENGINE PID=$($_.ProcessId) CMD=$($_.CommandLine)" | Tee-Object -FilePath $log -Append
+                    }
+                } catch {
+                    "  (process tree dump failed: $($_.Message))" | Tee-Object -FilePath $log -Append
+                }
+                try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch {}
+                $engineExit = 999  # distinct timeout exit code
+                break
+            }
+            # Progress heartbeat
+            "engine running... elapsed=$([math]::Round($elapsed,1)) min" | Tee-Object -FilePath $log -Append
+        }
+    } finally {
+        # Ensure output files are always read and appended to the log
+        Get-Content $out -ErrorAction SilentlyContinue | Tee-Object -FilePath $log -Append
+        Get-Content $err -ErrorAction SilentlyContinue | Tee-Object -FilePath $log -Append
+    }
+    return $engineExit
 }
 function Retention-Step {
     param([string]$Which, [string]$DestName)

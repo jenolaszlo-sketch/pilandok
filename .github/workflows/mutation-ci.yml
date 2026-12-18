@@ -35,7 +35,7 @@ env:
   # Evidence tree of the active commission on this branch. The predecessor
   # tree release/PILANDOK-TEST-QUALITY-01 is inherited unchanged and remains
   # the W2/W3 fixture set for the verifier witnesses.
-  COMMISSION: PILANDOK-TEST-QUALITY-REMEDIATION-01
+  COMMISSION: PILANDOK-CODEX-BEHAVIOURAL-QUALITY-CORRECTIVE-CLOSURE-01
 
 permissions:
   contents: read
@@ -66,7 +66,16 @@ jobs:
         shell: bash
 
       - name: Ordinary tests before mutation
-        run: dotnet test Pilandok.slnx --configuration Release
+        run: |
+          dotnet test Pilandok.slnx --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory "$(Agent.TempDir)/test-results"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results-${{ github.run_id }}
+          path: $(Agent.TempDir)/test-results/**
+          if-no-files-found: warn
 
       - name: Mutation smoke (M1)
         run: |
@@ -233,7 +242,16 @@ jobs:
         shell: pwsh
 
       - name: Ordinary tests before mutation
-        run: dotnet test Pilandok.slnx --configuration Release
+        run: |
+          dotnet test Pilandok.slnx --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory "$(Agent.TempDir)/test-results"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results-${{ github.run_id }}
+          path: $(Agent.TempDir)/test-results/**
+          if-no-files-found: warn
 
       - name: Mutation campaign (${{ github.event.inputs.mode }})
         run: |
@@ -259,6 +277,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Independent reconciliation
+        if: always()
         run: |
           $dir = "release/${{ env.COMMISSION }}/logs/mutation"
           pwsh -File mutation/Verify-MutationResults.ps1 -LogDir $dir -ExpectedCommit ${{ github.sha }}
@@ -269,6 +288,7 @@ jobs:
       # A campaign that measures below the recorded baseline, or a population
       # that drifted, fails the run instead of quietly updating a number.
       - name: Quality baseline regression check
+        if: always()
         run: |
           $ErrorActionPreference = 'Continue'
           $dir = "release/${{ env.COMMISSION }}/logs/mutation"
