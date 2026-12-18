@@ -67,14 +67,14 @@ jobs:
 
       - name: Ordinary tests before mutation
         run: |
-          dotnet test Pilandok.slnx --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory "$(Agent.TempDir)/test-results"
+          dotnet test Pilandok.slnx --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory "${{ env.Agent_TempDir }}/test-results"
 
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: test-results-${{ github.run_id }}
-          path: $(Agent.TempDir)/test-results/**
+          path: ${{ env.Agent_TempDir }}/test-results/**
           if-no-files-found: warn
 
       - name: Mutation smoke (M1)
@@ -243,14 +243,14 @@ jobs:
 
       - name: Ordinary tests before mutation
         run: |
-          dotnet test Pilandok.slnx --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory "$(Agent.TempDir)/test-results"
+          dotnet test Pilandok.slnx --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory "${{ env.Agent_TempDir }}/test-results"
 
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: test-results-${{ github.run_id }}
-          path: $(Agent.TempDir)/test-results/**
+          path: ${{ env.Agent_TempDir }}/test-results/**
           if-no-files-found: warn
 
       - name: Mutation campaign (${{ github.event.inputs.mode }})
