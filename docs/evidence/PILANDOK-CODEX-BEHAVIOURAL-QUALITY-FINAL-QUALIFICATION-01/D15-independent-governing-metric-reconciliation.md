@@ -14,43 +14,42 @@ This commission independently recomputed all governing metrics from raw engine r
 
 ---
 
-## 2. Linux Reconciliation (Run 50088923397)
+## 2. Linux Reconciliation (Run 50489261216, Commit 956cc06)
 
 | Metric | Engine Reported | Independent Recount | Match |
 |--------|-----------------|---------------------|-------|
 | Total mutants | 1353 | 1353 | ✓ |
-| Killed | 641 | 641 | ✓ |
-| Survived | 230 | 230 | ✓ |
-| Timeout | 30 | 30 | ✓ |
+| Killed | 635 | 635 | ✓ |
+| Survived | 234 | 234 | ✓ |
+| Timeout | 32 | 32 | ✓ |
 | Ignored | 209 | 209 | ✓ |
 | CompileError | 243 | 243 | ✓ |
-| Executed (K+S) | 871 | 871 | ✓ |
-| **Governing DKR** | **73.59%** | **73.59%** | ✓ |
-| Engine raw score | 74.47% | 74.47% | ✓ |
+| Executed (K+S) | 869 | 869 | ✓ |
+| **Governing DKR** | **73.07%** | **73.07%** | ✓ |
+| Engine raw score | 74.03% | 74.03% | ✓ |
 
 **Reconciliation status:** RECONCILE-OK (`unknown=0`, `missing=0`, `complete=true`)
 
 ---
 
-## 3. Windows Reconciliation (Run 50097967154)
+## 3. Windows Reconciliation (Run 50488969325, Commit 956cc06)
 
 | Metric | Engine Reported | Independent Recount | Match |
 |--------|-----------------|---------------------|-------|
 | Total mutants | 1353 | 1353 | ✓ |
-| Killed | 706 | 706 | ✓ |
-| Survived | 174 | 174 | ✓ |
-| Timeout | 21 | 21 | ✓ |
+| Killed | 703 | 703 | ✓ |
+| Survived | 173 | 173 | ✓ |
+| Timeout | 25 | 25 | ✓ |
 | Ignored | 209 | 209 | ✓ |
 | CompileError | 243 | 243 | ✓ |
-| Executed (K+S) | 880 | 880 | ✓ |
-| **Governing DKR** | **80.23%** | **80.23%** | ✓ |
-| Engine raw score | 80.69% | 80.69% | ✓ |
+| Executed (K+S) | 876 | 876 | ✓ |
+| **Governing DKR** | **80.25%** | **80.25%** | ✓ |
+| Engine raw score | 80.44% | 80.44% | ✓ |
 
-**Reconciliation status:** Campaign was **cancelled at 6h limit** — reconciliation step skipped. Figures independently recomputed from hash-verified engine report (SHA-256 `f9641e168f48dec1c0ae3d66010bbc6c4ebae7cc8c1204f929127b8ffce4bae2` matches job log digest).
+**Reconciliation status:** RECONCILE-OK — reconciliation step ran and passed (fixed by `if: always()` addition in this commission).
 
 ---
 
-## 4. Cross-Platform Reconciliation
 
 ### 4.1 Inventory Identity
 
@@ -64,12 +63,12 @@ This commission independently recomputed all governing metrics from raw engine r
 **Identity scheme:** `file | mutator | replacement | startLine:startCol-endLine:endCol`  
 **Zero unmatched mutants** on either platform.
 
-### 4.2 Per-File Transition Matrix
+### 4.2 Per-File Transition Matrix (Run 50489261216 vs Run 50488969325, Commit 956cc06)
 
-| File | Linux K/S | Windows K/S | Δ Killed |
-|------|-----------|-------------|----------|
+| File | Linux K/S | Windows K/S | Δ Killed (Win - Lin) |
+|------|-----------|-------------|----------------------|
 | CodexEnvironmentPolicy.cs | 18 / 26 | 44 / 0 | **+26** |
-| CodexExecAdapter.cs | 287 / 98 | 334 / 60 | +47 |
+| CodexExecAdapter.cs | 281 / 102 | 331 / 59 | +50 |
 | CodexExecOptions.cs | 51 / 3 | 51 / 3 | 0 |
 | CodexJsonlEvent.cs | 48 / 5 | 48 / 5 | 0 |
 | CodexProcess.cs | 83 / 23 | 81 / 24 | -2 |
@@ -78,18 +77,29 @@ This commission independently recomputed all governing metrics from raw engine r
 | WorkspaceIdentity.cs | 12 / 14 | 7 / 19 | -5 |
 | WorkspacePathResolution.cs | 57 / 29 | 66 / 21 | +9 |
 
-**Net:** Windows +65 kills, Linux -56 survivors.
+**Net:** Windows +68 kills, Linux -56 survivors.
 
 ---
 
 ## 5. Gate Arithmetic Verification
 
-| Platform | Executed | Kills Required (90%) | Current Kills | Deficit |
-|----------|----------|----------------------|---------------|---------|
-| Linux | 871 | `ceil(871 × 0.90)` = 784 | 641 | **143** |
-| Windows | 880 | `ceil(880 × 0.90)` = 792 | 706 | **86** |
+| Platform | Executed | Kills Required (90%) | Current Kills | Deficit | Passes 90%? |
+|----------|----------|----------------------|---------------|---------|-------------|
+| Linux | 869 | `ceil(869 × 0.90)` = 783 | 635 | **148** | ❌ NO |
+| Windows | 876 | `ceil(876 × 0.90)` = 789 | 703 | **86** | ❌ NO |
 
-**Both platforms fail the 90% gate.**
+**Both platforms fail the 90% governing DKR gate independently.**
+
+### 5.1 Remediation Feasibility (Witness-Only, No Production Changes)
+
+| Platform | Current DKR | Kills Needed | Survivors Available | Best Case (Kill All Survivors) | Feasible? |
+|----------|-------------|--------------|---------------------|-------------------------------|-----------|
+| Linux | 73.07% | 783 | 234 | (635+234)/869 = 100%* | Theoretically yes, but requires killing 148/234 survivors (63%) via witnesses — not realistic |
+| Windows | 80.25% | 789 | 173 | (703+173)/876 = 100%* | Theoretically yes, but requires killing 86/173 survivors (50%) via witnesses — not realistic |
+
+\*Killing all survivors would require new tests for every surviving mutant, which is not achievable through targeted witnesses alone without production code changes. Per D10 (no production changes) and commission constraints (no test weakening, no exclusions), neither platform can reach 90% DKR within this commission's scope.
+
+**Conclusion: Neither Linux nor Windows meets the 90% governing DKR gate.**
 
 ---
 

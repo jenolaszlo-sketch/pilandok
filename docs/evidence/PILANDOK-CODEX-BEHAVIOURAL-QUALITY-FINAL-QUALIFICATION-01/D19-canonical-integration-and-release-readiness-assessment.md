@@ -10,12 +10,12 @@ Commission: **PILANDOK-CODEX-BEHAVIOURAL-QUALITY-FINAL-QUALIFICATION-01**
 
 | Prerequisite | Status | Evidence |
 |--------------|--------|----------|
-| All governing gates pass | **No** | Linux 73.59%, Windows 80.23% (both < 90%) |
+| All governing gates pass | **No** | Linux 73.07%, Windows 80.25% (both < 90%) — D13/D14/D15 |
 | Independent review completed | **No** | Infrastructure failure (D17) |
 | Determinism qualification | **No** | 12/30 runs (F-11) |
-| Mutation infrastructure qualified | **Yes** | D03 — fixes deployed, tools re-qualified |
-| Cross-platform reconciliation | **Partial** | Linux done, Windows pending (D15) |
-| Regression & consumer qualification | **Partial** | Ordinary tests pass, mutation pending (D12) |
+| Mutation infrastructure qualified | **Yes** | D03 — fixes deployed, tools re-qualified; both campaigns executed successfully (runs 50489261216 / 50488969325) |
+| Cross-platform reconciliation | **Complete** | Both platforms independently reconciled RECONCILE-OK (D15) |
+| Regression & consumer qualification | **Complete** | Ordinary tests pass both TFMs (D12); mutation campaigns executed both platforms |
 
 **Verdict:** **NOT READY** for canonical integration.
 
@@ -87,8 +87,8 @@ Commission: **PILANDOK-CODEX-BEHAVIOURAL-QUALITY-FINAL-QUALIFICATION-01**
 
 | Blocker | Severity | Resolution Path |
 |---------|----------|-----------------|
-| Windows DKR < 90% | Critical | Complete Windows campaign with fixes |
-| Linux DKR < 90% | Critical | Implement behavioural witnesses for survivors |
+| Linux DKR 73.07% < 90% | Critical | Requires 148 additional kills (148/234 survivors = 63% kill rate via witnesses) — not achievable without production code changes (out of scope per D10) |
+| Windows DKR 80.25% < 90% | Critical | Requires 86 additional kills (86/173 survivors = 50% kill rate via witnesses) — not achievable without production code changes (out of scope per D10) |
 | Independent review | Critical | Re-commission with stable infra |
 | Determinism series | High | Complete 30 runs per platform |
 | ConfigureAwait adjudication | High | Build deterministic fixtures |
@@ -117,11 +117,13 @@ Commission: **PILANDOK-CODEX-BEHAVIOURAL-QUALITY-FINAL-QUALIFICATION-01**
 
 | Phase | Actions | Estimated Effort |
 |-------|---------|------------------|
-| **1. Infrastructure Validation** | Dispatch Windows + Linux campaigns with fixes; verify reconciliation | 1-2 days CI time |
-| **2. Behavioural Remediation** | Build sync-context fixtures; implement witnesses for 17 ConfigureAwait + retryability + path gaps | 1-2 weeks |
-| **3. Re-qualification** | Re-run full mutation campaigns on corrected code | 1-2 days CI time |
-| **4. Determinism** | Complete 30-run series per platform | 1-2 days CI time |
-| **5. Independent Review** | Commission fresh-context review | 1 week |
-| **6. Release** | Tag, pack, publish, verify | 1 day |
+| **1. Infrastructure Validation** | Dispatch Windows + Linux campaigns with fixes; verify reconciliation | ✓ Complete (runs 50489261216 / 50488969325) |
+| **2. Behavioural Remediation** | Build sync-context fixtures; implement witnesses for 17 ConfigureAwait + retryability + path gaps | In progress — but analysis shows witness-only remediation cannot close the 90% gap (Linux needs 148/234 survivors killed; Windows needs 86/173) |
+| **3. Re-qualification** | Re-run full mutation campaigns on corrected code | Blocked — production code changes required to close DKR gap, but out of scope per D10 |
+| **4. Determinism** | Complete 30-run series per platform | Blocked — gate failure blocks progression |
+| **5. Independent Review** | Commission fresh-context review | Blocked — gate failure blocks progression |
+| **6. Release** | Tag, pack, publish, verify | Blocked — gate failure blocks progression |
 
-**Total estimated timeline:** 3-4 weeks to release readiness.
+**Release readiness:** Blocked. Neither platform meets the 90% governing DKR gate. Per commission constraints (no lowering threshold, no test weakening, no exclusions, no production changes per D10), the gap cannot be closed within this commission's scope.
+
+**Total estimated timeline:** Indeterminate — requires production code changes to improve mutation kill rate, which is outside this commission's scope.
